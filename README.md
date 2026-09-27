@@ -1,25 +1,24 @@
 
-Installation information
+Thingamajigs For MC 26.x
 =======
 
-This template repository can be directly cloned to get you started with a new
-mod. Simply create a new repository cloned from this one, by following the
-instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
+This edition of Thingamajigs is the real 2.0.0 version.
 
-Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
+Features are different but any feature that is not the same should convert to a new version, thus allowing old worlds to update easily.
 
-If at any point you are missing libraries in your IDE, or you've run into problems you can
-run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
-{this does not affect your code} and then start the process again.
+Most features will still be in the mod, especially things like specific electronics, lights and special furniture.
 
-Mapping Names:
-============
-By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
-in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
-license. For the latest license text, refer to the mapping file itself, or the reference copy here:
-https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
+Features that were left in the mod for no reason (as they did not fit the theme) are removed.
 
-Additional Resources: 
-==========
-Community Documentation: https://docs.neoforged.net/  
-NeoForged Discord: https://discord.neoforged.net/
+Traffic related features, railroad related and other are completely gone.
+
+
+
+You can build this mod from the source. Here are some tips:
+
+- Remember to refresh your gradle status when you open the repository in an IDE for the first time, and when you've used other repositories which have separate dependencies from this mod.
+- When using `runClient` or `runServer`, use the Java version recommended for the update branch selected (e.g. Java 25 for 26.2)
+- Use hotswapping (if possible in a version) to test quick edits in methods (for bug fixing and feature improvement)
+
+Missing dependencies/libraries?
+run `gradlew --refresh-dependencies` to refresh the local cache and `gradlew clean` to reset everything.
