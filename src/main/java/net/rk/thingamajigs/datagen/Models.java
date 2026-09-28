@@ -26,5 +26,7 @@ public class Models extends ModelProvider {
     @Override
     public void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
         blockModels.createTrivialCube(TBlock.NOT_QUITE.get());
+
+
     }
 }
