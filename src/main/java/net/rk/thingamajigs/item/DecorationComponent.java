@@ -23,7 +23,7 @@ public class DecorationComponent extends Item {
 
     @Override
     public void appendHoverText(ItemStack itemStack, TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag tooltipFlag) {
-        String categoryTypeName = "category.thingamajigs." + category.getSerializedName();
-        builder.accept(Component.translatable(categoryTypeName + ".desc").withColor(category.getColor()));
+        String categoryTypeName = "category.thingamajigs." + category.getSerializedName() + ".desc";
+        builder.accept(Component.translatable(categoryTypeName).withColor(category.getColor()));
     }
 }

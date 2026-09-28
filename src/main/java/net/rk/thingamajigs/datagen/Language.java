@@ -2,9 +2,11 @@ package net.rk.thingamajigs.datagen;
 
 import net.minecraft.data.PackOutput;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 import net.rk.thingamajigs.Thingamajigs;
 import net.rk.thingamajigs.block.TBlock;
+import net.rk.thingamajigs.item.TItem;
 
 public class Language extends LanguageProvider {
     public Language(PackOutput output) {
@@ -12,16 +14,50 @@ public class Language extends LanguageProvider {
     }
 
     public void addCategory(Thingamajigs.Category category, String nameValue, String descValue) {
-        add(Component.literal("category.thingamajigs." + category.getSerializedName()).toString(), Component.literal(nameValue));
-        add(Component.literal("category.thingamajigs." + category.getSerializedName() + ".desc").toString(), Component.literal(descValue));
+        add("category.thingamajigs." + category.getSerializedName(), Component.literal(nameValue));
+        add("category.thingamajigs." + category.getSerializedName() + ".desc", Component.literal(descValue));
+    }
+
+    public void addBlockWithDescription(Block block,String name,String desc){
+        add(block.getDescriptionId(),name);
+        add(block.getDescriptionId() + ".desc",desc);
     }
 
     @Override
     protected void addTranslations() {
-        add(TBlock.NOT_QUITE.get(),"The Not Quite Block");
-        add(TBlock.STONE_CHAIR.get(),"Stone Chair");
-        add("desc.block.thingamajigs.not_quite","It wanted to be self similar, but is not");
+        // menus and containers
+        add("itemGroup.thingamajigs.decorations","Thingamajigs");
 
+        // blocks
+        addBlockWithDescription(TBlock.NOT_QUITE.get(),"The Not Quite Block","It wanted to be self similar, but is not");
+        add(TBlock.STONE_CHAIR.get(),"Stone Chair");
+
+        // items
+        add(TItem.THINGAMAJIG.get(),"Thingamajig");
+        add(TItem.TREE_RESIN.get(),"Tree Resin");
+        add(TItem.APPLIANCE_COMPONENT.get(),"Appliance Component");
+        add(TItem.ARCADE_COMPONENT.get(),"Arcade Component");
+        add(TItem.BASE_COMPONENT.get(),"Base Component");
+        add(TItem.CAR_WASH_COMPONENT.get(),"Car Wash Component");
+        add(TItem.COMPUTER_COMPONENT.get(),"Computer Component");
+        add(TItem.FACTORY_COMPONENT.get(),"Factory Component");
+        add(TItem.FURNITURE_COMPONENT.get(),"Furniture Component");
+        add(TItem.GAME_CONSOLE_COMPONENT.get(),"Game Console Component");
+        add(TItem.HEALTH_COMPONENT.get(),"Health Component");
+        add(TItem.HOLIDAY_COMPONENT.get(),"Holiday Component");
+        add(TItem.HOME_COMPONENT.get(),"Home Component");
+        add(TItem.INFRASTRUCTURE_COMPONENT.get(),"Infrastructure Component");
+        add(TItem.MINI_COMPONENT.get(),"Miniature Component");
+        add(TItem.MISC_COMPONENT.get(),"Miscellaneous Component");
+        add(TItem.MUSIC_COMPONENT.get(),"Music Component");
+        add(TItem.PHONE_COMPONENT.get(),"Phone Component");
+        add(TItem.SAFETY_COMPONENT.get(),"Safety Component");
+        add(TItem.SCIENCE_COMPONENT.get(),"Science Component");
+        add(TItem.SPORTS_COMPONENT.get(),"Sports Component");
+        add(TItem.TECHNOLOGY_COMPONENT.get(),"Technology Component");
+        add(TItem.TOY_COMPONENT.get(),"Toy Component");
+
+        // categories
         addCategory(Thingamajigs.Category.APPLIANCE,"Appliance","Can craft electronic appliances used in many places");
         addCategory(Thingamajigs.Category.ARCADE,"Arcade","Can craft games and other machines usually seen in arcades");
         addCategory(Thingamajigs.Category.BASE,"Base","Can craft other components");

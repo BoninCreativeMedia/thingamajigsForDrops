@@ -5,15 +5,11 @@ import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
-import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.*;
-import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.Tilt;
 import net.rk.thingamajigs.Thingamajigs;
 import net.rk.thingamajigs.block.TBlock;
 import net.rk.thingamajigs.item.TItem;
@@ -43,9 +39,9 @@ public class Models extends ModelProvider {
     public static void createChair(Block blockToMakeModelFor, Block blockToUseAsSeatTexture, Block blockToUseAsChairTextureAndParticle){
         CHAIR.create(TBlock.STONE_CHAIR.get(),
                 new TextureMapping()
-                        .put(TextureSlot.PARTICLE,TextureMapping.getBlockTexture(Blocks.STONE))
-                        .put(CHAIR_TEXTURE,TextureMapping.getBlockTexture(Blocks.COBBLESTONE))
-                        .put(SEAT_TEXTURE,TextureMapping.getBlockTexture(Blocks.STONE)),
+                        .put(TextureSlot.PARTICLE,TextureMapping.getBlockTexture(blockToUseAsChairTextureAndParticle))
+                        .put(CHAIR_TEXTURE,TextureMapping.getBlockTexture(blockToUseAsChairTextureAndParticle))
+                        .put(SEAT_TEXTURE,TextureMapping.getBlockTexture(blockToUseAsSeatTexture)),
                 blocks.modelOutput);
 
         MultiVariant standardChair = BlockModelGenerators.plainVariant(ModelLocationUtils.getModelLocation(blockToMakeModelFor));
@@ -57,11 +53,13 @@ public class Models extends ModelProvider {
     public void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
         this.blocks = blockModels;
         this.items = itemModels;
+        // blocks
         blockModels.createTrivialCube(TBlock.NOT_QUITE.get());
         createChair(TBlock.STONE_CHAIR.get(),Blocks.COBBLESTONE,Blocks.STONE);
+        // generic items
+        itemModels.generateFlatItem(TItem.THINGAMAJIG.get(),ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TItem.TREE_RESIN.get(),ModelTemplates.FLAT_ITEM);
-
-        // components
+        // furniture components
         itemModels.generateFlatItem(TItem.BASE_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TItem.CAR_WASH_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TItem.COMPUTER_COMPONENT.get(),ModelTemplates.FLAT_ITEM);

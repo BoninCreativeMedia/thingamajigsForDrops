@@ -8,6 +8,10 @@ import net.rk.thingamajigs.Thingamajigs;
 public class TItem {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Thingamajigs.MODID);
 
+    public static final DeferredItem<Item> THINGAMAJIG = ITEMS.registerItem("thingamajig",(properties -> new Item(
+            new Item.Properties().setId(Thingamajigs.rKeyItem("thingamajig"))
+    )));
+
     public static final DeferredItem<Item> BASE_COMPONENT = ITEMS.registerItem("base_component",(properties -> new DecorationComponent(
             new Item.Properties().setId(Thingamajigs.rKeyItem("base_component")),Thingamajigs.Category.BASE
     )));

@@ -37,13 +37,13 @@ public class TBlock {
             .isViewBlocking(TBlock::never)
             .isRedstoneConductor(TBlock::never);
 
-    public static final DeferredBlock<Block> NOT_QUITE = register(
+    public static final DeferredBlock<Block> NOT_QUITE = registerWithDesc(
             "not_quite",
             properties -> new TransparentBlock(COMMON_GLASS_PROPERTIES
                     .strength(1f,5f)
                     .setId(makeResourceKey("not_quite"))
                     .sound(SoundType.NETHERITE_BLOCK)
-                    .lightLevel(state -> 7)),"desc.block.thingamajigs.not_quite");
+                    .lightLevel(state -> 7)));
 
     public static final DeferredBlock<Block> STONE_CHAIR = register(
             "stone_chair",
@@ -59,20 +59,12 @@ public class TBlock {
         return ResourceKey.create(Registries.BLOCK,Thingamajigs.id(registryName));
     }
 
-    /**
-     * Makes a deferred block with a custom description
-     * @param blockName The block identifier name
-     * @param propertiesFunc The function that provides the BlockBehavior.Properties
-     * @param descKey The translation key for the description of the block
-     * @return The DeferredBlock
-     * @param <T> The block type class
-     */
-    private static <T extends Block> DeferredBlock<T> register(String blockName, Function<BlockBehaviour.Properties, T> propertiesFunc, String descKey){
+    private static <T extends Block> DeferredBlock<T> registerWithDesc(String blockName, Function<BlockBehaviour.Properties, T> propertiesFunc){
         DeferredBlock<T> deferredBlock = BLOCKS.registerBlock(blockName,propertiesFunc);
         TItem.ITEMS.registerItem(blockName,properties -> new BlockItem(deferredBlock.get(),properties.useBlockDescriptionPrefix()){
             @Override
             public void appendHoverText(ItemStack itemStack, TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag tooltipFlag) {
-                builder.accept(Component.translatable(descKey)
+                builder.accept(Component.translatable("block.thingamajigs." + blockName + ".desc")
                         .withStyle(ChatFormatting.GRAY));
             }
         });
