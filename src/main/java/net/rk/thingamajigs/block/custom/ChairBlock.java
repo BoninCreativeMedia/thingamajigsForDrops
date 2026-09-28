@@ -5,7 +5,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -79,11 +78,12 @@ public class ChairBlock extends Block implements SimpleWaterloggedBlock {
         return CHAIR_CODEC;
     }
 
-    public SoundEvent SIT_SOUND = SoundEvents.WOOL_PLACE;
+    public final SoundEvent SIT_SOUND;
 
     public ChairBlock(Properties p) {
         super(p.noOcclusion().pushReaction(PushReaction.DESTROY));
         this.registerDefaultState(this.defaultBlockState().setValue(FACING,Direction.NORTH).setValue(WATERLOGGED, false));
+        SIT_SOUND = SoundEvents.WOOL_PLACE;
     }
 
     public ChairBlock(Properties p, SoundEvent sv) {
@@ -124,9 +124,8 @@ public class ChairBlock extends Block implements SimpleWaterloggedBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState bs, Level lvl, BlockPos bp, Player p, BlockHitResult bhr) {
         if(lvl.isClientSide()){
-            if(p.getItemInHand(p.getUsedItemHand()).isEmpty()){
-                return InteractionResult.CONSUME;
-            }
+            p.playSound(SIT_SOUND,0.75f,1.0f);
+            return InteractionResult.CONSUME;
         }
         else{
             double a = bp.getX() + 1.0D;
@@ -139,14 +138,7 @@ public class ChairBlock extends Block implements SimpleWaterloggedBlock {
                 lvl.addFreshEntity(ce);
                 p.startRiding(ce,true,true);
             }
-            playCustomSitSound(lvl,bp,p);
             return InteractionResult.CONSUME;
         }
-        return InteractionResult.PASS;
-    }
-
-    public void playCustomSitSound(Level l, BlockPos bp, Player p){
-        SoundEvent event = SIT_SOUND;
-        l.playSound(p,bp, event, SoundSource.PLAYERS,1.0F,1.0F);
     }
 }

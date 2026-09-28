@@ -6,6 +6,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -48,7 +49,7 @@ public class TBlock {
     public static final DeferredBlock<Block> STONE_CHAIR = register(
             "stone_chair",
             properties -> new ChairBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE)
-                    .setId(makeResourceKey("stone_chair"))));
+                    .setId(makeResourceKey("stone_chair")),SoundEvents.STONE_HIT));
 
 
 
