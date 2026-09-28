@@ -8,8 +8,8 @@ import net.rk.thingamajigs.block.TBlock;
 
 import java.util.concurrent.CompletableFuture;
 
-public class BlockTags extends BlockTagsProvider {
-    public BlockTags(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
+public class BlockTag extends BlockTagsProvider {
+    public BlockTag(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
         super(output, lookupProvider, Thingamajigs.MODID);
     }
 
