@@ -30,6 +30,7 @@ import java.util.function.Function;
 
 public class TBlock {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Thingamajigs.MODID);
+    // todo add awning
 
     public static final BlockBehaviour.Properties COMMON_GLASS_PROPERTIES = BlockBehaviour.Properties.of()
             .noOcclusion()
@@ -42,23 +43,86 @@ public class TBlock {
             "not_quite",
             properties -> new TransparentBlock(COMMON_GLASS_PROPERTIES
                     .strength(1f,5f)
-                    .setId(makeResourceKey("not_quite"))
+                    .setId(Thingamajigs.rKeyBlock("not_quite"))
                     .sound(SoundType.NETHERITE_BLOCK)
                     .lightLevel(state -> 7)));
 
     public static final DeferredBlock<Block> STONE_CHAIR = register(
             "stone_chair",
             properties -> new ChairBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE)
-                    .setId(makeResourceKey("stone_chair")),SoundEvents.STONE_HIT));
+                    .setId(Thingamajigs.rKeyBlock("stone_chair")),SoundEvents.STONE_STEP));
+    public static final DeferredBlock<Block> GOLD_CHAIR = register(
+            "gold_chair",
+            properties -> new ChairBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GOLD_BLOCK)
+                    .setId(Thingamajigs.rKeyBlock("gold_chair")),SoundEvents.METAL_STEP));
+    public static final DeferredBlock<Block> QUARTZ_CHAIR = register(
+            "quartz_chair",
+            properties -> new ChairBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.QUARTZ_BLOCK)
+                    .setId(Thingamajigs.rKeyBlock("quartz_chair")),SoundEvents.STONE_STEP));
+    public static final DeferredBlock<Block> NETHER_BRICK_CHAIR = register(
+            "nether_brick_chair",
+            properties -> new ChairBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.NETHER_BRICKS)
+                    .setId(Thingamajigs.rKeyBlock("nether_brick_chair")),SoundEvents.NETHER_BRICKS_STEP));
+    public static final DeferredBlock<Block> PRISMARINE_CHAIR = register(
+            "prismarine_chair",
+            properties -> new ChairBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.PRISMARINE)
+                    .setId(Thingamajigs.rKeyBlock("prismarine_chair")),SoundEvents.STONE_STEP));
+    public static final DeferredBlock<Block> PURPUR_CHAIR = register(
+            "purpur_chair",
+            properties -> new ChairBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.PURPUR_BLOCK)
+                    .setId(Thingamajigs.rKeyBlock("purpur_chair")),SoundEvents.STONE_STEP));
+    public static final DeferredBlock<Block> SCULK_CHAIR = register(
+            "sculk_chair",
+            properties -> new ChairBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE)
+                    .sound(SoundType.SCULK_CATALYST)
+                    .setId(Thingamajigs.rKeyBlock("sculk_chair")),SoundEvents.SCULK_CATALYST_STEP));
+    public static final DeferredBlock<Block> POOP_CHAIR = register(
+            "poop_chair",
+            properties -> new ChairBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SLIME_BLOCK)
+                    .sound(SoundType.SLIME_BLOCK)
+                    .setId(Thingamajigs.rKeyBlock("poop_chair")),SoundEvents.SLIME_BLOCK_HIT));
 
+    /*
+    public static final DeferredBlock<Block> DIAMOND_CHAIR = register("diamond_chair",
+            () -> new ChairBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DIAMOND_BLOCK),SoundEvents.METAL_HIT));
 
+    public static final DeferredBlock<Block> IRON_CHAIR = register("iron_chair",
+            () -> new ChairBlock(BlockBehaviour.Properties.of().strength(1.1f,2f),SoundEvents.METAL_HIT));
 
+    public static final DeferredBlock<Block> COPPER_CHAIR = register("copper_chair",
+            () -> new WeatheringCopperChairBlock(
+                    TWeatheringCopperOther.State.UNAFFECTED,
+                    BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE)));
+    public static final DeferredBlock<Block> EXPOSED_COPPER_CHAIR = register("exposed_copper_chair",
+            () -> new WeatheringCopperChairBlock(
+                    TWeatheringCopperOther.State.EXPOSED,
+                    BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_GRAY)));
+    public static final DeferredBlock<Block> WEATHERED_COPPER_CHAIR = register("weathered_copper_chair",
+            () -> new WeatheringCopperChairBlock(
+                    TWeatheringCopperOther.State.WEATHERED,
+                    BlockBehaviour.Properties.of().mapColor(MapColor.WARPED_STEM)));
+    public static final DeferredBlock<Block> OXIDIZED_COPPER_CHAIR = register("oxidized_copper_chair",
+            () -> new WeatheringCopperChairBlock(
+                    TWeatheringCopperOther.State.OXIDIZED,
+                    BlockBehaviour.Properties.of().mapColor(MapColor.WARPED_NYLIUM)));
+    public static final DeferredBlock<Block> WAXED_COPPER_CHAIR = register("waxed_copper_chair",
+            () -> new WaxedCopperChairBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).requiresCorrectToolForDrops()
+                    .strength(3.0F, 6.0F)
+                    .sound(SoundType.COPPER)));
+    public static final DeferredBlock<Block> WAXED_EXPOSED_COPPER_CHAIR = register("waxed_exposed_copper_chair",
+            () -> new WaxedCopperChairBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_GRAY).requiresCorrectToolForDrops()
+                    .strength(3.0F, 6.0F)
+                    .sound(SoundType.COPPER)));
+    public static final DeferredBlock<Block> WAXED_WEATHERED_COPPER_CHAIR = register("waxed_weathered_copper_chair",
+            () -> new WaxedCopperChairBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WARPED_STEM).requiresCorrectToolForDrops()
+                    .strength(3.0F, 6.0F)
+                    .sound(SoundType.COPPER)));
+    public static final DeferredBlock<Block> WAXED_OXIDIZED_COPPER_CHAIR = register("waxed_oxidized_copper_chair",
+            () -> new WaxedCopperChairBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WARPED_NYLIUM).requiresCorrectToolForDrops()
+                    .strength(3.0F, 6.0F)
+                    .sound(SoundType.COPPER)));
+     */
 
-
-
-    public static ResourceKey<Block> makeResourceKey(String registryName){
-        return ResourceKey.create(Registries.BLOCK,Thingamajigs.id(registryName));
-    }
 
     private static <T extends Block> DeferredBlock<T> registerWithDesc(String blockName, Function<BlockBehaviour.Properties, T> propertiesFunc){
         DeferredBlock<T> deferredBlock = BLOCKS.registerBlock(blockName,propertiesFunc);

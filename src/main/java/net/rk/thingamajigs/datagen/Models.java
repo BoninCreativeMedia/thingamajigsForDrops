@@ -6,6 +6,7 @@ import net.minecraft.client.data.models.ModelProvider;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.model.*;
+import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
@@ -37,11 +38,37 @@ public class Models extends ModelProvider {
     );
 
     public static void createChair(Block blockToMakeModelFor, Block blockToUseAsSeatTexture, Block blockToUseAsChairTextureAndParticle){
-        CHAIR.create(TBlock.STONE_CHAIR.get(),
+        CHAIR.create(blockToMakeModelFor,
                 new TextureMapping()
                         .put(TextureSlot.PARTICLE,TextureMapping.getBlockTexture(blockToUseAsChairTextureAndParticle))
                         .put(CHAIR_TEXTURE,TextureMapping.getBlockTexture(blockToUseAsChairTextureAndParticle))
                         .put(SEAT_TEXTURE,TextureMapping.getBlockTexture(blockToUseAsSeatTexture)),
+                blocks.modelOutput);
+
+        MultiVariant standardChair = BlockModelGenerators.plainVariant(ModelLocationUtils.getModelLocation(blockToMakeModelFor));
+
+        blocks.blockStateOutput.accept(MultiVariantGenerator.dispatch(blockToMakeModelFor,standardChair).with(ROTATION_HORIZONTAL_FACING));
+    }
+
+    public static void createChairCustomSeatAndChairTexture(Block blockToMakeModelFor, String seatTexture, String chairTextureAndParticle){
+        CHAIR.create(blockToMakeModelFor,
+                new TextureMapping()
+                        .put(TextureSlot.PARTICLE,new Material(Identifier.parse(chairTextureAndParticle)))
+                        .put(CHAIR_TEXTURE,new Material(Identifier.parse(chairTextureAndParticle)))
+                        .put(SEAT_TEXTURE,new Material(Identifier.parse(seatTexture))),
+                blocks.modelOutput);
+
+        MultiVariant standardChair = BlockModelGenerators.plainVariant(ModelLocationUtils.getModelLocation(blockToMakeModelFor));
+
+        blocks.blockStateOutput.accept(MultiVariantGenerator.dispatch(blockToMakeModelFor,standardChair).with(ROTATION_HORIZONTAL_FACING));
+    }
+
+    public static void createChairCustomChairTexture(Block blockToMakeModelFor, Block blockForSeatTexture, String chairTextureAndParticle){
+        CHAIR.create(blockToMakeModelFor,
+                new TextureMapping()
+                        .put(TextureSlot.PARTICLE,new Material(Identifier.parse(chairTextureAndParticle)))
+                        .put(CHAIR_TEXTURE,new Material(Identifier.parse(chairTextureAndParticle)))
+                        .put(SEAT_TEXTURE,TextureMapping.getBlockTexture(blockForSeatTexture)),
                 blocks.modelOutput);
 
         MultiVariant standardChair = BlockModelGenerators.plainVariant(ModelLocationUtils.getModelLocation(blockToMakeModelFor));
@@ -56,6 +83,13 @@ public class Models extends ModelProvider {
         // blocks
         blockModels.createTrivialCube(TBlock.NOT_QUITE.get());
         createChair(TBlock.STONE_CHAIR.get(),Blocks.COBBLESTONE,Blocks.STONE);
+        createChair(TBlock.GOLD_CHAIR.get(),Blocks.GOLD_BLOCK,Blocks.GOLD_BLOCK);
+        createChair(TBlock.QUARTZ_CHAIR.get(),Blocks.QUARTZ_BLOCK,Blocks.QUARTZ_PILLAR);
+        createChair(TBlock.NETHER_BRICK_CHAIR.get(),Blocks.CHISELED_NETHER_BRICKS,Blocks.NETHER_BRICKS);
+        createChair(TBlock.PRISMARINE_CHAIR.get(),Blocks.PRISMARINE,Blocks.PRISMARINE_BRICKS);
+        createChair(TBlock.PURPUR_CHAIR.get(),Blocks.PURPUR_BLOCK,Blocks.PURPUR_PILLAR);
+        createChair(TBlock.SCULK_CHAIR.get(),Blocks.SCULK,Blocks.SCULK_CATALYST);
+        createChairCustomChairTexture(TBlock.POOP_CHAIR.get(),Blocks.DYED_TERRACOTTA.brown(),"thingamajigs:block/poop_block");
         // generic items
         itemModels.generateFlatItem(TItem.THINGAMAJIG.get(),ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TItem.TREE_RESIN.get(),ModelTemplates.FLAT_ITEM);

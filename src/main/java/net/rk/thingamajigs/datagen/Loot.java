@@ -8,8 +8,11 @@ import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.rk.thingamajigs.block.TBlock;
+import net.rk.thingamajigs.block.custom.ChairBlock;
 
+import java.util.List;
 import java.util.Set;
 
 public class Loot extends BlockLootSubProvider {
@@ -21,11 +24,16 @@ public class Loot extends BlockLootSubProvider {
 
     @Override
     public void generate() {
+        HolderLookup.RegistryLookup<Block> blocks = this.registries.lookupOrThrow(Registries.BLOCK);
         HolderLookup.RegistryLookup<Enchantment> enchantments = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
         HolderLookup.RegistryLookup<Item> items = this.registries.lookupOrThrow(Registries.ITEM);
 
         this.dropSelf(TBlock.NOT_QUITE.get());
-        this.dropSelf(TBlock.STONE_CHAIR.get());
+        //
+        List<DeferredHolder<Block,? extends Block>> registeredBlocks = TBlock.BLOCKS.getEntries().stream().filter(block -> block.value() instanceof ChairBlock).toList();
+        for(DeferredHolder<Block, ?> block : registeredBlocks){
+            this.dropSelf(block.get());
+        }
     }
 
     @Override
