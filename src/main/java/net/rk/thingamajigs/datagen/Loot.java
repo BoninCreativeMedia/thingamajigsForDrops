@@ -25,6 +25,7 @@ public class Loot extends BlockLootSubProvider {
         HolderLookup.RegistryLookup<Item> items = this.registries.lookupOrThrow(Registries.ITEM);
 
         this.dropSelf(TBlock.NOT_QUITE.get());
+        this.dropSelf(TBlock.STONE_CHAIR.get());
     }
 
     @Override
