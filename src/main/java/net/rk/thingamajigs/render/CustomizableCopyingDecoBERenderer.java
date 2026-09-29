@@ -8,15 +8,14 @@ import net.minecraft.client.renderer.block.model.BlockDisplayContext;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.util.LightCoordsUtil;
+import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.rk.thingamajigs.Utility;
 import net.rk.thingamajigs.blockentity.CustomizableCopyingDecoBE;
 import net.rk.thingamajigs.render.state.CustomizableCopyingDecoBERenderState;
 
@@ -64,5 +63,39 @@ public class CustomizableCopyingDecoBERenderer implements BlockEntityRenderer<Cu
                     submitNodeCollector,deco.lightCoords, OverlayTexture.NO_OVERLAY, 0);
         }
         poseStack.popPose();
+    }
+
+    @Override
+    public int getViewDistance() {
+        return 256;
+    }
+
+    @Override
+    public AABB getRenderBoundingBox(CustomizableCopyingDecoBE customDeco) {
+        double actualRenderingPosX = customDeco.getBlockPos().getX() - customDeco.modelOffsets.x() + 0.5D;
+        double actualRenderingPosY = customDeco.getBlockPos().getY() + customDeco.modelOffsets.y() + 0.5D;
+        double actualRenderingPosZ = customDeco.getBlockPos().getZ() - customDeco.modelOffsets.z() + 0.5D;
+
+        double scaledY = customDeco.modelScale.y * 3.5D;
+
+        return new AABB(actualRenderingPosX - 32.0D, actualRenderingPosY - scaledY, actualRenderingPosZ - 32.0D,
+                actualRenderingPosX + 32.0D, actualRenderingPosY + scaledY, actualRenderingPosZ + 32.0D);
+    }
+
+    @Override
+    public boolean shouldRender(CustomizableCopyingDecoBE customDeco, Vec3 cameraPosition) {
+        double actualRenderingPosX = customDeco.getBlockPos().getX() + customDeco.modelOffsets.x();
+        double actualRenderingPosY = customDeco.getBlockPos().getY() + customDeco.modelOffsets.y();
+        double actualRenderingPosZ = customDeco.getBlockPos().getZ() + customDeco.modelOffsets.z();
+
+        // rendering condition does not seem to work well with changing scale
+        BlockPos relativeBlockPos = new BlockPos((int)actualRenderingPosX,(int)actualRenderingPosY,(int)actualRenderingPosZ);// of note: precision loss
+        return Vec3.atCenterOf(relativeBlockPos).multiply(3.0D,3.0D,3.0D)
+                .closerThan(cameraPosition.multiply(3.0D,3.0D,3.0D), (double)this.getViewDistance());
+    }
+
+    @Override
+    public boolean shouldRenderOffScreen() {
+        return true;
     }
 }

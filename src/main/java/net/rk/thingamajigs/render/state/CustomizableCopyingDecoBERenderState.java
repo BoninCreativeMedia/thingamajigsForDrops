@@ -1,6 +1,8 @@
 package net.rk.thingamajigs.render.state;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.CrashReportCategory;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.BlockModelRenderState;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.util.LightCoordsUtil;
@@ -16,10 +18,10 @@ public class CustomizableCopyingDecoBERenderState extends BlockEntityRenderState
     public boolean shouldBeTranslucent;
     public boolean shouldBeCutout;
     public String renderType;
-    public final BlockModelRenderState modelToRender = new BlockModelRenderState();
+    public final BlockModelRenderState modelToRender = new BlockModelRenderState(){
+    };
 
     public CustomizableCopyingDecoBERenderState(){
-
     }
 
     public static void extractDataForRendering(CustomizableCopyingDecoBE be, CustomizableCopyingDecoBERenderState renderState){

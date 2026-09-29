@@ -31,6 +31,15 @@ public class Language extends LanguageProvider {
         // blocks
         addBlockWithDescription(TBlocks.NOT_QUITE.get(),"The Not Quite Block","It wanted to be self similar, but is not");
         add(TBlocks.STONE_CHAIR.get(),"Stone Chair");
+        add(TBlocks.GOLD_CHAIR.get(),"Gold Chair");
+        add(TBlocks.QUARTZ_CHAIR.get(),"Quartz Chair");
+        add(TBlocks.NETHER_BRICK_CHAIR.get(),"Nether Brick Chair");
+        add(TBlocks.PRISMARINE_CHAIR.get(),"Prismarine Chair");
+        add(TBlocks.PURPUR_CHAIR.get(),"Purpur Chair");
+        add(TBlocks.SCULK_CHAIR.get(),"Sculk Chair");
+        add(TBlocks.POOP_CHAIR.get(),"Poop Chair");
+        add(TBlocks.DIAMOND_CHAIR.get(),"Diamond Chair");
+        add(TBlocks.IRON_CHAIR.get(),"Iron Chair");
 
         // items
         add(TItems.THINGAMAJIG.get(),"Thingamajig");
