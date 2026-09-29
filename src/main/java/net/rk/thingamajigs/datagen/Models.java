@@ -111,6 +111,7 @@ public class Models extends ModelProvider {
         this.items = itemModels;
         // blocks
         blockModels.createTrivialCube(TBlocks.NOT_QUITE.get());
+        blockModels.createAirLikeBlock(TBlocks.CUSTOMIZABLE_COPYING_DECO.get(),TItems.THINGAMAJIG.get());
         createChair(TBlocks.STONE_CHAIR.get(),Blocks.COBBLESTONE,Blocks.STONE);
         createChair(TBlocks.GOLD_CHAIR.get(),Blocks.GOLD_BLOCK,Blocks.GOLD_BLOCK);
         createChairCustomChairTextureFromSideAndBottom(TBlocks.QUARTZ_CHAIR.get(),Blocks.QUARTZ_BLOCK,Blocks.QUARTZ_PILLAR);
@@ -119,9 +120,14 @@ public class Models extends ModelProvider {
         createChairCustomChairTextureFromSide(TBlocks.PURPUR_CHAIR.get(),Blocks.PURPUR_BLOCK,Blocks.PURPUR_PILLAR);
         createChairCustomChairTextureFromSide(TBlocks.SCULK_CHAIR.get(),Blocks.SCULK,Blocks.SCULK_CATALYST);
         createChairCustomChairTexture(TBlocks.POOP_CHAIR.get(),Blocks.DYED_TERRACOTTA.brown(),"thingamajigs:block/poop_block");
+        createChair(TBlocks.DIAMOND_CHAIR.get(),Blocks.DIAMOND_BLOCK,Blocks.DIAMOND_BLOCK);
+        createChair(TBlocks.IRON_CHAIR.get(),Blocks.IRON_BLOCK,Blocks.IRON_BLOCK);
         // generic items
         itemModels.generateFlatItem(TItems.THINGAMAJIG.get(),ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TItems.TREE_RESIN.get(),ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(TItems.CUSTOMIZATION_TOOL.get(),ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(TItems.RANDOMIZE_AND_RESET_TOOL.get(),ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(TItems.RENDERING_TOOL.get(),ModelTemplates.FLAT_HANDHELD_ITEM);
         // furniture components
         itemModels.generateFlatItem(TItems.BASE_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TItems.CAR_WASH_COMPONENT.get(),ModelTemplates.FLAT_ITEM);

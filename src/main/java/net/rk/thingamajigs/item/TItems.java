@@ -105,9 +105,10 @@ public class TItems {
 
     // customization tools
     public static final DeferredItem<Item> CUSTOMIZATION_TOOL = ITEMS.register("customization_tool",
-            () -> new CustomizationTool(new Item.Properties()));
+            () -> new CustomizationTool(new Item.Properties()
+                    .setId(Thingamajigs.rKeyItem("customization_tool"))));
     public static final DeferredItem<Item> RENDERING_TOOL = ITEMS.register("rendering_tool",
-            () -> new CustomizationTool(new Item.Properties()){
+            () -> new CustomizationTool(new Item.Properties().setId(Thingamajigs.rKeyItem("rendering_tool"))){
                 @Override
                 public void onCraftedPostProcess(ItemStack stack, Level level) {
                     onCraftedPostProcessRenderingTool(stack,level);
@@ -129,5 +130,5 @@ public class TItems {
                 }
             });
     public static final DeferredItem<Item> RANDOMIZE_AND_RESET_TOOL = ITEMS.register("randomize_and_reset_tool",
-            () -> new RandomizeAndResetTool(new Item.Properties()));
+            () -> new RandomizeAndResetTool(new Item.Properties().setId(Thingamajigs.rKeyItem("randomize_and_reset_tool"))));
 }

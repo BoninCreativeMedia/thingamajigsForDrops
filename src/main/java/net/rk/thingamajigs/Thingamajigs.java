@@ -19,6 +19,7 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.rk.thingamajigs.block.TBlocks;
+import net.rk.thingamajigs.blockentity.TBlockEntity;
 import net.rk.thingamajigs.datagen.*;
 import net.rk.thingamajigs.entity.TEntity;
 import net.rk.thingamajigs.item.TItems;
@@ -116,6 +117,7 @@ public class Thingamajigs {
         LOGGER.debug("Thingamajigs test mode");
 
         DATA_COMPONENTS.register(modEventBus);
+        TBlockEntity.BLOCK_ENTITIES.register(modEventBus);
         TEntity.ENTITY_TYPES.register(modEventBus);
         TBlocks.BLOCKS.register(modEventBus);
         // old versions need to be able to update without changing much in worlds

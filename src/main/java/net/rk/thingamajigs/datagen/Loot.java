@@ -29,6 +29,7 @@ public class Loot extends BlockLootSubProvider {
         HolderLookup.RegistryLookup<Item> items = this.registries.lookupOrThrow(Registries.ITEM);
 
         this.dropSelf(TBlocks.NOT_QUITE.get());
+        this.add(TBlocks.CUSTOMIZABLE_COPYING_DECO.get(),noDrop());
         //
         List<DeferredHolder<Block,? extends Block>> registeredBlocks = TBlocks.BLOCKS.getEntries().stream().filter(block -> block.value() instanceof ChairBlock).toList();
         for(DeferredHolder<Block, ?> block : registeredBlocks){

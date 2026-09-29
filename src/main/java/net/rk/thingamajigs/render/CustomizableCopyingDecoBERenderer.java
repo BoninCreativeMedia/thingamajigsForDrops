@@ -8,6 +8,7 @@ import net.minecraft.client.renderer.block.model.BlockDisplayContext;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.LightCoordsUtil;
@@ -38,29 +39,29 @@ public class CustomizableCopyingDecoBERenderer implements BlockEntityRenderer<Cu
     }
 
     @Override
-    public void submit(CustomizableCopyingDecoBERenderState customizableCopyingDecoBERenderState, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState cameraRenderState) {
+    public void submit(CustomizableCopyingDecoBERenderState deco, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState cameraRenderState) {
         poseStack.pushPose();
         // don't allow air, liquids or blockentity blocks to be rendered
-        if(!(customizableCopyingDecoBERenderState.transformableState.getBlock() instanceof LiquidBlock) && !(customizableCopyingDecoBERenderState.transformableState.getBlock() instanceof EntityBlock)){
+        if(!(deco.transformableState.getBlock() instanceof LiquidBlock) && !(deco.transformableState.getBlock() instanceof EntityBlock)){
             // modify the model translations and such
             // scale the model
-            poseStack.scale(Mth.clamp((float)customizableCopyingDecoBERenderState.scale.x,0.01f,32.0f),
-                    Mth.clamp((float)customizableCopyingDecoBERenderState.scale.y,0.01f,32.0f),
-                    Mth.clamp((float)customizableCopyingDecoBERenderState.scale.z,0.01f,32.0f));
+            poseStack.scale(Mth.clamp((float)deco.scale.x,0.01f,32.0f),
+                    Mth.clamp((float)deco.scale.y,0.01f,32.0f),
+                    Mth.clamp((float)deco.scale.z,0.01f,32.0f));
             // rotate the model
-            poseStack.rotateAround(Axis.XP.rotationDegrees(Mth.wrapDegrees((float)customizableCopyingDecoBERenderState.rotation.x)),0.5f,0.5f,0.5f);
-            poseStack.rotateAround(Axis.YP.rotationDegrees(Mth.wrapDegrees((float)customizableCopyingDecoBERenderState.rotation.y)),0.5f,0.5f,0.5f);
-            poseStack.rotateAround(Axis.ZP.rotationDegrees(Mth.wrapDegrees((float)customizableCopyingDecoBERenderState.rotation.z)),0.5f,0.5f,0.5f);
+            poseStack.rotateAround(Axis.XP.rotationDegrees(Mth.wrapDegrees((float)deco.rotation.x)),0.5f,0.5f,0.5f);
+            poseStack.rotateAround(Axis.YP.rotationDegrees(Mth.wrapDegrees((float)deco.rotation.y)),0.5f,0.5f,0.5f);
+            poseStack.rotateAround(Axis.ZP.rotationDegrees(Mth.wrapDegrees((float)deco.rotation.z)),0.5f,0.5f,0.5f);
             // translate the model
             // offset based on scale as scale will reposition visually where the model is
-            double offsetX2 = customizableCopyingDecoBERenderState.offset.x;
-            double offsetY2 = customizableCopyingDecoBERenderState.offset.y;
-            double offsetZ2 = customizableCopyingDecoBERenderState.offset.z;
+            double offsetX2 = deco.offset.x;
+            double offsetY2 = deco.offset.y;
+            double offsetZ2 = deco.offset.z;
             poseStack.translate(offsetX2,offsetY2,offsetZ2);
 
-
-            customizableCopyingDecoBERenderState.modelToRender.submit(poseStack,
-                    submitNodeCollector,1, OverlayTexture.NO_OVERLAY, Utility.hexToInt("0xFFFFFF"));
+            // rendering changes use new stuff
+            deco.modelToRender.submit(poseStack,
+                    submitNodeCollector,deco.lightCoords, OverlayTexture.NO_OVERLAY, 0);
         }
         poseStack.popPose();
     }
