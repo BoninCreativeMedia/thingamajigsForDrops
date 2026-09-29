@@ -7,13 +7,14 @@ import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.model.*;
 import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.rk.thingamajigs.Thingamajigs;
-import net.rk.thingamajigs.block.TBlock;
-import net.rk.thingamajigs.item.TItem;
+import net.rk.thingamajigs.block.TBlocks;
+import net.rk.thingamajigs.item.TItems;
 
 import java.util.Optional;
 
@@ -29,6 +30,7 @@ public class Models extends ModelProvider {
 
     public static TextureSlot CHAIR_TEXTURE = TextureSlot.create("chair");
     public static TextureSlot SEAT_TEXTURE = TextureSlot.create("seat");
+    public static TextureSlot PARTICLE = TextureSlot.create("particle");
 
     public static ModelTemplate CHAIR = new ModelTemplate(
             Optional.of(Identifier.parse("thingamajigs:bases/base_chair")),
@@ -40,7 +42,7 @@ public class Models extends ModelProvider {
     public static void createChair(Block blockToMakeModelFor, Block blockToUseAsSeatTexture, Block blockToUseAsChairTextureAndParticle){
         CHAIR.create(blockToMakeModelFor,
                 new TextureMapping()
-                        .put(TextureSlot.PARTICLE,TextureMapping.getBlockTexture(blockToUseAsChairTextureAndParticle))
+                        .put(PARTICLE,TextureMapping.getBlockTexture(blockToUseAsChairTextureAndParticle))
                         .put(CHAIR_TEXTURE,TextureMapping.getBlockTexture(blockToUseAsChairTextureAndParticle))
                         .put(SEAT_TEXTURE,TextureMapping.getBlockTexture(blockToUseAsSeatTexture)),
                 blocks.modelOutput);
@@ -53,7 +55,7 @@ public class Models extends ModelProvider {
     public static void createChairCustomSeatAndChairTexture(Block blockToMakeModelFor, String seatTexture, String chairTextureAndParticle){
         CHAIR.create(blockToMakeModelFor,
                 new TextureMapping()
-                        .put(TextureSlot.PARTICLE,new Material(Identifier.parse(chairTextureAndParticle)))
+                        .put(PARTICLE,new Material(Identifier.parse(chairTextureAndParticle)))
                         .put(CHAIR_TEXTURE,new Material(Identifier.parse(chairTextureAndParticle)))
                         .put(SEAT_TEXTURE,new Material(Identifier.parse(seatTexture))),
                 blocks.modelOutput);
@@ -66,9 +68,36 @@ public class Models extends ModelProvider {
     public static void createChairCustomChairTexture(Block blockToMakeModelFor, Block blockForSeatTexture, String chairTextureAndParticle){
         CHAIR.create(blockToMakeModelFor,
                 new TextureMapping()
-                        .put(TextureSlot.PARTICLE,new Material(Identifier.parse(chairTextureAndParticle)))
+                        .put(PARTICLE,new Material(Identifier.parse(chairTextureAndParticle)))
                         .put(CHAIR_TEXTURE,new Material(Identifier.parse(chairTextureAndParticle)))
                         .put(SEAT_TEXTURE,TextureMapping.getBlockTexture(blockForSeatTexture)),
+                blocks.modelOutput);
+
+        MultiVariant standardChair = BlockModelGenerators.plainVariant(ModelLocationUtils.getModelLocation(blockToMakeModelFor));
+
+        blocks.blockStateOutput.accept(MultiVariantGenerator.dispatch(blockToMakeModelFor,standardChair).with(ROTATION_HORIZONTAL_FACING));
+    }
+
+    public static void createChairCustomChairTextureFromSide(Block blockToMakeModelFor, Block blockForSeatTexture, Block blockForChairTextures){
+        CHAIR.create(blockToMakeModelFor,
+                new TextureMapping()
+                        .put(PARTICLE,new Material(BuiltInRegistries.BLOCK.getKey(blockForChairTextures).withPrefix("block/").withSuffix("_side")))
+                        .put(CHAIR_TEXTURE,new Material(BuiltInRegistries.BLOCK.getKey(blockForChairTextures).withPrefix("block/").withSuffix("_side")))
+                        .put(SEAT_TEXTURE,TextureMapping.getBlockTexture(blockForSeatTexture)),
+                blocks.modelOutput);
+
+        MultiVariant standardChair = BlockModelGenerators.plainVariant(ModelLocationUtils.getModelLocation(blockToMakeModelFor));
+
+        blocks.blockStateOutput.accept(MultiVariantGenerator.dispatch(blockToMakeModelFor,standardChair).with(ROTATION_HORIZONTAL_FACING));
+    }
+
+    // the first block is the block to make a model for, the second uses the bottom texture if existent, and the third is uses the side texture if existent
+    public static void createChairCustomChairTextureFromSideAndBottom(Block blockToMakeModelFor, Block blockForSeatTexture, Block blockForChairTextures){
+        CHAIR.create(blockToMakeModelFor,
+                new TextureMapping()
+                        .put(PARTICLE,new Material(BuiltInRegistries.BLOCK.getKey(blockForChairTextures).withPrefix("block/").withSuffix("_side")))
+                        .put(CHAIR_TEXTURE,new Material(BuiltInRegistries.BLOCK.getKey(blockForChairTextures).withPrefix("block/").withSuffix("_side")))
+                        .put(SEAT_TEXTURE,new Material(BuiltInRegistries.BLOCK.getKey(blockForSeatTexture).withPrefix("block/").withSuffix("_bottom"))),
                 blocks.modelOutput);
 
         MultiVariant standardChair = BlockModelGenerators.plainVariant(ModelLocationUtils.getModelLocation(blockToMakeModelFor));
@@ -81,39 +110,39 @@ public class Models extends ModelProvider {
         this.blocks = blockModels;
         this.items = itemModels;
         // blocks
-        blockModels.createTrivialCube(TBlock.NOT_QUITE.get());
-        createChair(TBlock.STONE_CHAIR.get(),Blocks.COBBLESTONE,Blocks.STONE);
-        createChair(TBlock.GOLD_CHAIR.get(),Blocks.GOLD_BLOCK,Blocks.GOLD_BLOCK);
-        createChair(TBlock.QUARTZ_CHAIR.get(),Blocks.QUARTZ_BLOCK,Blocks.QUARTZ_PILLAR);
-        createChair(TBlock.NETHER_BRICK_CHAIR.get(),Blocks.CHISELED_NETHER_BRICKS,Blocks.NETHER_BRICKS);
-        createChair(TBlock.PRISMARINE_CHAIR.get(),Blocks.PRISMARINE,Blocks.PRISMARINE_BRICKS);
-        createChair(TBlock.PURPUR_CHAIR.get(),Blocks.PURPUR_BLOCK,Blocks.PURPUR_PILLAR);
-        createChair(TBlock.SCULK_CHAIR.get(),Blocks.SCULK,Blocks.SCULK_CATALYST);
-        createChairCustomChairTexture(TBlock.POOP_CHAIR.get(),Blocks.DYED_TERRACOTTA.brown(),"thingamajigs:block/poop_block");
+        blockModels.createTrivialCube(TBlocks.NOT_QUITE.get());
+        createChair(TBlocks.STONE_CHAIR.get(),Blocks.COBBLESTONE,Blocks.STONE);
+        createChair(TBlocks.GOLD_CHAIR.get(),Blocks.GOLD_BLOCK,Blocks.GOLD_BLOCK);
+        createChairCustomChairTextureFromSideAndBottom(TBlocks.QUARTZ_CHAIR.get(),Blocks.QUARTZ_BLOCK,Blocks.QUARTZ_PILLAR);
+        createChair(TBlocks.NETHER_BRICK_CHAIR.get(),Blocks.CHISELED_NETHER_BRICKS,Blocks.NETHER_BRICKS);
+        createChair(TBlocks.PRISMARINE_CHAIR.get(),Blocks.PRISMARINE,Blocks.PRISMARINE_BRICKS);
+        createChairCustomChairTextureFromSide(TBlocks.PURPUR_CHAIR.get(),Blocks.PURPUR_BLOCK,Blocks.PURPUR_PILLAR);
+        createChairCustomChairTextureFromSide(TBlocks.SCULK_CHAIR.get(),Blocks.SCULK,Blocks.SCULK_CATALYST);
+        createChairCustomChairTexture(TBlocks.POOP_CHAIR.get(),Blocks.DYED_TERRACOTTA.brown(),"thingamajigs:block/poop_block");
         // generic items
-        itemModels.generateFlatItem(TItem.THINGAMAJIG.get(),ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(TItem.TREE_RESIN.get(),ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(TItems.THINGAMAJIG.get(),ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(TItems.TREE_RESIN.get(),ModelTemplates.FLAT_ITEM);
         // furniture components
-        itemModels.generateFlatItem(TItem.BASE_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(TItem.CAR_WASH_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(TItem.COMPUTER_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(TItem.ARCADE_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(TItem.APPLIANCE_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(TItem.FACTORY_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(TItem.FURNITURE_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(TItem.GAME_CONSOLE_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(TItem.HEALTH_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(TItem.MINI_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(TItem.INFRASTRUCTURE_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(TItem.MISC_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(TItem.HOME_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(TItem.HOLIDAY_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(TItem.MUSIC_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(TItem.PHONE_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(TItem.SAFETY_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(TItem.SCIENCE_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(TItem.SPORTS_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(TItem.TECHNOLOGY_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(TItem.TOY_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(TItems.BASE_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(TItems.CAR_WASH_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(TItems.COMPUTER_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(TItems.ARCADE_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(TItems.APPLIANCE_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(TItems.FACTORY_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(TItems.FURNITURE_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(TItems.GAME_CONSOLE_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(TItems.HEALTH_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(TItems.MINI_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(TItems.INFRASTRUCTURE_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(TItems.MISC_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(TItems.HOME_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(TItems.HOLIDAY_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(TItems.MUSIC_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(TItems.PHONE_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(TItems.SAFETY_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(TItems.SCIENCE_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(TItems.SPORTS_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(TItems.TECHNOLOGY_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(TItems.TOY_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
     }
 }

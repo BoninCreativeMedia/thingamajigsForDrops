@@ -2,10 +2,7 @@ package net.rk.thingamajigs.block;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.BlockItem;
@@ -19,25 +16,27 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.TransparentBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.rk.thingamajigs.Thingamajigs;
 import net.rk.thingamajigs.block.custom.ChairBlock;
-import net.rk.thingamajigs.item.TItem;
+import net.rk.thingamajigs.block.custom.CustomizableCopyingDeco;
+import net.rk.thingamajigs.item.TItems;
 
 import java.util.function.Consumer;
 import java.util.function.Function;
 
-public class TBlock {
+public class TBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Thingamajigs.MODID);
     // todo add awning
 
     public static final BlockBehaviour.Properties COMMON_GLASS_PROPERTIES = BlockBehaviour.Properties.of()
             .noOcclusion()
-            .isValidSpawn(TBlock::never)
-            .isSuffocating(TBlock::never)
-            .isViewBlocking(TBlock::never)
-            .isRedstoneConductor(TBlock::never);
+            .isValidSpawn(TBlocks::never)
+            .isSuffocating(TBlocks::never)
+            .isViewBlocking(TBlocks::never)
+            .isRedstoneConductor(TBlocks::never);
 
     public static final DeferredBlock<Block> NOT_QUITE = registerWithDesc(
             "not_quite",
@@ -81,14 +80,18 @@ public class TBlock {
             properties -> new ChairBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SLIME_BLOCK)
                     .sound(SoundType.SLIME_BLOCK)
                     .setId(Thingamajigs.rKeyBlock("poop_chair")),SoundEvents.SLIME_BLOCK_HIT));
+    public static final DeferredBlock<Block> DIAMOND_CHAIR = register(
+            "diamond_chair",
+            properties -> new ChairBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DIAMOND_BLOCK)
+                    .sound(SoundType.METAL)
+                    .setId(Thingamajigs.rKeyBlock("diamond_chair")),SoundEvents.METAL_STEP));
+    public static final DeferredBlock<Block> IRON_CHAIR = register(
+            "iron_chair",
+            properties -> new ChairBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)
+                    .sound(SoundType.IRON)
+                    .setId(Thingamajigs.rKeyBlock("iron_chair")),SoundEvents.IRON_STEP));
 
     /*
-    public static final DeferredBlock<Block> DIAMOND_CHAIR = register("diamond_chair",
-            () -> new ChairBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DIAMOND_BLOCK),SoundEvents.METAL_HIT));
-
-    public static final DeferredBlock<Block> IRON_CHAIR = register("iron_chair",
-            () -> new ChairBlock(BlockBehaviour.Properties.of().strength(1.1f,2f),SoundEvents.METAL_HIT));
-
     public static final DeferredBlock<Block> COPPER_CHAIR = register("copper_chair",
             () -> new WeatheringCopperChairBlock(
                     TWeatheringCopperOther.State.UNAFFECTED,
@@ -123,10 +126,26 @@ public class TBlock {
                     .sound(SoundType.COPPER)));
      */
 
+    public static final DeferredBlock<Block> CUSTOMIZABLE_COPYING_DECO = register(
+            "customizable_copying_deco",
+            properties -> new CustomizableCopyingDeco(BlockBehaviour.Properties.of()
+                    .strength(0.75f)
+                    .sound(SoundType.STONE).mapColor(MapColor.STONE)
+                    .setId(Thingamajigs.rKeyBlock("customizable_copying_deco"))));
+
+    /*
+    public static final DeferredBlock<Block> OLD_LEGENDARY_COMPUTER = register("old_legendary_computer",
+            () -> new UsableComputer(BlockBehaviour.Properties.of().strength(1f,10f)
+                    .sound(SoundType.LANTERN).mapColor(MapColor.TERRACOTTA_WHITE)));
+    public static final DeferredBlock<Block> FALL_WREATH = register("fall_wreath",
+            () -> new WreathBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.ACACIA_LEAVES).sound(SoundType.SWEET_BERRY_BUSH).noCollission()));
+
+     */
+
 
     private static <T extends Block> DeferredBlock<T> registerWithDesc(String blockName, Function<BlockBehaviour.Properties, T> propertiesFunc){
         DeferredBlock<T> deferredBlock = BLOCKS.registerBlock(blockName,propertiesFunc);
-        TItem.ITEMS.registerItem(blockName,properties -> new BlockItem(deferredBlock.get(),properties.useBlockDescriptionPrefix()){
+        TItems.ITEMS.registerItem(blockName, properties -> new BlockItem(deferredBlock.get(),properties.useBlockDescriptionPrefix()){
             @Override
             public void appendHoverText(ItemStack itemStack, TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag tooltipFlag) {
                 builder.accept(Component.translatable("block.thingamajigs." + blockName + ".desc")
@@ -138,7 +157,7 @@ public class TBlock {
 
     private static <T extends Block> DeferredBlock<T> register(String blockName, Function<BlockBehaviour.Properties, T> propertiesFunc){
         DeferredBlock<T> deferredBlock = BLOCKS.registerBlock(blockName,propertiesFunc);
-        TItem.ITEMS.registerItem(blockName,properties -> new BlockItem(deferredBlock.get(),properties.useBlockDescriptionPrefix()));
+        TItems.ITEMS.registerItem(blockName, properties -> new BlockItem(deferredBlock.get(),properties.useBlockDescriptionPrefix()));
         return deferredBlock;
     }
 

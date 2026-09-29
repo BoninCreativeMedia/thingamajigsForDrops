@@ -1,9 +1,13 @@
 package net.rk.thingamajigs;
 
+import com.mojang.serialization.Codec;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.LootTableProvider;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
@@ -12,10 +16,12 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
-import net.rk.thingamajigs.block.TBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.rk.thingamajigs.block.TBlocks;
 import net.rk.thingamajigs.datagen.*;
 import net.rk.thingamajigs.entity.TEntity;
-import net.rk.thingamajigs.item.TItem;
+import net.rk.thingamajigs.item.TItems;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -37,25 +43,25 @@ public class Thingamajigs {
     public enum Category implements StringRepresentable {
         APPLIANCE("appliance",Utility.hexToInt("0xFDBE00")),
         ARCADE("arcade",Utility.hexToInt("0x3358C4")),
-        BASE("base",8421504),// <- color is gray in integer form, but could be hex 5849A4 for blueish purple
+        BASE("base",Utility.hexToInt("0x5849A4")),// could be 816EFF // <- color is gray in integer form, but could be hex 5849A4 for blueish purple
         CAR_WASH("car_wash",Utility.hexToInt("0x3C74CA")),
         COMPUTER("computer",Utility.hexToInt("0x32D18A")),
-        FACTORY("factory",Utility.hexToInt("0x767361")),
+        FACTORY("factory",Utility.hexToInt("0xF3E7A1")),
         FURNITURE("furniture",Utility.hexToInt("0x5555BE")),
-        GAME_CONSOLE("game_console",Utility.hexToInt("0x2F4961")),
+        GAME_CONSOLE("game_console",Utility.hexToInt("0x4988C3")),
         HEALTH("health",Utility.hexToInt("0xF6431F")),
         HOLIDAY("holiday",Utility.hexToInt("0x148949")),
         HOME("home",Utility.hexToInt("0x59A5B7")),
-        INFRASTRUCTURE("infrastructure",Utility.hexToInt("0x5D5D5D")),
-        MINI("mini",Utility.hexToInt("0x7F92AC")),
-        MISCELLANEOUS("miscellaneous",Utility.hexToInt("0x2D2E2F")),
+        INFRASTRUCTURE("infrastructure",Utility.hexToInt("0xAC9090")),
+        MINI("mini",Utility.hexToInt("0x8CB3E9")),
+        MISCELLANEOUS("miscellaneous",Utility.hexToInt("0x727BDD")),
         MUSIC("music",Utility.hexToInt("0x914EB7")),
-        PHONE("phone",Utility.hexToInt("0x9A3671")),
+        PHONE("phone",Utility.hexToInt("0xD7489D")),
         SAFETY("safety",Utility.hexToInt("0xBB6BB0")),
         SCIENCE("science",Utility.hexToInt("0xC484FF")),
-        SPORTS("sports",Utility.hexToInt("0x5F7139")),
-        TECHNOLOGY("technology",Utility.hexToInt("0x4F8445")),
-        TOY("toy",Utility.hexToInt("0xB4A424"));
+        SPORTS("sports",Utility.hexToInt("0x97B559")),
+        TECHNOLOGY("technology",Utility.hexToInt("0x75C566")),
+        TOY("toy",Utility.hexToInt("0xE2CE2B"));
         private final String name;
         private final int color;
         Category(String categoryName,int textColor){
@@ -84,12 +90,38 @@ public class Thingamajigs {
         return Identifier.fromNamespaceAndPath(MODID,idName);
     }
 
+    private static final DeferredRegister<DataComponentType<?>> DATA_COMPONENTS = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE,Thingamajigs.MODID);
+
+    public static final DeferredHolder<DataComponentType<?>,DataComponentType<Integer>> MONEY = DATA_COMPONENTS.register("money",
+            () -> DataComponentType.<Integer>builder()
+                    .persistent(ExtraCodecs.intRange(0,Integer.MAX_VALUE))
+                    .networkSynchronized(ByteBufCodecs.VAR_INT).build());
+
+    public static final DeferredHolder<DataComponentType<?>,DataComponentType<Integer>> MODE = DATA_COMPONENTS.register("mode",
+            () -> DataComponentType.<Integer>builder()
+                    .persistent(ExtraCodecs.intRange(0,8))
+                    .networkSynchronized(ByteBufCodecs.VAR_INT).build());
+
+    public static final DeferredHolder<DataComponentType<?>,DataComponentType<Integer>> RENDER_MODE = DATA_COMPONENTS.register("render_mode",
+            () -> DataComponentType.<Integer>builder()
+                    .persistent(ExtraCodecs.intRange(0,3))
+                    .networkSynchronized(ByteBufCodecs.VAR_INT).build());
+
+    public static final DeferredHolder<DataComponentType<?>,DataComponentType<Boolean>> RESET_PARAMETERS_ON_USE = DATA_COMPONENTS.register("reset_parameters_on_use",
+            () -> DataComponentType.<Boolean>builder()
+                    .persistent(Codec.BOOL)
+                    .networkSynchronized(ByteBufCodecs.BOOL).build());
+
     public Thingamajigs(IEventBus modEventBus, ModContainer modContainer) {
         LOGGER.debug("Thingamajigs test mode");
 
+        DATA_COMPONENTS.register(modEventBus);
         TEntity.ENTITY_TYPES.register(modEventBus);
-        TBlock.BLOCKS.register(modEventBus);
-        TItem.ITEMS.register(modEventBus);
+        TBlocks.BLOCKS.register(modEventBus);
+        // old versions need to be able to update without changing much in worlds
+        TItems.ITEMS.addAlias(Identifier.parse("thingamajigs:christmas_component"),
+                Identifier.parse("thingamajigs:holiday_component"));
+        TItems.ITEMS.register(modEventBus);
     }
 
     @SubscribeEvent
@@ -103,6 +135,7 @@ public class Thingamajigs {
                     lookupProvider
             )));
             event.createProvider(BlockTag::new);
+            event.createProvider(ItemTag::new);
             event.createProvider(Recipe.RecipeRunner::new);
         }
     }

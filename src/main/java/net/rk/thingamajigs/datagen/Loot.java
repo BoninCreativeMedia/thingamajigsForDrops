@@ -9,7 +9,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.registries.DeferredHolder;
-import net.rk.thingamajigs.block.TBlock;
+import net.rk.thingamajigs.block.TBlocks;
 import net.rk.thingamajigs.block.custom.ChairBlock;
 
 import java.util.List;
@@ -28,9 +28,9 @@ public class Loot extends BlockLootSubProvider {
         HolderLookup.RegistryLookup<Enchantment> enchantments = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
         HolderLookup.RegistryLookup<Item> items = this.registries.lookupOrThrow(Registries.ITEM);
 
-        this.dropSelf(TBlock.NOT_QUITE.get());
+        this.dropSelf(TBlocks.NOT_QUITE.get());
         //
-        List<DeferredHolder<Block,? extends Block>> registeredBlocks = TBlock.BLOCKS.getEntries().stream().filter(block -> block.value() instanceof ChairBlock).toList();
+        List<DeferredHolder<Block,? extends Block>> registeredBlocks = TBlocks.BLOCKS.getEntries().stream().filter(block -> block.value() instanceof ChairBlock).toList();
         for(DeferredHolder<Block, ?> block : registeredBlocks){
             this.dropSelf(block.get());
         }
@@ -38,9 +38,9 @@ public class Loot extends BlockLootSubProvider {
 
     @Override
     protected Iterable<Block> getKnownBlocks() {
-        return TBlock.BLOCKS.getEntries().stream().map(Holder::value)::iterator;
+        return TBlocks.BLOCKS.getEntries().stream().map(Holder::value)::iterator;
         // enable the filter when needed
-        /*.filter(x -> !x.is(TBlock.NOT_QUITE)
+        /*.filter(x -> !x.is(TBlocks.NOT_QUITE)
                 ).map(block -> (Block)block.value()).toList();*/
     }
 }

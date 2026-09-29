@@ -11,9 +11,11 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.rk.thingamajigs.blockentity.TBlockEntity;
 import net.rk.thingamajigs.entity.TEntity;
-import net.rk.thingamajigs.item.TItem;
+import net.rk.thingamajigs.item.TItems;
 import net.rk.thingamajigs.render.ChairRenderer;
+import net.rk.thingamajigs.render.CustomizableCopyingDecoBERenderer;
 
 @Mod(value = Thingamajigs.MODID, dist = Dist.CLIENT)
 public class ThingamajigsClient {
@@ -22,9 +24,9 @@ public class ThingamajigsClient {
 
     public static final DeferredHolder<CreativeModeTab,CreativeModeTab> thingamajigsMainTab = CREATIVE_TABS.register("thingamajigs_creative_mode_tab",
             () -> CreativeModeTab.builder()
-                    .icon(() -> TItem.THINGAMAJIG.get().getDefaultInstance())
+                    .icon(() -> TItems.THINGAMAJIG.get().getDefaultInstance())
                     .title(Component.translatable("itemGroup.thingamajigs.decorations"))
-                    .displayItems(TItem.ITEMS.getEntries())
+                    .displayItems(TItems.ITEMS.getEntries())
                     .build());
 
     public ThingamajigsClient(IEventBus modEventBus, ModContainer modContainer){
@@ -40,6 +42,7 @@ public class ThingamajigsClient {
 
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers registerRenderers){
         registerRenderers.registerEntityRenderer(TEntity.CHAIR.get(), ChairRenderer::new);
+        registerRenderers.registerBlockEntityRenderer(TBlockEntity.CUSTOMIZABLE_COPYING_DECO_BE.get(), CustomizableCopyingDecoBERenderer::new);
     }
 
     public static void buildCreativeTabContents(BuildCreativeModeTabContentsEvent event){

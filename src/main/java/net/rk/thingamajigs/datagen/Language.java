@@ -5,8 +5,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 import net.rk.thingamajigs.Thingamajigs;
-import net.rk.thingamajigs.block.TBlock;
-import net.rk.thingamajigs.item.TItem;
+import net.rk.thingamajigs.block.TBlocks;
+import net.rk.thingamajigs.item.TItems;
 
 public class Language extends LanguageProvider {
     public Language(PackOutput output) {
@@ -29,33 +29,33 @@ public class Language extends LanguageProvider {
         add("itemGroup.thingamajigs.decorations","Thingamajigs");
 
         // blocks
-        addBlockWithDescription(TBlock.NOT_QUITE.get(),"The Not Quite Block","It wanted to be self similar, but is not");
-        add(TBlock.STONE_CHAIR.get(),"Stone Chair");
+        addBlockWithDescription(TBlocks.NOT_QUITE.get(),"The Not Quite Block","It wanted to be self similar, but is not");
+        add(TBlocks.STONE_CHAIR.get(),"Stone Chair");
 
         // items
-        add(TItem.THINGAMAJIG.get(),"Thingamajig");
-        add(TItem.TREE_RESIN.get(),"Tree Resin");
-        add(TItem.APPLIANCE_COMPONENT.get(),"Appliance Component");
-        add(TItem.ARCADE_COMPONENT.get(),"Arcade Component");
-        add(TItem.BASE_COMPONENT.get(),"Base Component");
-        add(TItem.CAR_WASH_COMPONENT.get(),"Car Wash Component");
-        add(TItem.COMPUTER_COMPONENT.get(),"Computer Component");
-        add(TItem.FACTORY_COMPONENT.get(),"Factory Component");
-        add(TItem.FURNITURE_COMPONENT.get(),"Furniture Component");
-        add(TItem.GAME_CONSOLE_COMPONENT.get(),"Game Console Component");
-        add(TItem.HEALTH_COMPONENT.get(),"Health Component");
-        add(TItem.HOLIDAY_COMPONENT.get(),"Holiday Component");
-        add(TItem.HOME_COMPONENT.get(),"Home Component");
-        add(TItem.INFRASTRUCTURE_COMPONENT.get(),"Infrastructure Component");
-        add(TItem.MINI_COMPONENT.get(),"Miniature Component");
-        add(TItem.MISC_COMPONENT.get(),"Miscellaneous Component");
-        add(TItem.MUSIC_COMPONENT.get(),"Music Component");
-        add(TItem.PHONE_COMPONENT.get(),"Phone Component");
-        add(TItem.SAFETY_COMPONENT.get(),"Safety Component");
-        add(TItem.SCIENCE_COMPONENT.get(),"Science Component");
-        add(TItem.SPORTS_COMPONENT.get(),"Sports Component");
-        add(TItem.TECHNOLOGY_COMPONENT.get(),"Technology Component");
-        add(TItem.TOY_COMPONENT.get(),"Toy Component");
+        add(TItems.THINGAMAJIG.get(),"Thingamajig");
+        add(TItems.TREE_RESIN.get(),"Tree Resin");
+        add(TItems.APPLIANCE_COMPONENT.get(),"Appliance Component");
+        add(TItems.ARCADE_COMPONENT.get(),"Arcade Component");
+        add(TItems.BASE_COMPONENT.get(),"Base Component");
+        add(TItems.CAR_WASH_COMPONENT.get(),"Car Wash Component");
+        add(TItems.COMPUTER_COMPONENT.get(),"Computer Component");
+        add(TItems.FACTORY_COMPONENT.get(),"Factory Component");
+        add(TItems.FURNITURE_COMPONENT.get(),"Furniture Component");
+        add(TItems.GAME_CONSOLE_COMPONENT.get(),"Game Console Component");
+        add(TItems.HEALTH_COMPONENT.get(),"Health Component");
+        add(TItems.HOLIDAY_COMPONENT.get(),"Holiday Component");
+        add(TItems.HOME_COMPONENT.get(),"Home Component");
+        add(TItems.INFRASTRUCTURE_COMPONENT.get(),"Infrastructure Component");
+        add(TItems.MINI_COMPONENT.get(),"Miniature Component");
+        add(TItems.MISC_COMPONENT.get(),"Miscellaneous Component");
+        add(TItems.MUSIC_COMPONENT.get(),"Music Component");
+        add(TItems.PHONE_COMPONENT.get(),"Phone Component");
+        add(TItems.SAFETY_COMPONENT.get(),"Safety Component");
+        add(TItems.SCIENCE_COMPONENT.get(),"Science Component");
+        add(TItems.SPORTS_COMPONENT.get(),"Sports Component");
+        add(TItems.TECHNOLOGY_COMPONENT.get(),"Technology Component");
+        add(TItems.TOY_COMPONENT.get(),"Toy Component");
 
         // categories
         addCategory(Thingamajigs.Category.APPLIANCE,"Appliance","Can craft electronic appliances used in many places");

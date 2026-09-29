@@ -1,16 +1,39 @@
 package net.rk.thingamajigs.item;
 
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.CommonComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.SlotAccess;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ClickAction;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.rk.thingamajigs.Thingamajigs;
+import net.rk.thingamajigs.Utility;
 
-public class TItem {
+public class TItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Thingamajigs.MODID);
 
     public static final DeferredItem<Item> THINGAMAJIG = ITEMS.registerItem("thingamajig",(properties -> new Item(
-            new Item.Properties().setId(Thingamajigs.rKeyItem("thingamajig"))
-    )));
+            new Item.Properties()
+                    .component(DataComponents.TOOLTIP_STYLE,Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"thingamajigs_special"))
+                    .setId(Thingamajigs.rKeyItem("thingamajig"))
+    ){
+        @Override
+        public Component getName(ItemStack itemStack) {
+            if(itemStack.has(DataComponents.CUSTOM_NAME)){
+                return itemStack.getComponents().getOrDefault(DataComponents.CUSTOM_NAME, CommonComponents.EMPTY);
+            }
+            return Component.translatable("item.thingamajigs.thingamajig")
+                    .withColor(Utility.hexToInt("0x7044F6"));
+        }
+    }));
 
     public static final DeferredItem<Item> BASE_COMPONENT = ITEMS.registerItem("base_component",(properties -> new DecorationComponent(
             new Item.Properties().setId(Thingamajigs.rKeyItem("base_component")),Thingamajigs.Category.BASE
@@ -79,4 +102,32 @@ public class TItem {
     public static final DeferredItem<Item> TREE_RESIN = ITEMS.registerItem("tree_resin",(properties -> new Item(
             new Item.Properties().setId(Thingamajigs.rKeyItem("tree_resin"))
     )));
+
+    // customization tools
+    public static final DeferredItem<Item> CUSTOMIZATION_TOOL = ITEMS.register("customization_tool",
+            () -> new CustomizationTool(new Item.Properties()));
+    public static final DeferredItem<Item> RENDERING_TOOL = ITEMS.register("rendering_tool",
+            () -> new CustomizationTool(new Item.Properties()){
+                @Override
+                public void onCraftedPostProcess(ItemStack stack, Level level) {
+                    onCraftedPostProcessRenderingTool(stack,level);
+                }
+
+                @Override
+                public ItemStack getDefaultInstance() {
+                    return getDefaultInstanceRenderingTool();
+                }
+
+                @Override
+                public InteractionResult useOn(UseOnContext context) {
+                    return useOnRenderMode(context);
+                }
+
+                @Override
+                public boolean overrideOtherStackedOnMe(ItemStack stack, ItemStack other, Slot slot, ClickAction action, Player player, SlotAccess access) {
+                    return overrideOtherStackedOnMeRenderMode(stack,other,slot,action,player,access);
+                }
+            });
+    public static final DeferredItem<Item> RANDOMIZE_AND_RESET_TOOL = ITEMS.register("randomize_and_reset_tool",
+            () -> new RandomizeAndResetTool(new Item.Properties()));
 }

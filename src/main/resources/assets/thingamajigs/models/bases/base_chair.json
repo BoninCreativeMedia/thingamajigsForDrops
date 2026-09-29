@@ -2,9 +2,9 @@
 	"format_version": "1.9.0",
 	"credit": "Made By CreativeMasterBonin",
 	"textures": {
-		"particle": "block/stone",
 		"chair": "block/stone",
-		"seat": "block/cobblestone"
+		"seat": "block/cobblestone",
+		"particle": "#chair"
 	},
 	"elements": [
 		{
