@@ -30,6 +30,7 @@ public class Language extends LanguageProvider {
 
         // blocks
         addBlockWithDescription(TBlocks.NOT_QUITE.get(),"The Not Quite Block","It wanted to be self similar, but is not");
+        addBlockWithDescription(TBlocks.CUSTOMIZABLE_COPYING_DECO.get(),"Customizable Copying Deco","Can be customized with the Customization, Randomize, and Rendering tools");
         add(TBlocks.STONE_CHAIR.get(),"Stone Chair");
         add(TBlocks.GOLD_CHAIR.get(),"Gold Chair");
         add(TBlocks.QUARTZ_CHAIR.get(),"Quartz Chair");
@@ -43,6 +44,9 @@ public class Language extends LanguageProvider {
 
         // items
         add(TItems.THINGAMAJIG.get(),"Thingamajig");
+        add(TItems.CUSTOMIZATION_TOOL.get(),"Customization Tool");
+        add(TItems.RENDERING_TOOL.get(),"Rendering Tool");
+        add(TItems.RANDOMIZE_AND_RESET_TOOL.get(),"Randomize Tool");
         add(TItems.TREE_RESIN.get(),"Tree Resin");
         add(TItems.APPLIANCE_COMPONENT.get(),"Appliance Component");
         add(TItems.ARCADE_COMPONENT.get(),"Arcade Component");
@@ -65,6 +69,14 @@ public class Language extends LanguageProvider {
         add(TItems.SPORTS_COMPONENT.get(),"Sports Component");
         add(TItems.TECHNOLOGY_COMPONENT.get(),"Technology Component");
         add(TItems.TOY_COMPONENT.get(),"Toy Component");
+
+        // descriptions
+        add("item.thingamajigs.customization_tool.desc","Can rotate, translate and scale the Customizable Copying Deco, right click in inventory to change mutation mode");
+        add("item.thingamajigs.rendering_tool.desc","Can change the Customizable Copying Deco render type, right click in inventory to change render mode");
+        add("item.thingamajigs.randomize_and_reset_tool.desc","Can randomize the translation of the Customizable Copying Deco, right click in inventory to toggle facing rotation ability when resetting");
+        add("item.thingamajigs.customization_tool.mode","Mutate Mode: %s");
+        add("item.thingamajigs.rendering_tool.mode","Render Mode: %s");
+        add("item.thingamajigs.randomize_and_reset_tool.rotate_when_resetting","Rotate When Resetting: %s");
 
         // categories
         addCategory(Thingamajigs.Category.APPLIANCE,"Appliance","Can craft electronic appliances used in many places");

@@ -7,6 +7,7 @@ import java.util.Random;
 
 public class Utility{
     private static final Throwable BAD_HEX_COLOR_CODE = new Throwable("bad HEX color String provided as argument");
+    public static final String HAS_ITEM = "has_item";
     public static int hexToInt(String hex){
         // for normal length that a hex code should be
         if(hex.length() >= 10){

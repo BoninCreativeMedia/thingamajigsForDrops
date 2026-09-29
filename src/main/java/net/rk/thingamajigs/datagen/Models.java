@@ -7,18 +7,22 @@ import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.model.*;
 import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.client.model.generators.blockstate.CustomBlockStateModelBuilder;
 import net.rk.thingamajigs.Thingamajigs;
 import net.rk.thingamajigs.block.TBlocks;
 import net.rk.thingamajigs.item.TItems;
 
 import java.util.Optional;
+import java.util.stream.Stream;
 
-import static net.minecraft.client.data.models.BlockModelGenerators.ROTATION_HORIZONTAL_FACING;
+import static net.minecraft.client.data.models.BlockModelGenerators.*;
 
 public class Models extends ModelProvider {
     private static BlockModelGenerators blocks;
@@ -111,7 +115,6 @@ public class Models extends ModelProvider {
         this.items = itemModels;
         // blocks
         blockModels.createTrivialCube(TBlocks.NOT_QUITE.get());
-        blockModels.createAirLikeBlock(TBlocks.CUSTOMIZABLE_COPYING_DECO.get(),TItems.THINGAMAJIG.get());
         createChair(TBlocks.STONE_CHAIR.get(),Blocks.COBBLESTONE,Blocks.STONE);
         createChair(TBlocks.GOLD_CHAIR.get(),Blocks.GOLD_BLOCK,Blocks.GOLD_BLOCK);
         createChairCustomChairTextureFromSideAndBottom(TBlocks.QUARTZ_CHAIR.get(),Blocks.QUARTZ_BLOCK,Blocks.QUARTZ_PILLAR);
@@ -122,6 +125,8 @@ public class Models extends ModelProvider {
         createChairCustomChairTexture(TBlocks.POOP_CHAIR.get(),Blocks.DYED_TERRACOTTA.brown(),"thingamajigs:block/poop_block");
         createChair(TBlocks.DIAMOND_CHAIR.get(),Blocks.DIAMOND_BLOCK,Blocks.DIAMOND_BLOCK);
         createChair(TBlocks.IRON_CHAIR.get(),Blocks.IRON_BLOCK,Blocks.IRON_BLOCK);
+        blockModels.blockStateOutput.accept(createSimpleBlock(TBlocks.CUSTOMIZABLE_COPYING_DECO.get(),
+                plainVariant(Identifier.parse("thingamajigs:block/customizable_copying_deco"))));
         // generic items
         itemModels.generateFlatItem(TItems.THINGAMAJIG.get(),ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TItems.TREE_RESIN.get(),ModelTemplates.FLAT_ITEM);
@@ -150,5 +155,15 @@ public class Models extends ModelProvider {
         itemModels.generateFlatItem(TItems.SPORTS_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TItems.TECHNOLOGY_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TItems.TOY_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
+    }
+
+    @Override
+    protected Stream<? extends Holder<Block>> getKnownBlocks() {
+        return TBlocks.BLOCKS.getEntries().stream().filter(x -> !x.is(TBlocks.CUSTOMIZABLE_COPYING_DECO));
+    }
+
+    @Override
+    protected Stream<? extends Holder<Item>> getKnownItems() {
+        return TItems.ITEMS.getEntries().stream().filter(x -> !x.is(TBlocks.CUSTOMIZABLE_COPYING_DECO.get().asItem().builtInRegistryHolder()));
     }
 }
