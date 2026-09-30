@@ -293,9 +293,12 @@ public class Models extends ModelProvider {
         this.items = itemModels;
         // blocks
         blockModels.createTrivialCube(TBlocks.NOT_QUITE.get());
+        blockModels.createTrivialCube(TBlocks.MYSTERIOUS_WOOL.get());
+        blockModels.createTrivialCube(TBlocks.OLD_TEAL_WOOL.get());
         // tables
         createTable(TBlocks.STONE_TABLE.get(),Blocks.STONE,Blocks.STONE);
-        // chairs
+
+        // chairss
         createChair(TBlocks.STONE_CHAIR.get(),Blocks.COBBLESTONE,Blocks.STONE);
         createChair(TBlocks.GOLD_CHAIR.get(),Blocks.GOLD_BLOCK,Blocks.GOLD_BLOCK);
         createChairCustomChairTextureFromSideAndBottom(TBlocks.QUARTZ_CHAIR.get(),Blocks.QUARTZ_BLOCK,Blocks.QUARTZ_PILLAR);

@@ -31,6 +31,8 @@ public class Language extends LanguageProvider {
         // blocks
         addBlockWithDescription(TBlocks.NOT_QUITE.get(),"The Not Quite Block","It wanted to be self similar, but is not");
         addBlockWithDescription(TBlocks.CUSTOMIZABLE_COPYING_DECO.get(),"Customizable Copying Deco","Can be customized with the Customization, Randomize, and Rendering tools");
+        addBlockWithDescription(TBlocks.MYSTERIOUS_WOOL.get(),"Mysterious Wool","It's design comes from another dimension");
+        add(TBlocks.OLD_TEAL_WOOL.get(),"Old Teal Wool");
         // tables
         add(TBlocks.STONE_TABLE.get(),"Stone Table");
         // chairs

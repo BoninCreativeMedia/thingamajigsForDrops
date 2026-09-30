@@ -33,6 +33,24 @@ public class Recipe extends RecipeProvider {
                 .save(output);
         toBlockFromNineItems(TItems.THINGAMAJIG.asItem(),TBlocks.NOT_QUITE.asItem());
         fromBlockToNItems(TBlocks.NOT_QUITE.asItem(),TItems.THINGAMAJIG.asItem(),9,"thingamajig_stack_from_not_quite");
+        // wool
+        shapeless(RecipeCategory.MISC,TBlocks.MYSTERIOUS_WOOL.asItem(),1)
+                .requires(ItemTags.WOOL)
+                .requires(TItems.THINGAMAJIG_GLOB)
+                .requires(Items.DYE.magenta())
+                .requires(Items.DYE.pink())
+                .unlockedBy(Utility.HAS_ITEM,has(TItems.THINGAMAJIG_GLOB))
+                .group("wool")
+                .save(output);
+        shapeless(RecipeCategory.MISC,TBlocks.OLD_TEAL_WOOL.asItem(),1)
+                .requires(ItemTags.WOOL)
+                .requires(TItems.THINGAMAJIG_GLOB)
+                .requires(Items.DYE.cyan())
+                .requires(Items.DYE.lightBlue())
+                .unlockedBy(Utility.HAS_ITEM,has(TItems.THINGAMAJIG_GLOB))
+                .group("wool")
+                .save(output);
+        // components
         this.generateComponents();
         // features
         chair(Items.STICK,Items.STONE,TBlocks.STONE_CHAIR.asItem());

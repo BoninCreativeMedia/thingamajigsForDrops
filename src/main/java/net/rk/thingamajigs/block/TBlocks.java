@@ -3,6 +3,7 @@ package net.rk.thingamajigs.block;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.references.BlockItemId;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.BlockItem;
@@ -10,10 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.TransparentBlock;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
@@ -22,6 +20,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.rk.thingamajigs.Thingamajigs;
 import net.rk.thingamajigs.block.custom.ChairBlock;
 import net.rk.thingamajigs.block.custom.CustomizableCopyingDeco;
+import net.rk.thingamajigs.block.custom.GlowBlock;
 import net.rk.thingamajigs.block.custom.TableBlock;
 import net.rk.thingamajigs.item.TItems;
 
@@ -46,12 +45,87 @@ public class TBlocks {
                     .setId(Thingamajigs.rKeyBlock("not_quite"))
                     .sound(SoundType.NETHERITE_BLOCK)
                     .lightLevel(state -> 7)));
+    // wool
+    public static final DeferredBlock<Block> MYSTERIOUS_WOOL = registerWithDesc(
+            "mysterious_wool",
+            properties -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.pink())
+                    .setId(Thingamajigs.rKeyBlock("mysterious_wool"))));
+    public static final DeferredBlock<Block> OLD_TEAL_WOOL = register(
+            "old_teal_wool",
+            properties -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.cyan())
+                    .setId(Thingamajigs.rKeyBlock("old_teal_wool"))));
+    // glow blocks
+    public static final DeferredBlock<Block> WHITE_GLOW_BLOCK = register(
+            "white_glow_block",
+            properties -> new GlowBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DYED_TERRACOTTA.white())
+                    .setId(Thingamajigs.rKeyBlock("white_glow_block"))));
+    public static final DeferredBlock<Block> LIGHT_GRAY_GLOW_BLOCK = register(
+            "light_gray_glow_block",
+            properties -> new GlowBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DYED_TERRACOTTA.lightGray())
+                    .setId(Thingamajigs.rKeyBlock("light_gray_glow_block"))));
+    public static final DeferredBlock<Block> GRAY_GLOW_BLOCK = register(
+            "gray_glow_block",
+            properties -> new GlowBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DYED_TERRACOTTA.gray())
+                    .setId(Thingamajigs.rKeyBlock("gray_glow_block"))));
+    public static final DeferredBlock<Block> BLACK_GLOW_BLOCK = register(
+            "black_glow_block",
+            properties -> new GlowBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DYED_TERRACOTTA.black())
+                    .setId(Thingamajigs.rKeyBlock("black_glow_block"))));
+    public static final DeferredBlock<Block> BROWN_GLOW_BLOCK = register(
+            "brown_glow_block",
+            properties -> new GlowBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DYED_TERRACOTTA.brown())
+                    .setId(Thingamajigs.rKeyBlock("brown_glow_block"))));
+    public static final DeferredBlock<Block> RED_GLOW_BLOCK = register(
+            "red_glow_block",
+            properties -> new GlowBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DYED_TERRACOTTA.red())
+                    .setId(Thingamajigs.rKeyBlock("red_glow_block"))));
+    public static final DeferredBlock<Block> ORANGE_GLOW_BLOCK = register(
+            "orange_glow_block",
+            properties -> new GlowBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DYED_TERRACOTTA.orange())
+                    .setId(Thingamajigs.rKeyBlock("orange_glow_block"))));
+    public static final DeferredBlock<Block> YELLOW_GLOW_BLOCK = register(
+            "yellow_glow_block",
+            properties -> new GlowBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DYED_TERRACOTTA.yellow())
+                    .setId(Thingamajigs.rKeyBlock("yellow_glow_block"))));
+    public static final DeferredBlock<Block> LIME_GLOW_BLOCK = register(
+            "lime_glow_block",
+            properties -> new GlowBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DYED_TERRACOTTA.lime())
+                    .setId(Thingamajigs.rKeyBlock("lime_glow_block"))));
+    public static final DeferredBlock<Block> GREEN_GLOW_BLOCK = register(
+            "green_glow_block",
+            properties -> new GlowBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DYED_TERRACOTTA.green())
+                    .setId(Thingamajigs.rKeyBlock("green_glow_block"))));
+    public static final DeferredBlock<Block> CYAN_GLOW_BLOCK = register(
+            "cyan_glow_block",
+            properties -> new GlowBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DYED_TERRACOTTA.cyan())
+                    .setId(Thingamajigs.rKeyBlock("cyan_glow_block"))));
+    public static final DeferredBlock<Block> LIGHT_BLUE_GLOW_BLOCK = register(
+            "light_blue_glow_block",
+            properties -> new GlowBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DYED_TERRACOTTA.lightBlue())
+                    .setId(Thingamajigs.rKeyBlock("light_blue_glow_block"))));
+    public static final DeferredBlock<Block> BLUE_GLOW_BLOCK = register(
+            "blue_glow_block",
+            properties -> new GlowBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DYED_TERRACOTTA.blue())
+                    .setId(Thingamajigs.rKeyBlock("blue_glow_block"))));
+    public static final DeferredBlock<Block> PURPLE_GLOW_BLOCK = register(
+            "purple_glow_block",
+            properties -> new GlowBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DYED_TERRACOTTA.purple())
+                    .setId(Thingamajigs.rKeyBlock("purple_glow_block"))));
+    public static final DeferredBlock<Block> MAGENTA_GLOW_BLOCK = register(
+            "magenta_glow_block",
+            properties -> new GlowBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DYED_TERRACOTTA.magenta())
+                    .setId(Thingamajigs.rKeyBlock("magenta_glow_block"))));
+    public static final DeferredBlock<Block> PINK_GLOW_BLOCK = register(
+            "pink_glow_block",
+            properties -> new GlowBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DYED_TERRACOTTA.pink())
+                    .setId(Thingamajigs.rKeyBlock("pink_glow_block"))));
 
+    // tables
     public static final DeferredBlock<Block> STONE_TABLE = register(
             "stone_table",
             properties -> new TableBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE)
                     .setId(Thingamajigs.rKeyBlock("stone_table"))));
-
+    // chairs
     public static final DeferredBlock<Block> STONE_CHAIR = register(
             "stone_chair",
             properties -> new ChairBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE)
@@ -132,7 +206,7 @@ public class TBlocks {
                     .sound(SoundType.COPPER)));
      */
 
-    public static final DeferredBlock<Block> CUSTOMIZABLE_COPYING_DECO = register(
+    public static final DeferredBlock<Block> CUSTOMIZABLE_COPYING_DECO = registerWithDesc(
             "customizable_copying_deco",
             properties -> new CustomizableCopyingDeco(BlockBehaviour.Properties.of()
                     .strength(0.75f)
