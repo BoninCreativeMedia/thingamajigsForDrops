@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.rk.thingamajigs.block.TBlocks;
 import net.rk.thingamajigs.block.custom.ChairBlock;
+import net.rk.thingamajigs.block.custom.TableBlock;
 
 import java.util.List;
 import java.util.Set;
@@ -31,7 +32,7 @@ public class Loot extends BlockLootSubProvider {
         this.dropSelf(TBlocks.NOT_QUITE.get());
         this.add(TBlocks.CUSTOMIZABLE_COPYING_DECO.get(),noDrop());
         //
-        List<DeferredHolder<Block,? extends Block>> registeredBlocks = TBlocks.BLOCKS.getEntries().stream().filter(block -> block.value() instanceof ChairBlock).toList();
+        List<DeferredHolder<Block,? extends Block>> registeredBlocks = TBlocks.BLOCKS.getEntries().stream().filter(block -> block.value() instanceof ChairBlock || block.value() instanceof TableBlock).toList();
         for(DeferredHolder<Block, ?> block : registeredBlocks){
             this.dropSelf(block.get());
         }

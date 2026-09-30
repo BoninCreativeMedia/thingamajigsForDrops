@@ -5,10 +5,12 @@ import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.*;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.data.BlockFamily;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
@@ -17,6 +19,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.client.model.generators.blockstate.CustomBlockStateModelBuilder;
 import net.rk.thingamajigs.Thingamajigs;
 import net.rk.thingamajigs.block.TBlocks;
+import net.rk.thingamajigs.block.custom.TableBlock;
 import net.rk.thingamajigs.item.TItems;
 
 import java.util.Optional;
@@ -34,6 +37,8 @@ public class Models extends ModelProvider {
 
     public static TextureSlot CHAIR_TEXTURE = TextureSlot.create("chair");
     public static TextureSlot SEAT_TEXTURE = TextureSlot.create("seat");
+    public static TextureSlot TABLETOP = TextureSlot.create("tabletop");
+    public static TextureSlot LEG = TextureSlot.create("leg");
     public static TextureSlot PARTICLE = TextureSlot.create("particle");
 
     public static ModelTemplate CHAIR = new ModelTemplate(
@@ -42,6 +47,179 @@ public class Models extends ModelProvider {
             CHAIR_TEXTURE,
             SEAT_TEXTURE
     );
+
+    public static ModelTemplate TABLE = new ModelTemplate(
+            Optional.of(Identifier.parse("thingamajigs:bases/base_table")),
+            Optional.empty(),
+            TABLETOP,
+            LEG
+    );
+    public static ModelTemplate TABLE_CORNER = new ModelTemplate(
+            Optional.of(Identifier.parse("thingamajigs:bases/base_table_corner")),
+            Optional.empty(),
+            TABLETOP,
+            LEG
+    );
+    public static ModelTemplate TABLE_EDGE = new ModelTemplate(
+            Optional.of(Identifier.parse("thingamajigs:bases/base_table_edge")),
+            Optional.empty(),
+            TABLETOP,
+            LEG
+    );
+    public static ModelTemplate TABLE_MIDDLE = new ModelTemplate(
+            Optional.of(Identifier.parse("thingamajigs:bases/base_table_middle")),
+            Optional.empty(),
+            TABLETOP,
+            LEG
+    );
+
+    public static void createTable(Block blockToMakeModelFor, Block blockToUseAsTableTop, Block blockToUseAsTableLegs){
+        Identifier modelLocationBase = BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor);
+        TABLE.create(blockToMakeModelFor,
+                new TextureMapping()
+                        .put(PARTICLE,TextureMapping.getBlockTexture(blockToUseAsTableTop))
+                        .put(TABLETOP,TextureMapping.getBlockTexture(blockToUseAsTableTop))
+                        .put(LEG,TextureMapping.getBlockTexture(blockToUseAsTableLegs)),
+                blocks.modelOutput);
+        TABLE_CORNER.createWithOverride(blockToMakeModelFor,"_corner",
+                new TextureMapping()
+                        .put(PARTICLE,TextureMapping.getBlockTexture(blockToUseAsTableTop))
+                        .put(TABLETOP,TextureMapping.getBlockTexture(blockToUseAsTableTop))
+                        .put(LEG,TextureMapping.getBlockTexture(blockToUseAsTableLegs)),
+                blocks.modelOutput);
+        TABLE_EDGE.createWithOverride(blockToMakeModelFor,"_edge",
+                new TextureMapping()
+                        .put(PARTICLE,TextureMapping.getBlockTexture(blockToUseAsTableTop))
+                        .put(TABLETOP,TextureMapping.getBlockTexture(blockToUseAsTableTop))
+                        .put(LEG,TextureMapping.getBlockTexture(blockToUseAsTableLegs)),
+                blocks.modelOutput);
+        TABLE_MIDDLE.createWithOverride(blockToMakeModelFor,"_middle",
+                new TextureMapping()
+                        .put(PARTICLE,TextureMapping.getBlockTexture(blockToUseAsTableTop))
+                        .put(TABLETOP,TextureMapping.getBlockTexture(blockToUseAsTableTop))
+                        .put(LEG,TextureMapping.getBlockTexture(blockToUseAsTableLegs)),
+                blocks.modelOutput);
+
+        // all the table block states possible and the associated models, accounting for rotation to match an opposing block
+        blocks.blockStateOutput.accept(
+                MultiVariantGenerator.dispatch(blockToMakeModelFor)
+                        .with(
+                                PropertyDispatch.initial(
+                                        // all block states this generator will account for
+                                        TableBlock.NORTH,TableBlock.SOUTH,TableBlock.EAST,TableBlock.WEST)
+                                        .select(false,false,false,false,
+                                                variant(plainModel(ModelLocationUtils.getModelLocation(blockToMakeModelFor))
+                                                        .withUvLock(true)))
+                                        // facing towards pieces
+                                        // north facing towards (opposing table would be south)
+                                        .select(true,false,false,false,
+                                                variant(plainModel(Identifier.parse(
+                                                        BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor).getNamespace() +
+                                                                ":block/" +
+                                                                BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor).getPath() +
+                                                                "_edge")).with(Y_ROT_270).withUvLock(true)))
+                                        // south facing towards (opposing table would be north)
+                                        .select(false,true,false,false,
+                                                variant(plainModel(Identifier.parse(
+                                                        BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor).getNamespace() +
+                                                                ":block/" +
+                                                                BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor).getPath() +
+                                                                "_edge")).with(Y_ROT_90).withUvLock(true)))
+                                        // east facing towards (opposing table would be west)
+                                        .select(false,false,true,false,
+                                                variant(plainModel(Identifier.parse(
+                                                        BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor).getNamespace() +
+                                                                ":block/" +
+                                                                BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor).getPath() +
+                                                                "_edge")).withUvLock(true)))
+                                        // west facing towards (opposing table would be east)
+                                        .select(false,false,false,true,
+                                                variant(plainModel(Identifier.parse(
+                                                        BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor).getNamespace() +
+                                                                ":block/" +
+                                                                BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor).getPath() +
+                                                                "_edge")).with(Y_ROT_180).withUvLock(true)))
+                                        // corner pieces
+                                        // northeast corner
+                                        .select(true,false,true,false,
+                                                variant(plainModel(Identifier.parse(
+                                                        BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor).getNamespace() +
+                                                                ":block/" +
+                                                                BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor).getPath() +
+                                                                "_corner")).with(Y_ROT_270).withUvLock(true)))
+                                        // southeast corner
+                                        .select(false,true,true,false,
+                                                variant(plainModel(Identifier.parse(
+                                                        BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor).getNamespace() +
+                                                                ":block/" +
+                                                                BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor).getPath() +
+                                                                "_corner")).withUvLock(true)))
+                                        // southwest corner
+                                        .select(false,true,false,true,
+                                                variant(plainModel(Identifier.parse(
+                                                        BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor).getNamespace() +
+                                                                ":block/" +
+                                                                BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor).getPath() +
+                                                                "_corner")).with(Y_ROT_90).withUvLock(true)))
+                                        // northwest corner
+                                        .select(true,false,false,true,
+                                                variant(plainModel(Identifier.parse(
+                                                        BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor).getNamespace() +
+                                                                ":block/" +
+                                                                BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor).getPath() +
+                                                                "_corner")).with(Y_ROT_180).withUvLock(true)))
+                                        // middle pieces
+                                        // nse
+                                        .select(true,true,true,false,
+                                                variant(plainModel(Identifier.parse(
+                                                        BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor).getNamespace() +
+                                                                ":block/" +
+                                                                BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor).getPath() +
+                                                                "_middle")).withUvLock(true)))
+                                        // esw
+                                        .select(false,true,true,true,
+                                                variant(plainModel(Identifier.parse(
+                                                        BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor).getNamespace() +
+                                                                ":block/" +
+                                                                BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor).getPath() +
+                                                                "_middle")).withUvLock(true)))
+                                        // nsw
+                                        .select(true,true,false,true,
+                                                variant(plainModel(Identifier.parse(
+                                                        BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor).getNamespace() +
+                                                                ":block/" +
+                                                                BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor).getPath() +
+                                                                "_middle")).withUvLock(true)))
+                                        // new (it's not new, rather north, east and west, respectively)
+                                        .select(true,false,true,true,
+                                                variant(plainModel(Identifier.parse(
+                                                        BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor).getNamespace() +
+                                                                ":block/" +
+                                                                BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor).getPath() +
+                                                                "_middle")).withUvLock(true)))
+                                        // nsew
+                                        .select(true,true,true,true,
+                                                variant(plainModel(Identifier.parse(
+                                                        BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor).getNamespace() +
+                                                                ":block/" +
+                                                                BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor).getPath() +
+                                                                "_middle")).withUvLock(true)))
+                                        // north-south
+                                        .select(true,true,false,false,
+                                                variant(plainModel(Identifier.parse(
+                                                        BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor).getNamespace() +
+                                                                ":block/" +
+                                                                BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor).getPath() +
+                                                                "_middle")).withUvLock(true)))
+                                        // east-west
+                                        .select(false,false,true,true,
+                                                variant(plainModel(Identifier.parse(
+                                                        BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor).getNamespace() +
+                                                                ":block/" +
+                                                                BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor).getPath() +
+                                                                "_middle")).withUvLock(true)))
+        ));
+    }
 
     public static void createChair(Block blockToMakeModelFor, Block blockToUseAsSeatTexture, Block blockToUseAsChairTextureAndParticle){
         CHAIR.create(blockToMakeModelFor,
@@ -115,6 +293,9 @@ public class Models extends ModelProvider {
         this.items = itemModels;
         // blocks
         blockModels.createTrivialCube(TBlocks.NOT_QUITE.get());
+        // tables
+        createTable(TBlocks.STONE_TABLE.get(),Blocks.STONE,Blocks.STONE);
+        // chairs
         createChair(TBlocks.STONE_CHAIR.get(),Blocks.COBBLESTONE,Blocks.STONE);
         createChair(TBlocks.GOLD_CHAIR.get(),Blocks.GOLD_BLOCK,Blocks.GOLD_BLOCK);
         createChairCustomChairTextureFromSideAndBottom(TBlocks.QUARTZ_CHAIR.get(),Blocks.QUARTZ_BLOCK,Blocks.QUARTZ_PILLAR);

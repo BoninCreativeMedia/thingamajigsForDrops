@@ -31,6 +31,9 @@ public class Language extends LanguageProvider {
         // blocks
         addBlockWithDescription(TBlocks.NOT_QUITE.get(),"The Not Quite Block","It wanted to be self similar, but is not");
         addBlockWithDescription(TBlocks.CUSTOMIZABLE_COPYING_DECO.get(),"Customizable Copying Deco","Can be customized with the Customization, Randomize, and Rendering tools");
+        // tables
+        add(TBlocks.STONE_TABLE.get(),"Stone Table");
+        // chairs
         add(TBlocks.STONE_CHAIR.get(),"Stone Chair");
         add(TBlocks.GOLD_CHAIR.get(),"Gold Chair");
         add(TBlocks.QUARTZ_CHAIR.get(),"Quartz Chair");

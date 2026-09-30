@@ -22,6 +22,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.rk.thingamajigs.Thingamajigs;
 import net.rk.thingamajigs.block.custom.ChairBlock;
 import net.rk.thingamajigs.block.custom.CustomizableCopyingDeco;
+import net.rk.thingamajigs.block.custom.TableBlock;
 import net.rk.thingamajigs.item.TItems;
 
 import java.util.function.Consumer;
@@ -45,6 +46,11 @@ public class TBlocks {
                     .setId(Thingamajigs.rKeyBlock("not_quite"))
                     .sound(SoundType.NETHERITE_BLOCK)
                     .lightLevel(state -> 7)));
+
+    public static final DeferredBlock<Block> STONE_TABLE = register(
+            "stone_table",
+            properties -> new TableBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE)
+                    .setId(Thingamajigs.rKeyBlock("stone_table"))));
 
     public static final DeferredBlock<Block> STONE_CHAIR = register(
             "stone_chair",

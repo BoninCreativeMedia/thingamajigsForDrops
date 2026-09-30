@@ -45,6 +45,19 @@ public class Recipe extends RecipeProvider {
         chair(Items.DYE.brown(),Items.DYED_TERRACOTTA.brown(),TBlocks.POOP_CHAIR.asItem());
         chair(Items.STICK,Items.DIAMOND,TBlocks.DIAMOND_CHAIR.asItem());
         chair(Items.STICK,Items.IRON_INGOT,TBlocks.IRON_CHAIR.asItem());
+        table(Items.STONE_SLAB,Items.STONE,TBlocks.STONE_TABLE.asItem());
+    }
+
+    public void table(Item slabTableTopMaterial, Item allAndLegMaterial, Item itemOutput){
+        shaped(RecipeCategory.MISC,itemOutput,2)
+                .define('s',slabTableTopMaterial)
+                .define('l',allAndLegMaterial)
+                .define('t',TItems.THINGAMAJIG)
+                .pattern("sts")
+                .pattern("l l")
+                .pattern("l l")
+                .unlockedBy(Utility.HAS_ITEM,has(allAndLegMaterial))
+                .save(output);
     }
 
     public void chair(Item legs, Item material, Item itemOutput){
