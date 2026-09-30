@@ -44,6 +44,7 @@ public class Language extends LanguageProvider {
 
         // items
         add(TItems.THINGAMAJIG.get(),"Thingamajig");
+        add(TItems.THINGAMAJIG_GLOB.get(),"Thingamajig Glob");
         add(TItems.CUSTOMIZATION_TOOL.get(),"Customization Tool");
         add(TItems.RENDERING_TOOL.get(),"Rendering Tool");
         add(TItems.RANDOMIZE_AND_RESET_TOOL.get(),"Randomize Tool");

@@ -129,6 +129,7 @@ public class Models extends ModelProvider {
                 plainVariant(Identifier.parse("thingamajigs:block/customizable_copying_deco"))));
         // generic items
         itemModels.generateFlatItem(TItems.THINGAMAJIG.get(),ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(TItems.THINGAMAJIG_GLOB.get(),ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TItems.TREE_RESIN.get(),ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TItems.CUSTOMIZATION_TOOL.get(),ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateFlatItem(TItems.RANDOMIZE_AND_RESET_TOOL.get(),ModelTemplates.FLAT_HANDHELD_ITEM);

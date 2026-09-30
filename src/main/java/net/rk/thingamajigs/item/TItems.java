@@ -35,6 +35,9 @@ public class TItems {
         }
     }));
 
+    public static final DeferredItem<Item> THINGAMAJIG_GLOB = ITEMS.registerItem("thingamajig_glob",(properties -> new Item(
+            new Item.Properties().setId(Thingamajigs.rKeyItem("thingamajig_glob")))));
+
     public static final DeferredItem<Item> BASE_COMPONENT = ITEMS.registerItem("base_component",(properties -> new DecorationComponent(
             new Item.Properties().setId(Thingamajigs.rKeyItem("base_component")),Thingamajigs.Category.BASE
     )));

@@ -3,12 +3,12 @@ package net.rk.thingamajigs.datagen;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.data.recipes.RecipeOutput;
-import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.recipes.*;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CookingBookCategory;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.rk.thingamajigs.Utility;
 import net.rk.thingamajigs.block.TBlocks;
 import net.rk.thingamajigs.item.TItems;
@@ -26,13 +26,140 @@ public class Recipe extends RecipeProvider {
 
         shapeless(RecipeCategory.MISC, TItems.THINGAMAJIG.asItem(),4)
                 .requires(Items.LAPIS_LAZULI)
-                .requires(Items.CLAY)
+                .requires(Items.CLAY_BALL)
                 .requires(ItemTags.DIRT)
+                .requires(ItemTags.STONE_CRAFTING_MATERIALS)
                 .unlockedBy(Utility.HAS_ITEM,has(ItemTags.DIRT))
                 .save(output);
         toBlockFromNineItems(TItems.THINGAMAJIG.asItem(),TBlocks.NOT_QUITE.asItem());
         fromBlockToNItems(TBlocks.NOT_QUITE.asItem(),TItems.THINGAMAJIG.asItem(),9,"thingamajig_stack_from_not_quite");
+        this.generateComponents();
     }
+
+    public void generateComponents(){
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(TItems.THINGAMAJIG),
+                RecipeCategory.MISC, CookingBookCategory.BLOCKS,
+                TItems.THINGAMAJIG_GLOB,0.1F,200)
+                .unlockedBy(getHasName(TItems.THINGAMAJIG),this.has(TItems.THINGAMAJIG))
+                .save(this.output,"thingamajig_glob_from_smelting");
+
+        SimpleCookingRecipeBuilder.blasting(Ingredient.of(TItems.THINGAMAJIG),
+                        RecipeCategory.MISC, CookingBookCategory.BLOCKS,
+                        TItems.THINGAMAJIG_GLOB,0.1F,170)
+                .unlockedBy(getHasName(TItems.THINGAMAJIG),this.has(TItems.THINGAMAJIG))
+                .save(this.output,"thingamajig_glob_from_blasting");
+
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(TItems.THINGAMAJIG),
+                        RecipeCategory.MISC,
+                        TItems.THINGAMAJIG_GLOB,0.1f,320)
+                .unlockedBy(getHasName(TItems.THINGAMAJIG),this.has(TItems.THINGAMAJIG))
+                .save(this.output,"thingamajig_glob_from_campfire_cooking");
+
+        this.shapeless(RecipeCategory.MISC, TItems.BASE_COMPONENT, 3)
+                .requires(TItems.THINGAMAJIG)
+                .requires(Items.PAPER)
+                .requires(Items.DYE.red())
+                .requires(Items.DYE.yellow())
+                .requires(Items.DYE.blue())
+                .unlockedBy("has_thingy", this.has(TItems.THINGAMAJIG))
+                .group("components")
+                .save(this.output);
+
+        SmithingTransformRecipeBuilder.smithing(
+                Ingredient.of(TItems.SPORTS_COMPONENT),
+                Ingredient.of(TItems.TECHNOLOGY_COMPONENT),
+                Ingredient.of(TItems.MISC_COMPONENT),
+                RecipeCategory.MISC,
+                TItems.ARCADE_COMPONENT.asItem())
+                .unlocks("has_thingy", this.has(TItems.TECHNOLOGY_COMPONENT))
+                .save(this.output, "thingamajigs:arcade_component");
+
+        this.shapeless(RecipeCategory.MISC, TItems.APPLIANCE_COMPONENT, 4)
+                .requires(TItems.TECHNOLOGY_COMPONENT)
+                .requires(TItems.HOME_COMPONENT)
+                .unlockedBy("has_thingy", this.has(TItems.HOME_COMPONENT))
+                .group("components")
+                .save(this.output);
+
+        this.stonecutterAny(TItems.CAR_WASH_COMPONENT.asItem(),
+                Ingredient.of(TItems.MISC_COMPONENT),
+                TItems.CAR_WASH_COMPONENT.asItem(), 1)
+                .unlockedBy("has_thingy",this.has(TItems.MISC_COMPONENT))
+                .save(this.output);
+
+        this.stonecutterAny(TItems.HOLIDAY_COMPONENT.asItem(),
+                Ingredient.of(TItems.MISC_COMPONENT),
+                TItems.HOLIDAY_COMPONENT.asItem(), 1)
+                .unlockedBy("has_thingy",this.has(TItems.MISC_COMPONENT))
+                .save(this.output);
+
+        this.stonecutterAny(TItems.COMPUTER_COMPONENT.asItem(),
+                Ingredient.of(TItems.TECHNOLOGY_COMPONENT),
+                TItems.COMPUTER_COMPONENT.asItem(), 1)
+                .unlockedBy("has_thingy",this.has(TItems.TECHNOLOGY_COMPONENT))
+                .save(this.output);
+
+        SmithingTransformRecipeBuilder.smithing(
+                Ingredient.of(TItems.BASE_COMPONENT),
+                Ingredient.of(Items.DISPENSER),
+                Ingredient.of(Items.IRON_INGOT),
+                RecipeCategory.MISC,
+                TItems.FACTORY_COMPONENT.asItem())
+                .unlocks("has_thingy",this.has(TItems.BASE_COMPONENT))
+                .save(this.output, "thingamajigs:factory_component");
+
+        SmithingTransformRecipeBuilder.smithing(
+                Ingredient.of(TItems.BASE_COMPONENT),
+                this.tag(ItemTags.WOOL),
+                this.tag(ItemTags.PLANKS),
+                RecipeCategory.MISC,
+                TItems.FURNITURE_COMPONENT.asItem())
+                .unlocks("has_thingy",this.has(TItems.BASE_COMPONENT))
+                .save(this.output, "thingamajigs:furniture_component");
+
+        this.stonecutterAny(TItems.GAME_CONSOLE_COMPONENT.asItem(),
+                Ingredient.of(TItems.TECHNOLOGY_COMPONENT),
+                TItems.GAME_CONSOLE_COMPONENT.asItem(), 1)
+                .unlockedBy("has_thingy", this.has(TItems.TECHNOLOGY_COMPONENT))
+                .save(this.output);
+
+        SmithingTransformRecipeBuilder.smithing(
+                Ingredient.of(TItems.TECHNOLOGY_COMPONENT),
+                Ingredient.of(TItems.SCIENCE_COMPONENT),
+                Ingredient.of(Items.GOLDEN_APPLE),
+                RecipeCategory.MISC,
+                TItems.HEALTH_COMPONENT.asItem())
+                .unlocks("has_thingy",this.has(TItems.SCIENCE_COMPONENT))
+                .save(this.output, "thingamajigs:health_component");
+
+        this.shapeless(RecipeCategory.MISC, TItems.HOME_COMPONENT, 1).requires(TItems.FURNITURE_COMPONENT).requires(TItems.MISC_COMPONENT).unlockedBy("has_thingy", this.has(TItems.FURNITURE_COMPONENT)).group("components").save(this.output);
+
+        SmithingTransformRecipeBuilder.smithing(Ingredient.of(TItems.BASE_COMPONENT), Ingredient.of(Items.SCAFFOLDING), Ingredient.of(Items.GOLD_INGOT), RecipeCategory.MISC, TItems.INFRASTRUCTURE_COMPONENT.asItem()).unlocks("has_thingy", this.has(TItems.BASE_COMPONENT)).save(this.output, "thingamajigs:infrastructure_component");
+
+        this.stonecutterAny(TItems.MINI_COMPONENT.asItem(), Ingredient.of(TItems.MISC_COMPONENT), TItems.MINI_COMPONENT.asItem(), 1).unlockedBy("has_thingy", this.has(TItems.MISC_COMPONENT)).save(this.output);
+
+        SmithingTransformRecipeBuilder.smithing(Ingredient.of(TItems.BASE_COMPONENT), Ingredient.of(Items.CRAFTING_TABLE), Ingredient.of(TItems.THINGAMAJIG_GLOB), RecipeCategory.MISC, TItems.MISC_COMPONENT.asItem()).unlocks("has_thingy", this.has(TItems.BASE_COMPONENT)).save(this.output, "thingamajigs:misc_component");
+
+        this.shapeless(RecipeCategory.MISC, TItems.PHONE_COMPONENT, 1).requires(TItems.INFRASTRUCTURE_COMPONENT).requires(TItems.TECHNOLOGY_COMPONENT).unlockedBy("has_thingy", this.has(TItems.INFRASTRUCTURE_COMPONENT)).group("components").save(this.output);
+
+        this.stonecutterAny(TItems.SAFETY_COMPONENT.asItem(), Ingredient.of(TItems.TECHNOLOGY_COMPONENT), TItems.SAFETY_COMPONENT.asItem(), 1).unlockedBy("has_thingy", this.has(TItems.TECHNOLOGY_COMPONENT)).save(this.output);
+
+        SmithingTransformRecipeBuilder.smithing(Ingredient.of(TItems.TECHNOLOGY_COMPONENT), Ingredient.of(Items.POTION), Ingredient.of(Items.CRAFTING_TABLE), RecipeCategory.MISC, TItems.SCIENCE_COMPONENT.asItem()).unlocks("has_thingy", this.has(TItems.TECHNOLOGY_COMPONENT)).save(this.output, "thingamajigs:science_component");
+
+        SmithingTransformRecipeBuilder.smithing(Ingredient.of(TItems.BASE_COMPONENT), Ingredient.of(Items.BOW), Ingredient.of(Items.SNOWBALL), RecipeCategory.MISC, TItems.SPORTS_COMPONENT.asItem()).unlocks("has_thingy", this.has(TItems.BASE_COMPONENT)).save(this.output, "thingamajigs:sports_component");
+
+        SmithingTransformRecipeBuilder.smithing(Ingredient.of(TItems.BASE_COMPONENT), Ingredient.of(Items.BLAST_FURNACE), Ingredient.of(Items.REDSTONE), RecipeCategory.MISC, TItems.TECHNOLOGY_COMPONENT.asItem()).unlocks("has_thingy", this.has(TItems.BASE_COMPONENT)).save(this.output, "thingamajigs:technology_component");
+
+        SmithingTransformRecipeBuilder.smithing(Ingredient.of(TItems.MISC_COMPONENT), Ingredient.of(TItems.HOME_COMPONENT), Ingredient.of(Items.SNOWBALL), RecipeCategory.MISC, TItems.TOY_COMPONENT.asItem()).unlocks("has_thingy", this.has(TItems.MISC_COMPONENT)).save(this.output, "thingamajigs:toy_component");
+    }
+
+    public RecipeBuilder stonecutterAny(Item requiredItem, Ingredient inputItem, Item result, int amt) {
+        return SingleItemRecipeBuilder.stonecutting(inputItem, RecipeCategory.MISC, result, amt).unlockedBy("has_item",has(requiredItem));
+    }
+
+    /*public RecipeBuilder glowBlockBuilder(ItemLike glowBlock, Ingredient stainedGlass, int count) {
+        return this.shaped(RecipeCategory.BUILDING_BLOCKS, glowBlock, count).define('g', (ItemLike)TItems.CLEAR_BULB_ITEM.get()).define('s', stainedGlass).pattern("sss").pattern("sgs").pattern("sss");
+    }*/
 
     public void toBlockFromFourItems(Item input, Item blockOutput){
         shapeless(RecipeCategory.BUILDING_BLOCKS,blockOutput)
