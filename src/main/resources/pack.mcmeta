@@ -3,5 +3,9 @@
     "description": "Thingamajigs For Drop Versions",
     "min_format": 97.1,
     "max_format": 98.0
+  },
+  "fusion":{
+    "overrides_folder": "connected_pack",
+    "min_version": "1.2.0"
   }
 }

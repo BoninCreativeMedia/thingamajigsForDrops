@@ -123,6 +123,9 @@ public class ChairBlock extends Block implements SimpleWaterloggedBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState bs, Level lvl, BlockPos bp, Player p, BlockHitResult bhr) {
+        if(!p.getItemInHand(p.getUsedItemHand()).isEmpty()){
+            return InteractionResult.PASS;
+        }
         if(lvl.isClientSide()){
             p.playSound(SIT_SOUND,0.75f,1.0f);
             return InteractionResult.CONSUME;

@@ -58,6 +58,8 @@ public class CustomizableCopyingDecoBERenderer implements BlockEntityRenderer<Cu
             double offsetZ2 = deco.offset.z;
             poseStack.translate(offsetX2,offsetY2,offsetZ2);
 
+
+
             // rendering changes use new stuff
             deco.modelToRender.submit(poseStack,
                     submitNodeCollector,deco.lightCoords, OverlayTexture.NO_OVERLAY, 0);
