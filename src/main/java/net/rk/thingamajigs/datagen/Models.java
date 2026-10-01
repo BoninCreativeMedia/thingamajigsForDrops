@@ -10,15 +10,15 @@ import net.minecraft.client.data.models.model.*;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.data.BlockFamily;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.neoforge.client.model.generators.blockstate.CustomBlockStateModelBuilder;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.rk.thingamajigs.Thingamajigs;
 import net.rk.thingamajigs.block.TBlocks;
+import net.rk.thingamajigs.block.custom.GlowBlock;
 import net.rk.thingamajigs.block.custom.TableBlock;
 import net.rk.thingamajigs.item.TItems;
 
@@ -40,6 +40,7 @@ public class Models extends ModelProvider {
     public static TextureSlot TABLETOP = TextureSlot.create("tabletop");
     public static TextureSlot LEG = TextureSlot.create("leg");
     public static TextureSlot PARTICLE = TextureSlot.create("particle");
+    public static TextureSlot ALL = TextureSlot.create("all");
 
     public static ModelTemplate CHAIR = new ModelTemplate(
             Optional.of(Identifier.parse("thingamajigs:bases/base_chair")),
@@ -72,6 +73,22 @@ public class Models extends ModelProvider {
             TABLETOP,
             LEG
     );
+    public static ModelTemplate GLOW_BLOCK = new ModelTemplate(
+            Optional.of(Identifier.parse("thingamajigs:bases/base_glow_block")),
+            Optional.empty(),
+            PARTICLE,
+            ALL
+    );
+
+    public static void createGlowBlock(Block blockToMakeModelFor){
+        GLOW_BLOCK.create(blockToMakeModelFor,
+                new TextureMapping()
+                        .put(PARTICLE,TextureMapping.getBlockTexture(blockToMakeModelFor))
+                        .put(ALL,TextureMapping.getBlockTexture(blockToMakeModelFor)),
+                blocks.modelOutput);
+        blocks.blockStateOutput.accept(MultiVariantGenerator.dispatch(blockToMakeModelFor,
+                variant(plainModel(ModelLocationUtils.getModelLocation(blockToMakeModelFor)))));
+    }
 
     public static void createTable(Block blockToMakeModelFor, Block blockToUseAsTableTop, Block blockToUseAsTableLegs){
         Identifier modelLocationBase = BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor);
@@ -295,6 +312,9 @@ public class Models extends ModelProvider {
         blockModels.createTrivialCube(TBlocks.NOT_QUITE.get());
         blockModels.createTrivialCube(TBlocks.MYSTERIOUS_WOOL.get());
         blockModels.createTrivialCube(TBlocks.OLD_TEAL_WOOL.get());
+        for(DeferredHolder<Block,? extends Block> block : TBlocks.BLOCKS.getEntries().stream().filter(b -> b.value() instanceof GlowBlock).toList()){
+            createGlowBlock(block.get());
+        }
         // tables
         createTable(TBlocks.STONE_TABLE.get(),Blocks.STONE,Blocks.STONE);
 

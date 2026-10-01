@@ -3,6 +3,7 @@ package net.rk.thingamajigs.datagen;
 import net.minecraft.data.PackOutput;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.ColorCollection;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 import net.rk.thingamajigs.Thingamajigs;
 import net.rk.thingamajigs.block.TBlocks;
@@ -33,6 +34,17 @@ public class Language extends LanguageProvider {
         addBlockWithDescription(TBlocks.CUSTOMIZABLE_COPYING_DECO.get(),"Customizable Copying Deco","Can be customized with the Customization, Randomize, and Rendering tools");
         addBlockWithDescription(TBlocks.MYSTERIOUS_WOOL.get(),"Mysterious Wool","It's design comes from another dimension");
         add(TBlocks.OLD_TEAL_WOOL.get(),"Old Teal Wool");
+        for(String color : ColorCollection.NAMES.asList()){
+            if(color.equals(ColorCollection.NAMES.lightBlue())){
+                add("block.thingamajigs." + color + "_glow_block","Light Blue Glow Block");
+            }
+            else if(color.equals(ColorCollection.NAMES.lightGray())){
+                add("block.thingamajigs." + color + "_glow_block","Light Gray Glow Block");
+            }
+            else{
+                add("block.thingamajigs." + color + "_glow_block",color.substring(0,1).toUpperCase() + color.substring(1).replaceAll("_"," ") + " Glow Block");
+            }
+        }
         // tables
         add(TBlocks.STONE_TABLE.get(),"Stone Table");
         // chairs

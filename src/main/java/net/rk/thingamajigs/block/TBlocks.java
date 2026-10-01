@@ -30,6 +30,21 @@ import java.util.function.Function;
 public class TBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Thingamajigs.MODID);
     // todo add awning
+    // and add these tables and chairs:
+    /*
+        emerald
+        redstone
+        amethyst
+        netherite
+        deepslate
+        blackstone
+        red nether brick
+        bone
+        resin
+        sponge
+        sandstone
+        red sandstone
+    */
 
     public static final BlockBehaviour.Properties COMMON_GLASS_PROPERTIES = BlockBehaviour.Properties.of()
             .noOcclusion()
