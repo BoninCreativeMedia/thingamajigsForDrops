@@ -38,6 +38,9 @@ public class Language extends LanguageProvider {
         // decorations
         addBlockWithDescription(TBlocks.CEILING_FAN.get(),"Ceiling Fan","Right click with an empty hand to toggle on/off, and use wrenches/axes to toggle reversed spinning");
         addBlockWithDescription(TBlocks.TUBE_MAN_DECO.get(),"Tube Man","Right click with an empty hand to fill/empty it, dyes to change the color, and use wrenches/axes to rotate it");
+        add(TBlocks.OLD_LEGENDARY_COMPUTER.get(),"Legendary Old Computer");
+        add(TBlocks.HOLIDAY_WREATH.get(),"Holiday Wreath");
+        add(TBlocks.FALL_WREATH.get(),"Fall Wreath");
         // torches
         add(TBlocks.CLEAR_BULB.get(),"Clear Bulb");
         add(TBlocks.WALL_CLEAR_BULB.get(),"Wall Clear Bulb");

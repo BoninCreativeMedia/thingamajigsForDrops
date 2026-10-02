@@ -123,6 +123,10 @@ public class Thingamajigs {
         // old versions need to be able to update without changing much in worlds
         TItems.ITEMS.addAlias(Identifier.parse("thingamajigs:christmas_component"),
                 Identifier.parse("thingamajigs:holiday_component"));
+        TBlocks.BLOCKS.addAlias(Identifier.parse("thingamajigs:christmas_wreath"),
+                Identifier.parse("thingamajigs:holiday_wreath"));
+        TItems.ITEMS.addAlias(Identifier.parse("thingamajigs:christmas_wreath"),
+                Identifier.parse("thingamajigs:holiday_wreath"));
         TItems.ITEMS.register(modEventBus);
     }
 

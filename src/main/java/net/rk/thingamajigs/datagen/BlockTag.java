@@ -16,9 +16,71 @@ public class BlockTag extends BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+        tag(BlockTags.NEEDS_IRON_TOOL)
+                .add(TBlocks.DIAMOND_CHAIR.getKey())
+                // glow blocks
+                .add(TBlocks.WHITE_GLOW_BLOCK.getKey())
+                .add(TBlocks.LIGHT_GRAY_GLOW_BLOCK.getKey())
+                .add(TBlocks.GRAY_GLOW_BLOCK.getKey())
+                .add(TBlocks.BLACK_GLOW_BLOCK.getKey())
+                .add(TBlocks.BROWN_GLOW_BLOCK.getKey())
+                .add(TBlocks.RED_GLOW_BLOCK.getKey())
+                .add(TBlocks.ORANGE_GLOW_BLOCK.getKey())
+                .add(TBlocks.YELLOW_GLOW_BLOCK.getKey())
+                .add(TBlocks.LIME_GLOW_BLOCK.getKey())
+                .add(TBlocks.GREEN_GLOW_BLOCK.getKey())
+                .add(TBlocks.CYAN_GLOW_BLOCK.getKey())
+                .add(TBlocks.LIGHT_BLUE_GLOW_BLOCK.getKey())
+                .add(TBlocks.BLUE_GLOW_BLOCK.getKey())
+                .add(TBlocks.PURPLE_GLOW_BLOCK.getKey())
+                .add(TBlocks.MAGENTA_GLOW_BLOCK.getKey())
+                .add(TBlocks.PINK_GLOW_BLOCK.getKey())
+                //
+        ;
+        tag(BlockTags.DAMPENS_VIBRATIONS)
+                .add(TBlocks.MYSTERIOUS_WOOL.getKey())
+                .add(TBlocks.OLD_TEAL_WOOL.getKey())
+        ;
+        tag(BlockTags.OCCLUDES_VIBRATION_SIGNALS)
+                .add(TBlocks.MYSTERIOUS_WOOL.getKey())
+                .add(TBlocks.OLD_TEAL_WOOL.getKey())
+        ;
+        tag(BlockTags.SWORD_EFFICIENT)
+                .add(TBlocks.MYSTERIOUS_WOOL.getKey())
+                .add(TBlocks.OLD_TEAL_WOOL.getKey())
+        ;
+        tag(BlockTags.MINEABLE_WITH_HOE)
+                .add(TBlocks.HOLIDAY_WREATH.getKey())
+                .add(TBlocks.FALL_WREATH.getKey())
+        ;
+        tag(BlockTags.NEEDS_STONE_TOOL)
+                .add(TBlocks.GOLD_CHAIR.getKey())
+                .add(TBlocks.QUARTZ_CHAIR.getKey())
+                .add(TBlocks.IRON_CHAIR.getKey())
+        ;
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(TBlocks.NOT_QUITE.getKey())
-
+                .add(TBlocks.CUSTOMIZABLE_COPYING_DECO.getKey())
+                // glow blocks
+                .add(TBlocks.WHITE_GLOW_BLOCK.getKey())
+                .add(TBlocks.LIGHT_GRAY_GLOW_BLOCK.getKey())
+                .add(TBlocks.GRAY_GLOW_BLOCK.getKey())
+                .add(TBlocks.BLACK_GLOW_BLOCK.getKey())
+                .add(TBlocks.BROWN_GLOW_BLOCK.getKey())
+                .add(TBlocks.RED_GLOW_BLOCK.getKey())
+                .add(TBlocks.ORANGE_GLOW_BLOCK.getKey())
+                .add(TBlocks.YELLOW_GLOW_BLOCK.getKey())
+                .add(TBlocks.LIME_GLOW_BLOCK.getKey())
+                .add(TBlocks.GREEN_GLOW_BLOCK.getKey())
+                .add(TBlocks.CYAN_GLOW_BLOCK.getKey())
+                .add(TBlocks.LIGHT_BLUE_GLOW_BLOCK.getKey())
+                .add(TBlocks.BLUE_GLOW_BLOCK.getKey())
+                .add(TBlocks.PURPLE_GLOW_BLOCK.getKey())
+                .add(TBlocks.MAGENTA_GLOW_BLOCK.getKey())
+                .add(TBlocks.PINK_GLOW_BLOCK.getKey())
+                // tables
+                .add(TBlocks.STONE_TABLE.getKey())
+                // chairs
                 .add(TBlocks.STONE_CHAIR.getKey())
                 .add(TBlocks.GOLD_CHAIR.getKey())
                 .add(TBlocks.QUARTZ_CHAIR.getKey())
@@ -28,6 +90,9 @@ public class BlockTag extends BlockTagsProvider {
                 .add(TBlocks.SCULK_CHAIR.getKey())
                 .add(TBlocks.DIAMOND_CHAIR.getKey())
                 .add(TBlocks.IRON_CHAIR.getKey())
+                // decos
+                .add(TBlocks.CEILING_FAN.getKey())
+                .add(TBlocks.OLD_LEGENDARY_COMPUTER.getKey())
         ;
         tag(BlockTags.MINEABLE_WITH_SHOVEL)
                 .add(TBlocks.POOP_CHAIR.getKey())

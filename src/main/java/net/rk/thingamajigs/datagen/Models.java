@@ -25,6 +25,7 @@ import net.rk.thingamajigs.Thingamajigs;
 import net.rk.thingamajigs.block.TBlocks;
 import net.rk.thingamajigs.block.custom.GlowBlock;
 import net.rk.thingamajigs.block.custom.TableBlock;
+import net.rk.thingamajigs.block.custom.ThingamajigsDecorativeBlock;
 import net.rk.thingamajigs.item.TItems;
 
 import java.util.Optional;
@@ -449,6 +450,18 @@ public class Models extends ModelProvider {
         blocks.blockStateOutput.accept(MultiVariantGenerator.dispatch(blockToMakeModelFor,standardChair).with(ROTATION_HORIZONTAL_FACING));
     }
 
+    public static void createRotatedDecoration(Block decoration){
+        blocks.blockStateOutput.accept(MultiVariantGenerator.dispatch(decoration)
+                .with(PropertyDispatch.initial(
+                        ThingamajigsDecorativeBlock.FACING
+                )
+                        .select(Direction.NORTH,variant(plainModel(ModelLocationUtils.getModelLocation(decoration)).withUvLock(false)))
+                        .select(Direction.SOUTH,variant(plainModel(ModelLocationUtils.getModelLocation(decoration)).withUvLock(false).with(Y_ROT_180)))
+                        .select(Direction.EAST,variant(plainModel(ModelLocationUtils.getModelLocation(decoration)).withUvLock(false).with(Y_ROT_90)))
+                        .select(Direction.WEST,variant(plainModel(ModelLocationUtils.getModelLocation(decoration)).withUvLock(false).with(Y_ROT_270)))
+                ));
+    }
+
     @Override
     public void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
         this.blocks = blockModels;
@@ -459,6 +472,11 @@ public class Models extends ModelProvider {
         blockModels.createTrivialCube(TBlocks.OLD_TEAL_WOOL.get());
         for(DeferredHolder<Block,? extends Block> block : TBlocks.BLOCKS.getEntries().stream().filter(b -> b.value() instanceof GlowBlock).toList()){
             createGlowBlock(block.get());
+        }
+        // for all thingamajig decoration blocks
+        for(DeferredHolder<Block,? extends Block> decoration: TBlocks.BLOCKS.getEntries().stream()
+                .filter(d -> d.value() instanceof ThingamajigsDecorativeBlock).toList()){
+            createRotatedDecoration(decoration.get());
         }
         // tables
         createTable(TBlocks.STONE_TABLE.get(),Blocks.STONE,Blocks.STONE);

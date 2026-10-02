@@ -16,6 +16,8 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.rk.thingamajigs.Thingamajigs;
@@ -285,14 +287,26 @@ public class TBlocks {
                     .sound(SoundType.STONE).mapColor(MapColor.STONE)
                     .setId(Thingamajigs.rKeyBlock("customizable_copying_deco"))));
 
-    /*
-    public static final DeferredBlock<Block> OLD_LEGENDARY_COMPUTER = register("old_legendary_computer",
-            () -> new UsableComputer(BlockBehaviour.Properties.of().strength(1f,10f)
-                    .sound(SoundType.LANTERN).mapColor(MapColor.TERRACOTTA_WHITE)));
-    public static final DeferredBlock<Block> FALL_WREATH = register("fall_wreath",
-            () -> new WreathBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.ACACIA_LEAVES).sound(SoundType.SWEET_BERRY_BUSH).noCollission()));
+    public static final DeferredBlock<Block> OLD_LEGENDARY_COMPUTER = register(
+            "old_legendary_computer",
+            properties -> new UsableComputer(BlockBehaviour.Properties.of()
+                    .strength(1f,10f)
+                    .sound(SoundType.LANTERN).mapColor(MapColor.TERRACOTTA_WHITE)
+                    .setId(Thingamajigs.rKeyBlock("old_legendary_computer"))));
 
-     */
+    public static final DeferredBlock<Block> HOLIDAY_WREATH = register(
+            "holiday_wreath",
+            properties -> new WreathBlock(
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.ACACIA_LEAVES)
+                            .sound(SoundType.SWEET_BERRY_BUSH)
+                            .setId(Thingamajigs.rKeyBlock("holiday_wreath")).noCollision()));
+
+    public static final DeferredBlock<Block> FALL_WREATH = register(
+            "fall_wreath",
+            properties -> new WreathBlock(
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.ACACIA_LEAVES)
+                            .sound(SoundType.SWEET_BERRY_BUSH)
+                    .setId(Thingamajigs.rKeyBlock("fall_wreath")).noCollision()));
 
 
     private static <T extends Block> DeferredBlock<T> registerWithDesc(String blockName, Function<BlockBehaviour.Properties, T> propertiesFunc){

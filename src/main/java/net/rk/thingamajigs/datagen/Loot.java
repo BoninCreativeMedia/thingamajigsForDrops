@@ -13,6 +13,7 @@ import net.rk.thingamajigs.block.TBlocks;
 import net.rk.thingamajigs.block.custom.ChairBlock;
 import net.rk.thingamajigs.block.custom.GlowBlock;
 import net.rk.thingamajigs.block.custom.TableBlock;
+import net.rk.thingamajigs.block.custom.ThingamajigsDecorativeBlock;
 import net.rk.thingamajigs.item.TItems;
 
 import java.util.List;
@@ -36,7 +37,7 @@ public class Loot extends BlockLootSubProvider {
         this.dropSelf(TBlocks.MYSTERIOUS_WOOL.get());
         this.dropSelf(TBlocks.OLD_TEAL_WOOL.get());
         // ain't typing that many blocks
-        List<DeferredHolder<Block,? extends Block>> registeredBlocks = TBlocks.BLOCKS.getEntries().stream().filter(block -> block.value() instanceof ChairBlock || block.value() instanceof TableBlock || block.value() instanceof GlowBlock).toList();
+        List<DeferredHolder<Block,? extends Block>> registeredBlocks = TBlocks.BLOCKS.getEntries().stream().filter(block -> block.value() instanceof ChairBlock || block.value() instanceof TableBlock || block.value() instanceof GlowBlock || block.value() instanceof ThingamajigsDecorativeBlock).toList();
         for(DeferredHolder<Block, ?> block : registeredBlocks){
             this.dropSelf(block.get());
         }
