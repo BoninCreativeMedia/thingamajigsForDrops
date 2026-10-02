@@ -4,12 +4,15 @@ import net.minecraft.CrashReportCategory;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.item.DyeColor;
+import net.rk.thingamajigs.block.custom.TubeManDeco;
 import net.rk.thingamajigs.blockentity.TubeManDecoBE;
 
 public class TubeManDecoBERenderState extends BlockEntityRenderState {
     public float yAngle;
     public DyeColor color;
     public float randomOffset;
+    public boolean toggled;
+    public String renderingType;
 
     public TubeManDecoBERenderState(){}
 
@@ -20,6 +23,13 @@ public class TubeManDecoBERenderState extends BlockEntityRenderState {
         renderState.color = tubeManDeco.color;
         renderState.randomOffset = tubeManDeco.randomOffset;
         renderState.yAngle = tubeManDeco.yAngle;
+        if(tubeManDeco.getBlockState().hasProperty(TubeManDeco.TOGGLED)){
+            renderState.toggled = tubeManDeco.getBlockState().getValue(TubeManDeco.TOGGLED);
+        }
+        else{
+            renderState.toggled = false;
+        }
+        renderState.renderingType = tubeManDeco.renderType;
     }
 
     @Override

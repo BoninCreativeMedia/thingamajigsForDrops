@@ -2,8 +2,8 @@
 	"format_version": "1.9.0",
 	"credit": "CreativeMasterBonin",
 	"textures": {
-		"side": "thingamajigs:block/aios/tube_man/blue_tube_man_side",
-		"tube_man": "thingamajigs:block/aios/tube_man/blue_tube_man",
+		"side": "thingamajigs:block/aios/tube_man/standalone/tube_man_components/blue_tube_man_side",
+		"tube_man": "thingamajigs:block/aios/tube_man/standalone/tube_man_components/blue_tube_man",
 		"particle": "#side"
 	},
 	"elements": [

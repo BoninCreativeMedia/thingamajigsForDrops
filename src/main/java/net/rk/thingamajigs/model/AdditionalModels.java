@@ -1,10 +1,10 @@
 package net.rk.thingamajigs.model;
 
+import com.mojang.logging.LogUtils;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
 import net.minecraft.client.resources.model.ModelDebugName;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.level.block.ColorCollection;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -14,7 +14,6 @@ import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey;
 import net.rk.thingamajigs.Thingamajigs;
 
 import java.util.LinkedHashMap;
-import java.util.Map;
 
 @EventBusSubscriber(modid = Thingamajigs.MODID, value = Dist.CLIENT)
 public class AdditionalModels {
@@ -85,36 +84,303 @@ public class AdditionalModels {
     public static final StandaloneModelKey<BlockStateModelPart> TIRE_SCRUBBER_BLADE = new StandaloneModelKey<>(
             () -> Thingamajigs.MODID + ":" + "tire_scrubber_blade"
     );
+    public static final String TUBE_MAN_BASE_LOCATION = "thingamajigs:standalone/tube_man_components/";
     // tube man components
     public static final StandaloneModelKey<BlockStateModelPart> TUBE_MAN_BASE = new StandaloneModelKey<>(
             () -> Thingamajigs.MODID + ":" + "tube_man_base"
     );
 
+    public static final StandaloneModelKey<BlockStateModelPart> BLACK_TUBE_MAN_COMPRESSED = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "black_tube_man_base_compressed");
+    public static final StandaloneModelKey<BlockStateModelPart> BLACK_TUBE_MAN_BODY = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "black_tube_man_body_section");
+    public static final StandaloneModelKey<BlockStateModelPart> BLACK_TUBE_MAN_HEAD = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "black_tube_man_head_section");
+
+    public static final StandaloneModelKey<BlockStateModelPart> GRAY_TUBE_MAN_COMPRESSED = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "gray_tube_man_base_compressed");
+    public static final StandaloneModelKey<BlockStateModelPart> GRAY_TUBE_MAN_BODY = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "gray_tube_man_body_section");
+    public static final StandaloneModelKey<BlockStateModelPart> GRAY_TUBE_MAN_HEAD = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "gray_tube_man_head_section");
+
+    public static final StandaloneModelKey<BlockStateModelPart> LIGHT_GRAY_TUBE_MAN_COMPRESSED = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "light_gray_tube_man_base_compressed");
+    public static final StandaloneModelKey<BlockStateModelPart> LIGHT_GRAY_TUBE_MAN_BODY = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "light_gray_tube_man_body_section");
+    public static final StandaloneModelKey<BlockStateModelPart> LIGHT_GRAY_TUBE_MAN_HEAD = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "light_gray_tube_man_head_section");
+
+    public static final StandaloneModelKey<BlockStateModelPart> WHITE_TUBE_MAN_COMPRESSED = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "white_tube_man_base_compressed");
+    public static final StandaloneModelKey<BlockStateModelPart> WHITE_TUBE_MAN_BODY = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "white_tube_man_body_section");
+    public static final StandaloneModelKey<BlockStateModelPart> WHITE_TUBE_MAN_HEAD = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "white_tube_man_head_section");
+
+    public static final StandaloneModelKey<BlockStateModelPart> BROWN_TUBE_MAN_COMPRESSED = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "brown_tube_man_base_compressed");
+    public static final StandaloneModelKey<BlockStateModelPart> BROWN_TUBE_MAN_BODY = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "brown_tube_man_body_section");
+    public static final StandaloneModelKey<BlockStateModelPart> BROWN_TUBE_MAN_HEAD = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "brown_tube_man_head_section");
+
+    public static final StandaloneModelKey<BlockStateModelPart> RED_TUBE_MAN_COMPRESSED = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "red_tube_man_base_compressed");
+    public static final StandaloneModelKey<BlockStateModelPart> RED_TUBE_MAN_BODY = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "red_tube_man_body_section");
+    public static final StandaloneModelKey<BlockStateModelPart> RED_TUBE_MAN_HEAD = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "red_tube_man_head_section");
+
+    public static final StandaloneModelKey<BlockStateModelPart> ORANGE_TUBE_MAN_COMPRESSED = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "orange_tube_man_base_compressed");
+    public static final StandaloneModelKey<BlockStateModelPart> ORANGE_TUBE_MAN_BODY = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "orange_tube_man_body_section");
+    public static final StandaloneModelKey<BlockStateModelPart> ORANGE_TUBE_MAN_HEAD = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "orange_tube_man_head_section");
+
+    public static final StandaloneModelKey<BlockStateModelPart> YELLOW_TUBE_MAN_COMPRESSED = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "yellow_tube_man_base_compressed");
+    public static final StandaloneModelKey<BlockStateModelPart> YELLOW_TUBE_MAN_BODY = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "yellow_tube_man_body_section");
+    public static final StandaloneModelKey<BlockStateModelPart> YELLOW_TUBE_MAN_HEAD = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "yellow_tube_man_head_section");
+
+    public static final StandaloneModelKey<BlockStateModelPart> LIME_TUBE_MAN_COMPRESSED = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "lime_tube_man_base_compressed");
+    public static final StandaloneModelKey<BlockStateModelPart> LIME_TUBE_MAN_BODY = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "lime_tube_man_body_section");
+    public static final StandaloneModelKey<BlockStateModelPart> LIME_TUBE_MAN_HEAD = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "lime_tube_man_head_section");
+
+    public static final StandaloneModelKey<BlockStateModelPart> GREEN_TUBE_MAN_COMPRESSED = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "green_tube_man_base_compressed");
+    public static final StandaloneModelKey<BlockStateModelPart> GREEN_TUBE_MAN_BODY = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "green_tube_man_body_section");
+    public static final StandaloneModelKey<BlockStateModelPart> GREEN_TUBE_MAN_HEAD = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "green_tube_man_head_section");
+
+    public static final StandaloneModelKey<BlockStateModelPart> CYAN_TUBE_MAN_COMPRESSED = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "cyan_tube_man_base_compressed");
+    public static final StandaloneModelKey<BlockStateModelPart> CYAN_TUBE_MAN_BODY = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "cyan_tube_man_body_section");
+    public static final StandaloneModelKey<BlockStateModelPart> CYAN_TUBE_MAN_HEAD = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "cyan_tube_man_head_section");
+
+    public static final StandaloneModelKey<BlockStateModelPart> LIGHT_BLUE_TUBE_MAN_COMPRESSED = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "light_blue_tube_man_base_compressed");
+    public static final StandaloneModelKey<BlockStateModelPart> LIGHT_BLUE_TUBE_MAN_BODY = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "light_blue_tube_man_body_section");
+    public static final StandaloneModelKey<BlockStateModelPart> LIGHT_BLUE_TUBE_MAN_HEAD = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "light_blue_tube_man_head_section");
+
+    public static final StandaloneModelKey<BlockStateModelPart> BLUE_TUBE_MAN_DECO = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + DyeColor.BLUE.getName().toLowerCase() + "_tube_man_deco");
+    public static final StandaloneModelKey<BlockStateModelPart> BLUE_TUBE_MAN_COMPRESSED = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + DyeColor.BLUE.getName().toLowerCase() + "_tube_man_base_compressed");
+    public static final StandaloneModelKey<BlockStateModelPart> BLUE_TUBE_MAN_BODY = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + DyeColor.BLUE.getName().toLowerCase() + "_tube_man_body_section");
+    public static final StandaloneModelKey<BlockStateModelPart> BLUE_TUBE_MAN_HEAD = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + DyeColor.BLUE.getName().toLowerCase() + "_tube_man_head_section");
+
+    public static final StandaloneModelKey<BlockStateModelPart> PURPLE_TUBE_MAN_COMPRESSED = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "purple_tube_man_base_compressed");
+    public static final StandaloneModelKey<BlockStateModelPart> PURPLE_TUBE_MAN_BODY = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "purple_tube_man_body_section");
+    public static final StandaloneModelKey<BlockStateModelPart> PURPLE_TUBE_MAN_HEAD = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "purple_tube_man_head_section");
+
+    public static final StandaloneModelKey<BlockStateModelPart> MAGENTA_TUBE_MAN_COMPRESSED = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "magenta_tube_man_base_compressed");
+    public static final StandaloneModelKey<BlockStateModelPart> MAGENTA_TUBE_MAN_BODY = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "magenta_tube_man_body_section");
+    public static final StandaloneModelKey<BlockStateModelPart> MAGENTA_TUBE_MAN_HEAD = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "magenta_tube_man_head_section");
+
+    public static final StandaloneModelKey<BlockStateModelPart> PINK_TUBE_MAN_COMPRESSED = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "pink_tube_man_base_compressed");
+    public static final StandaloneModelKey<BlockStateModelPart> PINK_TUBE_MAN_BODY = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "pink_tube_man_body_section");
+    public static final StandaloneModelKey<BlockStateModelPart> PINK_TUBE_MAN_HEAD = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "pink_tube_man_head_section");
+
+    /* templates for making the three required dyed tube man model keys
+    public static final StandaloneModelKey<BlockStateModelPart> _TUBE_MAN_COMPRESSED = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "_tube_man_base_compressed");
+    public static final StandaloneModelKey<BlockStateModelPart> _TUBE_MAN_BODY = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "_tube_man_body_section");
+    public static final StandaloneModelKey<BlockStateModelPart> _TUBE_MAN_HEAD = new StandaloneModelKey<>(
+            () -> TUBE_MAN_BASE_LOCATION + "_tube_man_head_section");
+     */
 
     @SubscribeEvent
     public static void registerAdditional(ModelEvent.RegisterStandalone event){
         // tube man parts
-        for(DyeColor color : DyeColor.values()){
-            event.register(new StandaloneModelKey<>(() -> Thingamajigs.MODID + ":" + color.getName().toLowerCase() + "_tube_man_body_section"),
-                    SimpleUnbakedStandaloneModel.simpleModelWrapper(
-                            Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/" + color.getName().toLowerCase() + "_tube_man_body_section")
-                    ));
-            event.register(new StandaloneModelKey<>(() -> Thingamajigs.MODID + ":" + color.getName().toLowerCase() + "_tube_man_base_compressed"),
-                    SimpleUnbakedStandaloneModel.simpleModelWrapper(
-                            Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/" + color.getName().toLowerCase() + "_tube_man_base_compressed")
-                    ));
-            event.register(new StandaloneModelKey<>(() -> Thingamajigs.MODID + ":" + color.getName().toLowerCase() + "_tube_man_deco"),
-                    SimpleUnbakedStandaloneModel.simpleModelWrapper(
-                            Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/" + color.getName().toLowerCase() + "_tube_man_deco")
-                    ));
-            event.register(new StandaloneModelKey<>(() -> Thingamajigs.MODID + ":" + color.getName().toLowerCase() + "_tube_man_head_section"),
-                    SimpleUnbakedStandaloneModel.simpleModelWrapper(
-                            Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/" + color.getName().toLowerCase() + "_tube_man_head_section")
-                    ));
-        }
         event.register(TUBE_MAN_BASE,SimpleUnbakedStandaloneModel.simpleModelWrapper(
                 Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/tube_man_base")
         ));
+        // black
+        event.register(BLACK_TUBE_MAN_COMPRESSED,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/black_tube_man_base_compressed")
+        ));
+        event.register(BLACK_TUBE_MAN_BODY,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/black_tube_man_body_section")
+        ));
+        event.register(BLACK_TUBE_MAN_HEAD,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/black_tube_man_head_section")
+        ));
+        // gray
+        event.register(GRAY_TUBE_MAN_COMPRESSED,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/gray_tube_man_base_compressed")
+        ));
+        event.register(GRAY_TUBE_MAN_BODY,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/gray_tube_man_body_section")
+        ));
+        event.register(GRAY_TUBE_MAN_HEAD,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/gray_tube_man_head_section")
+        ));
+        // light gray
+        event.register(LIGHT_GRAY_TUBE_MAN_COMPRESSED,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/light_gray_tube_man_base_compressed")
+        ));
+        event.register(LIGHT_GRAY_TUBE_MAN_BODY,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/light_gray_tube_man_body_section")
+        ));
+        event.register(LIGHT_GRAY_TUBE_MAN_HEAD,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/light_gray_tube_man_head_section")
+        ));
+        // white
+        event.register(WHITE_TUBE_MAN_COMPRESSED,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/white_tube_man_base_compressed")
+        ));
+        event.register(WHITE_TUBE_MAN_BODY,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/white_tube_man_body_section")
+        ));
+        event.register(WHITE_TUBE_MAN_HEAD,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/white_tube_man_head_section")
+        ));
+        // brown
+        event.register(BROWN_TUBE_MAN_COMPRESSED,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/brown_tube_man_base_compressed")
+        ));
+        event.register(BROWN_TUBE_MAN_BODY,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/brown_tube_man_body_section")
+        ));
+        event.register(BROWN_TUBE_MAN_HEAD,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/brown_tube_man_head_section")
+        ));
+        // red
+        event.register(RED_TUBE_MAN_COMPRESSED,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/red_tube_man_base_compressed")
+        ));
+        event.register(RED_TUBE_MAN_BODY,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/red_tube_man_body_section")
+        ));
+        event.register(RED_TUBE_MAN_HEAD,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/red_tube_man_head_section")
+        ));
+        // orange
+        event.register(ORANGE_TUBE_MAN_COMPRESSED,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/orange_tube_man_base_compressed")
+        ));
+        event.register(ORANGE_TUBE_MAN_BODY,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/orange_tube_man_body_section")
+        ));
+        event.register(ORANGE_TUBE_MAN_HEAD,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/orange_tube_man_head_section")
+        ));
+        // yellow
+        event.register(YELLOW_TUBE_MAN_COMPRESSED,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/yellow_tube_man_base_compressed")
+        ));
+        event.register(YELLOW_TUBE_MAN_BODY,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/yellow_tube_man_body_section")
+        ));
+        event.register(YELLOW_TUBE_MAN_HEAD,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/yellow_tube_man_head_section")
+        ));
+        // lime
+        event.register(LIME_TUBE_MAN_COMPRESSED,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/lime_tube_man_base_compressed")
+        ));
+        event.register(LIME_TUBE_MAN_BODY,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/lime_tube_man_body_section")
+        ));
+        event.register(LIME_TUBE_MAN_HEAD,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/lime_tube_man_head_section")
+        ));
+        // green
+        event.register(GREEN_TUBE_MAN_COMPRESSED,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/green_tube_man_base_compressed")
+        ));
+        event.register(GREEN_TUBE_MAN_BODY,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/green_tube_man_body_section")
+        ));
+        event.register(GREEN_TUBE_MAN_HEAD,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/green_tube_man_head_section")
+        ));
+        // cyan
+        event.register(CYAN_TUBE_MAN_COMPRESSED,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/cyan_tube_man_base_compressed")
+        ));
+        event.register(CYAN_TUBE_MAN_BODY,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/cyan_tube_man_body_section")
+        ));
+        event.register(CYAN_TUBE_MAN_HEAD,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/cyan_tube_man_head_section")
+        ));
+        // light blue
+        event.register(LIGHT_BLUE_TUBE_MAN_COMPRESSED,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/light_blue_tube_man_base_compressed")
+        ));
+        event.register(LIGHT_BLUE_TUBE_MAN_BODY,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/light_blue_tube_man_body_section")
+        ));
+        event.register(LIGHT_BLUE_TUBE_MAN_HEAD,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/light_blue_tube_man_head_section")
+        ));
+        // blue
+        event.register(BLUE_TUBE_MAN_COMPRESSED,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/blue_tube_man_base_compressed")
+        ));
+        event.register(BLUE_TUBE_MAN_BODY,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/blue_tube_man_body_section")
+        ));
+        event.register(BLUE_TUBE_MAN_HEAD,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/blue_tube_man_head_section")
+        ));
+        // purple
+        event.register(PURPLE_TUBE_MAN_COMPRESSED,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/purple_tube_man_base_compressed")
+        ));
+        event.register(PURPLE_TUBE_MAN_BODY,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/purple_tube_man_body_section")
+        ));
+        event.register(PURPLE_TUBE_MAN_HEAD,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/purple_tube_man_head_section")
+        ));
+        // magenta
+        event.register(MAGENTA_TUBE_MAN_COMPRESSED,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/magenta_tube_man_base_compressed")
+        ));
+        event.register(MAGENTA_TUBE_MAN_BODY,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/magenta_tube_man_body_section")
+        ));
+        event.register(MAGENTA_TUBE_MAN_HEAD,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/magenta_tube_man_head_section")
+        ));
+        // pink
+        event.register(PINK_TUBE_MAN_COMPRESSED,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/pink_tube_man_base_compressed")
+        ));
+        event.register(PINK_TUBE_MAN_BODY,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/pink_tube_man_body_section")
+        ));
+        event.register(PINK_TUBE_MAN_HEAD,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/pink_tube_man_head_section")
+        ));
+
+
         // tire scrubber parts
         event.register(TIRE_SCRUBBER_BASE,SimpleUnbakedStandaloneModel.simpleModelWrapper(
                 Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tire_scrubber_base")

@@ -3,8 +3,8 @@
 	"credit": "CreativeMasterBonin",
 	"textures": {
 		"metal": "block/blast_furnace_top",
-		"tube_man": "thingamajigs:block/aios/tube_man/blue_tube_man",
-		"tube_man_side": "thingamajigs:block/aios/tube_man/blue_tube_man_side",
+		"tube_man": "thingamajigs:block/aios/tube_man/standalone/tube_man_components/blue_tube_man",
+		"tube_man_side": "thingamajigs:block/aios/tube_man/standalone/tube_man_components/blue_tube_man_side",
 		"particle": "#metal"
 	},
 	"elements": [

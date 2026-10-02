@@ -15,6 +15,7 @@ public class TubeManDecoBE extends BlockEntity {
     public float yAngle = 0.0f;
     public DyeColor color = DyeColor.WHITE;
     public float randomOffset = 0.0f;
+    public String renderType = "default";
 
     public TubeManDecoBE(BlockPos pos, BlockState blockState) {
         super(TBlockEntity.TUBE_MAN_DECO_BE.get(), pos, blockState);
@@ -54,6 +55,7 @@ public class TubeManDecoBE extends BlockEntity {
         output.putFloat("y_angle",yAngle);
         output.putInt("color",color.getId());
         output.putFloat("random_offset",randomOffset);
+        output.putString("render_type",renderType);
     }
 
     @Override
@@ -62,5 +64,6 @@ public class TubeManDecoBE extends BlockEntity {
         yAngle = input.getFloatOr("y_angle",0f);
         color = DyeColor.byId(input.getIntOr("color",DyeColor.WHITE.getId()));
         randomOffset = input.getFloatOr("random_offset",0f);
+        renderType = input.getStringOr("render_type","default");
     }
 }

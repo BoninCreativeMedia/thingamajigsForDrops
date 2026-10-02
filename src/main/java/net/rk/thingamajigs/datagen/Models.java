@@ -7,6 +7,8 @@ import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.*;
+import net.minecraft.client.renderer.item.ClientItem;
+import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -49,6 +51,7 @@ public class Models extends ModelProvider {
     public static TextureSlot TUBE_MAN_SIDE = TextureSlot.create("tube_man_side");
     public static TextureSlot BASE = TextureSlot.create("base");
     public static TextureSlot SIDE = TextureSlot.create("side");
+    public static TextureSlot METAL = TextureSlot.create("metal");
 
     public static ModelTemplate STANDING_TORCH = new ModelTemplate(
             Optional.of(Identifier.parse("thingamajigs:bases/base_standing_torch")),
@@ -104,9 +107,10 @@ public class Models extends ModelProvider {
     public static ModelTemplate TUBE_MAN_BASE_COMPRESSED = new ModelTemplate(
             Optional.of(Identifier.parse("thingamajigs:standalone/tube_man_components/tube_man_base_compressed")),
             Optional.empty(),
-            PARTICLE,
+            METAL,
             TUBE_MAN,
-            TUBE_MAN_SIDE
+            TUBE_MAN_SIDE,
+            PARTICLE
     );
     public static ModelTemplate TUBE_MAN_BASE = new ModelTemplate(
             Optional.of(Identifier.parse("thingamajigs:standalone/tube_man_components/tube_man_base")),
@@ -140,28 +144,19 @@ public class Models extends ModelProvider {
 
     public static void createTubeMan(DyeColor color){
         Identifier dyedTubeManLocation = Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/" + color.getName() + "_tube_man");
-        TUBE_MAN_BASE_COMPRESSED.create(dyedTubeManLocation,
-                new TextureMapping()
-                        .put(PARTICLE,new Material(dyedTubeManLocation
-                                .withPrefix("block/aios/tube_man/").withSuffix("_side")))
-                        .put(TUBE_MAN,new Material(dyedTubeManLocation
-                                .withPrefix("block/aios/tube_man/")))
-                        .put(TUBE_MAN_SIDE,new Material(dyedTubeManLocation
-                                .withPrefix("block/aios/tube_man/").withSuffix("_side"))),
-                blocks.modelOutput);
-        TUBE_MAN_DECO.create(dyedTubeManLocation,
+        TUBE_MAN_DECO.create(dyedTubeManLocation.withSuffix("_deco"),
                 new TextureMapping()
                         .put(PARTICLE, new Material(dyedTubeManLocation
                                 .withPrefix("block/aios/tube_man/").withSuffix("_side"))),
                 blocks.modelOutput);
-        TUBE_MAN_BODY_SECTION.create(dyedTubeManLocation,
+        TUBE_MAN_BODY_SECTION.create(dyedTubeManLocation.withSuffix("_body_section"),
                 new TextureMapping()
                         .put(PARTICLE, new Material(dyedTubeManLocation
                                 .withPrefix("block/aios/tube_man/").withSuffix("_side")))
                         .put(ALL, new Material(dyedTubeManLocation
                                 .withPrefix("block/aios/tube_man/"))),
                 blocks.modelOutput);
-        TUBE_MAN_HEAD_SECTION.create(dyedTubeManLocation,
+        TUBE_MAN_HEAD_SECTION.create(dyedTubeManLocation.withSuffix("_head_section"),
                 new TextureMapping()
                         .put(PARTICLE, new Material(dyedTubeManLocation
                                 .withPrefix("block/aios/tube_man/").withSuffix("_side")))
@@ -170,11 +165,26 @@ public class Models extends ModelProvider {
                         .put(TUBE_MAN, new Material(dyedTubeManLocation
                                 .withPrefix("block/aios/tube_man/"))),
                 blocks.modelOutput);
+        TUBE_MAN_BASE_COMPRESSED.create(dyedTubeManLocation.withSuffix("_base_compressed"),
+                new TextureMapping()
+                        .put(METAL,new Material(dyedTubeManLocation
+                                .withPrefix("block/aios/tube_man/").withSuffix("_side")))
+                        .put(PARTICLE,new Material(dyedTubeManLocation
+                                .withPrefix("block/aios/tube_man/").withSuffix("_side")))
+                        .put(TUBE_MAN,new Material(dyedTubeManLocation
+                                .withPrefix("block/aios/tube_man/")))
+                        .put(TUBE_MAN_SIDE,new Material(dyedTubeManLocation
+                                .withPrefix("block/aios/tube_man/").withSuffix("_side"))),
+                blocks.modelOutput);
     }
 
     public static void createTubeManBase(Block tubeManBlock){
+        ItemModel.Unbaked unbakedFromBlock = ItemModelUtils.plainModel(Identifier.parse("thingamajigs:standalone/tube_man_components/tube_man_base_compressed"));
+        // generate the basic block model for the tube man
         blocks.blockStateOutput.accept(MultiVariantGenerator.dispatch(tubeManBlock,
-                variant(plainModel(Identifier.parse("thingamajigs:standalone:/tube_man_components/tube_man_deco")))));
+                variant(plainModel(Identifier.parse("thingamajigs:standalone/tube_man_components/tube_man_deco")))));
+        // generate the base client item for the tube man item model
+        items.itemModelOutput.accept(tubeManBlock.asItem(),unbakedFromBlock);
     }
 
     public static void createFlatTorch(Block standingBlockToMakeModelFor, Block wallBlockToMakeModelFor, Item flatItemForBlocks){
@@ -504,6 +514,10 @@ public class Models extends ModelProvider {
         // decorations
         blockModels.blockStateOutput.accept(createSimpleBlock(TBlocks.CEILING_FAN.get(),
                 plainVariant(Identifier.parse("thingamajigs:block/ceiling_fan"))));
+        createTubeManBase(TBlocks.TUBE_MAN_DECO.get());
+        for(DyeColor color : DyeColor.values()){
+            createTubeMan(color);
+        }
     }
 
     @Override

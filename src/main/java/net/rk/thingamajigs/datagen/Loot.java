@@ -32,7 +32,7 @@ public class Loot extends BlockLootSubProvider {
         HolderLookup.RegistryLookup<Item> items = this.registries.lookupOrThrow(Registries.ITEM);
 
         this.dropSelf(TBlocks.NOT_QUITE.get());
-        this.add(TBlocks.CUSTOMIZABLE_COPYING_DECO.get(),noDrop());
+        this.dropSelf(TBlocks.CUSTOMIZABLE_COPYING_DECO.get());
         this.dropSelf(TBlocks.MYSTERIOUS_WOOL.get());
         this.dropSelf(TBlocks.OLD_TEAL_WOOL.get());
         // ain't typing that many blocks
@@ -54,6 +54,7 @@ public class Loot extends BlockLootSubProvider {
         this.dropOther(TBlocks.WALL_WHITE_PAPER_LANTERN.get(),TItems.WHITE_PAPER_LANTERN.asItem());
         // decorations
         this.dropSelf(TBlocks.CEILING_FAN.get());
+        this.dropSelf(TBlocks.TUBE_MAN_DECO.get());
     }
 
     @Override
