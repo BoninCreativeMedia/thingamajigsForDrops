@@ -15,8 +15,10 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.rk.thingamajigs.blockentity.TBlockEntity;
 import net.rk.thingamajigs.entity.TEntity;
 import net.rk.thingamajigs.item.TItems;
+import net.rk.thingamajigs.render.CeilingFanBeRenderer;
 import net.rk.thingamajigs.render.ChairRenderer;
 import net.rk.thingamajigs.render.CustomizableCopyingDecoBERenderer;
+import net.rk.thingamajigs.render.TubeManDecoBERenderer;
 
 @Mod(value = Thingamajigs.MODID, dist = Dist.CLIENT)
 public class ThingamajigsClient {
@@ -44,6 +46,8 @@ public class ThingamajigsClient {
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers registerRenderers){
         registerRenderers.registerEntityRenderer(TEntity.CHAIR.get(), ChairRenderer::new);
         registerRenderers.registerBlockEntityRenderer(TBlockEntity.CUSTOMIZABLE_COPYING_DECO_BE.get(), CustomizableCopyingDecoBERenderer::new);
+        registerRenderers.registerBlockEntityRenderer(TBlockEntity.CEILING_FAN_BE.get(), CeilingFanBeRenderer::new);
+        registerRenderers.registerBlockEntityRenderer(TBlockEntity.TUBE_MAN_DECO_BE.get(), TubeManDecoBERenderer::new);
     }
 
     public static void buildCreativeTabContents(BuildCreativeModeTabContentsEvent event){

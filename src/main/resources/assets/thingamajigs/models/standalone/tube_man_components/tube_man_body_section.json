@@ -2,7 +2,7 @@
 	"format_version": "1.9.0",
 	"credit": "CreativeMasterBonin",
 	"textures": {
-		"0": "thingamajigs:block/aios/tube_man/blue_tube_man",
+		"all": "thingamajigs:block/aios/tube_man/blue_tube_man",
 		"particle": "thingamajigs:block/aios/tube_man/blue_tube_man_side"
 	},
 	"elements": [
@@ -11,7 +11,7 @@
 			"to": [13, 16, 3],
 			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 3]},
 			"faces": {
-				"north": {"uv": [0, 0, 8, 8], "texture": "#0"}
+				"north": {"uv": [0, 0, 8, 8], "texture": "#all"}
 			}
 		},
 		{
@@ -19,7 +19,7 @@
 			"to": [13, 16, 13],
 			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 13]},
 			"faces": {
-				"south": {"uv": [0, 0, 8, 8], "texture": "#0"}
+				"south": {"uv": [0, 0, 8, 8], "texture": "#all"}
 			}
 		},
 		{
@@ -27,7 +27,7 @@
 			"to": [13, 16, 13],
 			"rotation": {"angle": 0, "axis": "y", "origin": [13, 8, 8]},
 			"faces": {
-				"east": {"uv": [0, 0, 8, 8], "texture": "#0"}
+				"east": {"uv": [0, 0, 8, 8], "texture": "#all"}
 			}
 		},
 		{
@@ -35,7 +35,7 @@
 			"to": [3, 16, 13],
 			"rotation": {"angle": 0, "axis": "y", "origin": [3, 8, 8]},
 			"faces": {
-				"west": {"uv": [0, 0, 8, 8], "texture": "#0"}
+				"west": {"uv": [0, 0, 8, 8], "texture": "#all"}
 			}
 		},
 		{
@@ -43,7 +43,7 @@
 			"to": [13, 0, 13],
 			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0, 8]},
 			"faces": {
-				"down": {"uv": [8, 8, 16, 16], "texture": "#0"}
+				"down": {"uv": [8, 8, 16, 16], "texture": "#all"}
 			}
 		},
 		{
@@ -51,7 +51,7 @@
 			"to": [13, 16, 13],
 			"rotation": {"angle": 0, "axis": "y", "origin": [8, 16, 8]},
 			"faces": {
-				"up": {"uv": [8, 0, 16, 8], "texture": "#0"}
+				"up": {"uv": [8, 0, 16, 8], "texture": "#all"}
 			}
 		}
 	]

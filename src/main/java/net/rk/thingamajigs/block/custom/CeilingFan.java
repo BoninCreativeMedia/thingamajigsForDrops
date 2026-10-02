@@ -85,6 +85,17 @@ public class CeilingFan extends BaseEntityBlock implements SimpleWaterloggedBloc
 
     @Override
     protected InteractionResult useItemOn(ItemStack itemStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+        if(itemStack.isEmpty()){
+            if(level.isClientSide()){
+                float randomPitchClient = 0.95f + level.getRandom().nextFloat() * 1.05f;
+                player.playSound(SoundEvents.IRON_GOLEM_STEP,0.7f,randomPitchClient);
+                return InteractionResult.SUCCESS;
+            }
+            else{
+                level.setBlock(pos,state.cycle(TOGGLED),3);
+                return InteractionResult.SUCCESS_SERVER;
+            }
+        }
         if(level.isClientSide()){
             if(player.getItemInHand(hand).is(Tags.Items.TOOLS_WRENCH) || player.getItemInHand(hand).is(Items.LEVER)){
                 float randomPitchClient = 0.95f + level.getRandom().nextFloat() * 1.05f;
@@ -106,25 +117,12 @@ public class CeilingFan extends BaseEntityBlock implements SimpleWaterloggedBloc
 
     @Override
     public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if(level.isClientSide()){
-            if(player.isSecondaryUseActive()){
-                float randomPitchClient = 0.95f + level.getRandom().nextFloat() * 1.05f;
-                player.playSound(SoundEvents.IRON_GOLEM_STEP,0.7f,randomPitchClient);
-                return InteractionResult.SUCCESS;
-            }
-        }
-        else{
-            if(player.isSecondaryUseActive()){
-                level.setBlock(pos,state.cycle(TOGGLED),3);
-                return InteractionResult.SUCCESS_SERVER;
-            }
-        }
         return InteractionResult.PASS;
     }
 
     @Override
     public RenderShape getRenderShape(BlockState state) {
-        return RenderShape.MODEL;
+        return RenderShape.INVISIBLE;
     }
 
     @Override

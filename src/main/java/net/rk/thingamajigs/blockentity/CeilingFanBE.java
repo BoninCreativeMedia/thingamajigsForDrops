@@ -15,6 +15,7 @@ import net.rk.thingamajigs.block.custom.CeilingFan;
 public class CeilingFanBE extends BlockEntity {
     public float yAngle = 0.0f;
     public boolean reversed = false;
+    public String renderMode = "default";
 
     public CeilingFanBE(BlockPos pos, BlockState blockState) {
         super(TBlockEntity.CEILING_FAN_BE.get(), pos, blockState);
@@ -25,6 +26,7 @@ public class CeilingFanBE extends BlockEntity {
         super.saveAdditional(output);
         output.putFloat("y_angle",yAngle);
         output.putBoolean("reversed",reversed);
+        output.putString("render_mode",renderMode);
     }
 
     @Override
@@ -32,6 +34,7 @@ public class CeilingFanBE extends BlockEntity {
         super.loadAdditional(input);
         yAngle = input.getFloatOr("y_angle",0.0f);
         reversed = input.getBooleanOr("reversed",false);
+        renderMode = input.getStringOr("render_mode",renderMode);
     }
 
     public void updateBlock(){

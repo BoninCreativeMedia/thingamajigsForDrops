@@ -19,4 +19,8 @@ public class TBlockEntity {
     public static final Supplier<BlockEntityType<CeilingFanBE>> CEILING_FAN_BE =
             BLOCK_ENTITIES.register("ceiling_fan_be", () -> new BlockEntityType<>(
                     CeilingFanBE::new, Set.of(TBlocks.CEILING_FAN.get()), false));
+
+    public static final Supplier<BlockEntityType<TubeManDecoBE>> TUBE_MAN_DECO_BE =
+            BLOCK_ENTITIES.register("tube_man_deco_be", () -> new BlockEntityType<>(
+                    TubeManDecoBE::new, Set.of(TBlocks.TUBE_MAN_DECO.get()), false));
 }

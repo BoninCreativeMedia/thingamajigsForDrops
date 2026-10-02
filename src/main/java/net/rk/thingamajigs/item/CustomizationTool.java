@@ -18,6 +18,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.rk.thingamajigs.Thingamajigs;
 import net.rk.thingamajigs.Utility;
+import net.rk.thingamajigs.blockentity.CeilingFanBE;
 
 import java.util.function.Consumer;
 
@@ -167,8 +168,33 @@ public class CustomizationTool extends Item {
         }
         else{
             if(stack.has(Thingamajigs.RENDER_MODE)){
+                if(level.getBlockEntity(pos) instanceof CeilingFanBE ceilingFan){
+                    // reset the render mode to the default
+                    if(player.isSecondaryUseActive()){
+                        ceilingFan.renderMode = "default";
+                        ceilingFan.updateBlock();
+                        return InteractionResult.SUCCESS_SERVER;
+                    }
+                    if(stack.get(Thingamajigs.RENDER_MODE).intValue() == 0){
+                        ceilingFan.renderMode = "shiny";
+                        ceilingFan.updateBlock();
+                    }
+                    else if(stack.get(Thingamajigs.RENDER_MODE).intValue() == 1){
+                        ceilingFan.renderMode = "end_portal";
+                        ceilingFan.updateBlock();
+                    }
+                    else if(stack.get(Thingamajigs.RENDER_MODE).intValue() == 2){
+                        ceilingFan.renderMode = "end_gateway";
+                        ceilingFan.updateBlock();
+                    }
+                    else{
+                        ceilingFan.renderMode = "default";
+                        ceilingFan.updateBlock();
+                    }
+                    return InteractionResult.SUCCESS_SERVER;
+                }
                 grabRenderModeFromID(stack.get(Thingamajigs.RENDER_MODE).intValue()).performModeTask(stack,level,pos,player);
-                return InteractionResult.SUCCESS;
+                return InteractionResult.SUCCESS_SERVER;
             }
         }
         return InteractionResult.PASS;

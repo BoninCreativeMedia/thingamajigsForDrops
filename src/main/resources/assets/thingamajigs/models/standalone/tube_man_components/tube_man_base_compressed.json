@@ -2,10 +2,10 @@
 	"format_version": "1.9.0",
 	"credit": "CreativeMasterBonin",
 	"textures": {
-		"0": "block/blast_furnace_top",
-		"2": "thingamajigs:block/aios/tube_man/blue_tube_man",
-		"3": "thingamajigs:block/aios/tube_man/blue_tube_man_side",
-		"particle": "block/blast_furnace_top"
+		"metal": "block/blast_furnace_top",
+		"tube_man": "thingamajigs:block/aios/tube_man/blue_tube_man",
+		"tube_man_side": "thingamajigs:block/aios/tube_man/blue_tube_man_side",
+		"particle": "#metal"
 	},
 	"elements": [
 		{
@@ -14,12 +14,12 @@
 			"to": [14, 2, 14],
 			"rotation": {"angle": 0, "axis": "y", "origin": [8, 1, 8]},
 			"faces": {
-				"north": {"uv": [2, 14, 14, 16], "texture": "#0"},
-				"east": {"uv": [2, 14, 14, 16], "texture": "#0"},
-				"south": {"uv": [2, 14, 14, 16], "texture": "#0"},
-				"west": {"uv": [2, 14, 14, 16], "texture": "#0"},
-				"up": {"uv": [2, 2, 14, 14], "texture": "#0"},
-				"down": {"uv": [2, 2, 14, 14], "texture": "#0", "cullface": "down"}
+				"north": {"uv": [2, 14, 14, 16], "texture": "#metal"},
+				"east": {"uv": [2, 14, 14, 16], "texture": "#metal"},
+				"south": {"uv": [2, 14, 14, 16], "texture": "#metal"},
+				"west": {"uv": [2, 14, 14, 16], "texture": "#metal"},
+				"up": {"uv": [2, 2, 14, 14], "texture": "#metal"},
+				"down": {"uv": [2, 2, 14, 14], "texture": "#metal", "cullface": "down"}
 			}
 		},
 		{
@@ -28,11 +28,11 @@
 			"to": [9, 8, 9],
 			"rotation": {"angle": 0, "axis": "y", "origin": [8, 5, 8]},
 			"faces": {
-				"north": {"uv": [3, 7, 5, 13], "texture": "#0"},
-				"east": {"uv": [6, 2, 8, 8], "texture": "#0"},
-				"south": {"uv": [3, 2, 5, 8], "texture": "#0"},
-				"west": {"uv": [7, 5, 9, 11], "texture": "#0"},
-				"up": {"uv": [0, 0, 2, 2], "texture": "#0"}
+				"north": {"uv": [3, 7, 5, 13], "texture": "#metal"},
+				"east": {"uv": [6, 2, 8, 8], "texture": "#metal"},
+				"south": {"uv": [3, 2, 5, 8], "texture": "#metal"},
+				"west": {"uv": [7, 5, 9, 11], "texture": "#metal"},
+				"up": {"uv": [0, 0, 2, 2], "texture": "#metal"}
 			}
 		},
 		{
@@ -41,11 +41,11 @@
 			"to": [13, 9, 13],
 			"rotation": {"angle": 0, "axis": "y", "origin": [8, 5.5, 8]},
 			"faces": {
-				"north": {"uv": [0, 8, 8, 13.5], "texture": "#2"},
-				"east": {"uv": [0, 0, 16, 11], "texture": "#3"},
-				"south": {"uv": [0, 0, 16, 11], "texture": "#3"},
-				"west": {"uv": [0, 0, 16, 11], "texture": "#3"},
-				"up": {"uv": [8, 0, 16, 8], "texture": "#2"}
+				"north": {"uv": [0, 8, 8, 13.5], "texture": "#tube_man"},
+				"east": {"uv": [0, 0, 16, 11], "texture": "#tube_man_side"},
+				"south": {"uv": [0, 0, 16, 11], "texture": "#tube_man_side"},
+				"west": {"uv": [0, 0, 16, 11], "texture": "#tube_man_side"},
+				"up": {"uv": [8, 0, 16, 8], "texture": "#tube_man"}
 			}
 		}
 	],

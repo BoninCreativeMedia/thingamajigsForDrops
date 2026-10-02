@@ -13,6 +13,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -44,6 +45,10 @@ public class Models extends ModelProvider {
     public static TextureSlot PARTICLE = TextureSlot.create("particle");
     public static TextureSlot ALL = TextureSlot.create("all");
     public static TextureSlot TORCH = TextureSlot.create("torch");
+    public static TextureSlot TUBE_MAN = TextureSlot.create("tube_man");
+    public static TextureSlot TUBE_MAN_SIDE = TextureSlot.create("tube_man_side");
+    public static TextureSlot BASE = TextureSlot.create("base");
+    public static TextureSlot SIDE = TextureSlot.create("side");
 
     public static ModelTemplate STANDING_TORCH = new ModelTemplate(
             Optional.of(Identifier.parse("thingamajigs:bases/base_standing_torch")),
@@ -96,10 +101,80 @@ public class Models extends ModelProvider {
             PARTICLE,
             ALL
     );
+    public static ModelTemplate TUBE_MAN_BASE_COMPRESSED = new ModelTemplate(
+            Optional.of(Identifier.parse("thingamajigs:standalone/tube_man_components/tube_man_base_compressed")),
+            Optional.empty(),
+            PARTICLE,
+            TUBE_MAN,
+            TUBE_MAN_SIDE
+    );
+    public static ModelTemplate TUBE_MAN_BASE = new ModelTemplate(
+            Optional.of(Identifier.parse("thingamajigs:standalone/tube_man_components/tube_man_base")),
+            Optional.empty(),
+            PARTICLE,
+            BASE
+    );
+    public static ModelTemplate TUBE_MAN_BODY_SECTION = new ModelTemplate(
+            Optional.of(Identifier.parse("thingamajigs:standalone/tube_man_components/tube_man_body_section")),
+            Optional.empty(),
+            PARTICLE,
+            ALL
+    );
+    public static ModelTemplate TUBE_MAN_HEAD_SECTION = new ModelTemplate(
+            Optional.of(Identifier.parse("thingamajigs:standalone/tube_man_components/tube_man_head_section")),
+            Optional.empty(),
+            PARTICLE,
+            TUBE_MAN,
+            SIDE
+    );
+    public static ModelTemplate TUBE_MAN_DECO = new ModelTemplate(
+            Optional.of(Identifier.parse("thingamajigs:standalone/tube_man_components/tube_man_deco")),
+            Optional.empty(),
+            PARTICLE
+    );
 
     public static Material getBlockTextureWithCustomPrefixBelowBlock(Block block, String customPrefixBelowBlock) {
         Identifier id = BuiltInRegistries.BLOCK.getKey(block);
         return new Material(id.withPrefix("block/" + customPrefixBelowBlock));
+    }
+
+    public static void createTubeMan(DyeColor color){
+        Identifier dyedTubeManLocation = Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/" + color.getName() + "_tube_man");
+        TUBE_MAN_BASE_COMPRESSED.create(dyedTubeManLocation,
+                new TextureMapping()
+                        .put(PARTICLE,new Material(dyedTubeManLocation
+                                .withPrefix("block/aios/tube_man/").withSuffix("_side")))
+                        .put(TUBE_MAN,new Material(dyedTubeManLocation
+                                .withPrefix("block/aios/tube_man/")))
+                        .put(TUBE_MAN_SIDE,new Material(dyedTubeManLocation
+                                .withPrefix("block/aios/tube_man/").withSuffix("_side"))),
+                blocks.modelOutput);
+        TUBE_MAN_DECO.create(dyedTubeManLocation,
+                new TextureMapping()
+                        .put(PARTICLE, new Material(dyedTubeManLocation
+                                .withPrefix("block/aios/tube_man/").withSuffix("_side"))),
+                blocks.modelOutput);
+        TUBE_MAN_BODY_SECTION.create(dyedTubeManLocation,
+                new TextureMapping()
+                        .put(PARTICLE, new Material(dyedTubeManLocation
+                                .withPrefix("block/aios/tube_man/").withSuffix("_side")))
+                        .put(ALL, new Material(dyedTubeManLocation
+                                .withPrefix("block/aios/tube_man/"))),
+                blocks.modelOutput);
+        TUBE_MAN_HEAD_SECTION.create(dyedTubeManLocation,
+                new TextureMapping()
+                        .put(PARTICLE, new Material(dyedTubeManLocation
+                                .withPrefix("block/aios/tube_man/").withSuffix("_side")))
+                        .put(SIDE, new Material(dyedTubeManLocation
+                                .withPrefix("block/aios/tube_man/").withSuffix("_side")))
+                        .put(TUBE_MAN, new Material(dyedTubeManLocation
+                                .withPrefix("block/aios/tube_man/"))),
+                blocks.modelOutput);
+    }
+
+    public static void createTubeManBase(Block tubeManBlock){
+        blocks.blockStateOutput.accept(MultiVariantGenerator.dispatch(tubeManBlock,
+                variant(plainModel(Identifier.parse("thingamajigs:standalone:/tube_man_components/tube_man_deco")))));
     }
 
     public static void createFlatTorch(Block standingBlockToMakeModelFor, Block wallBlockToMakeModelFor, Item flatItemForBlocks){
@@ -427,6 +502,8 @@ public class Models extends ModelProvider {
         createFlatTorch(TBlocks.RED_PAPER_LANTERN.get(),TBlocks.WALL_RED_PAPER_LANTERN.get(),TItems.RED_PAPER_LANTERN.asItem());
         createFlatTorch(TBlocks.WHITE_PAPER_LANTERN.get(),TBlocks.WALL_WHITE_PAPER_LANTERN.get(),TItems.WHITE_PAPER_LANTERN.asItem());
         // decorations
+        blockModels.blockStateOutput.accept(createSimpleBlock(TBlocks.CEILING_FAN.get(),
+                plainVariant(Identifier.parse("thingamajigs:block/ceiling_fan"))));
     }
 
     @Override

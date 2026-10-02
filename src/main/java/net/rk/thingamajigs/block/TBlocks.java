@@ -272,6 +272,10 @@ public class TBlocks {
             "ceiling_fan",
             properties -> new CeilingFan(BlockBehaviour.Properties.of()
                     .setId(Thingamajigs.rKeyBlock("ceiling_fan"))));
+    public static final DeferredBlock<Block> TUBE_MAN_DECO = registerWithDesc(
+            "tube_man_deco",
+            properties -> new TubeManDeco(BlockBehaviour.Properties.of()
+                    .setId(Thingamajigs.rKeyBlock("tube_man_deco"))));
 
     // special decorations
     public static final DeferredBlock<Block> CUSTOMIZABLE_COPYING_DECO = registerWithDesc(
