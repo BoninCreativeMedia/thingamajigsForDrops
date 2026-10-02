@@ -32,8 +32,32 @@ public class Language extends LanguageProvider {
         // blocks
         addBlockWithDescription(TBlocks.NOT_QUITE.get(),"The Not Quite Block","It wanted to be self similar, but is not");
         addBlockWithDescription(TBlocks.CUSTOMIZABLE_COPYING_DECO.get(),"Customizable Copying Deco","Can be customized with the Customization, Randomize, and Rendering tools");
-        addBlockWithDescription(TBlocks.MYSTERIOUS_WOOL.get(),"Mysterious Wool","It's design comes from another dimension");
+        // wool
         add(TBlocks.OLD_TEAL_WOOL.get(),"Old Teal Wool");
+        addBlockWithDescription(TBlocks.MYSTERIOUS_WOOL.get(),"Mysterious Wool","It's design comes from another dimension");
+        // decorations
+        addBlockWithDescription(TBlocks.CEILING_FAN.get(),"Ceiling Fan","Right click with an empty hand to toggle on/off, and use wrenches/axes to toggle reversed spinning");
+        addBlockWithDescription(TBlocks.TUBE_MAN_DECO.get(),"Tube Man","Right click with an empty hand to fill/empty it, dyes to change the color, and use wrenches/axes to rotate it");
+        // torches
+        add(TBlocks.CLEAR_BULB.get(),"Clear Bulb");
+        add(TBlocks.WALL_CLEAR_BULB.get(),"Wall Clear Bulb");
+        add(TBlocks.FULL_BULB.get(),"Full Bulb");
+        add(TBlocks.WALL_FULL_BULB.get(),"Wall Full Bulb");
+        add(TBlocks.CLEAR_LANTERN.get(),"Clear Lantern");
+        add(TBlocks.WALL_CLEAR_LANTERN.get(),"Wall Clear Lantern");
+        add(TBlocks.FULL_LANTERN.get(),"Full Lantern");
+        add(TBlocks.WALL_FULL_LANTERN.get(),"Wall Full Lantern");
+        add(TBlocks.RED_PAPER_LANTERN.get(),"Red Paper Lantern");
+        add(TBlocks.WALL_RED_PAPER_LANTERN.get(),"Wall Red Paper Lantern");
+        add(TBlocks.WHITE_PAPER_LANTERN.get(),"White Paper Lantern");
+        add(TBlocks.WALL_WHITE_PAPER_LANTERN.get(),"Wall White Paper Lantern");
+        add(TItems.CLEAR_BULB.asItem(),"Clear Bulb");
+        add(TItems.FULL_BULB.asItem(),"Full Bulb");
+        add(TItems.CLEAR_LANTERN.asItem(),"Clear Lantern");
+        add(TItems.FULL_LANTERN.asItem(),"Full Lantern");
+        add(TItems.RED_PAPER_LANTERN.asItem(),"Red Paper Lantern");
+        add(TItems.WHITE_PAPER_LANTERN.asItem(),"White Paper Lantern");
+        // glow blocks
         for(String color : ColorCollection.NAMES.asList()){
             if(color.equals(ColorCollection.NAMES.lightBlue())){
                 add("block.thingamajigs." + color + "_glow_block","Light Blue Glow Block");
