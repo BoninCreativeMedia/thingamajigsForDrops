@@ -15,11 +15,30 @@ public class AdditionalModels {
     public static final StandaloneModelKey<BlockStateModelPart> CEILING_FAN_BASE = new StandaloneModelKey<>(
             () -> Thingamajigs.MODID + ":" + "ceiling_fan_base"
     );
+    public static final StandaloneModelKey<BlockStateModelPart> CEILING_FAN_BLADE = new StandaloneModelKey<>(
+            () -> Thingamajigs.MODID + ":" + "ceiling_fan_blade"
+    );
+    public static final StandaloneModelKey<BlockStateModelPart> CEILING_FAN_CONNECTOR = new StandaloneModelKey<>(
+            () -> Thingamajigs.MODID + ":" + "ceiling_fan_connector"
+    );
+    public static final StandaloneModelKey<BlockStateModelPart> CEILING_FAN = new StandaloneModelKey<>(
+            () -> Thingamajigs.MODID + ":" + "ceiling_fan"
+    );
+
 
     @SubscribeEvent
     public static void registerAdditional(ModelEvent.RegisterStandalone event){
         event.register(CEILING_FAN_BASE,SimpleUnbakedStandaloneModel.simpleModelWrapper(
                 Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/ceiling_fan_base")
+        ));
+        event.register(CEILING_FAN,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/ceiling_fan")
+        ));
+        event.register(CEILING_FAN_BLADE,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/ceiling_fan_blade")
+        ));
+        event.register(CEILING_FAN_CONNECTOR,SimpleUnbakedStandaloneModel.simpleModelWrapper(
+                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/ceiling_fan_connector")
         ));
     }
 }

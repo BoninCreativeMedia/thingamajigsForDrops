@@ -267,7 +267,13 @@ public class TBlocks {
                     .strength(3.0F, 6.0F)
                     .sound(SoundType.COPPER)));
      */
+    // decorations
+    public static final DeferredBlock<Block> CEILING_FAN = registerWithDesc(
+            "ceiling_fan",
+            properties -> new CeilingFan(BlockBehaviour.Properties.of()
+                    .setId(Thingamajigs.rKeyBlock("ceiling_fan"))));
 
+    // special decorations
     public static final DeferredBlock<Block> CUSTOMIZABLE_COPYING_DECO = registerWithDesc(
             "customizable_copying_deco",
             properties -> new CustomizableCopyingDeco(BlockBehaviour.Properties.of()

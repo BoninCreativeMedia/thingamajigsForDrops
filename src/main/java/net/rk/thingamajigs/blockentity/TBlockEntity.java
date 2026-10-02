@@ -15,4 +15,8 @@ public class TBlockEntity {
     public static final Supplier<BlockEntityType<CustomizableCopyingDecoBE>> CUSTOMIZABLE_COPYING_DECO_BE =
             BLOCK_ENTITIES.register("customizable_copying_deco_be", () -> new BlockEntityType<>(
                     CustomizableCopyingDecoBE::new, Set.of(TBlocks.CUSTOMIZABLE_COPYING_DECO.get()), false));
+
+    public static final Supplier<BlockEntityType<CeilingFanBE>> CEILING_FAN_BE =
+            BLOCK_ENTITIES.register("ceiling_fan_be", () -> new BlockEntityType<>(
+                    CeilingFanBE::new, Set.of(TBlocks.CEILING_FAN.get()), false));
 }

@@ -3,6 +3,7 @@ package net.rk.thingamajigs;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -47,6 +48,9 @@ public class ThingamajigsClient {
 
     public static void buildCreativeTabContents(BuildCreativeModeTabContentsEvent event){
         if(event.getTab().equals(thingamajigsMainTab)){
+
+        }
+        if(event.getTab().equals(CreativeModeTabs.OP_BLOCKS.registryKey())){
 
         }
     }

@@ -52,6 +52,8 @@ public class Loot extends BlockLootSubProvider {
         this.dropOther(TBlocks.WALL_RED_PAPER_LANTERN.get(),TItems.RED_PAPER_LANTERN.asItem());
         this.dropOther(TBlocks.WHITE_PAPER_LANTERN.get(),TItems.WHITE_PAPER_LANTERN.asItem());
         this.dropOther(TBlocks.WALL_WHITE_PAPER_LANTERN.get(),TItems.WHITE_PAPER_LANTERN.asItem());
+        // decorations
+        this.dropSelf(TBlocks.CEILING_FAN.get());
     }
 
     @Override
