@@ -46,7 +46,7 @@ public class TubeManDecoBE extends BlockEntity {
 
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return super.getUpdateTag(registries);
+        return this.saveWithFullMetadata(registries);
     }
 
     @Override

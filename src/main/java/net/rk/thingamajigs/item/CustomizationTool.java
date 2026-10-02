@@ -19,6 +19,7 @@ import net.minecraft.world.level.Level;
 import net.rk.thingamajigs.Thingamajigs;
 import net.rk.thingamajigs.Utility;
 import net.rk.thingamajigs.blockentity.CeilingFanBE;
+import net.rk.thingamajigs.blockentity.TubeManDecoBE;
 
 import java.util.function.Consumer;
 
@@ -190,6 +191,30 @@ public class CustomizationTool extends Item {
                     else{
                         ceilingFan.renderMode = "default";
                         ceilingFan.updateBlock();
+                    }
+                    return InteractionResult.SUCCESS_SERVER;
+                }
+                else if(level.getBlockEntity(pos) instanceof TubeManDecoBE tubeMan){
+                    if(player.isSecondaryUseActive()){
+                        tubeMan.renderType = "default";
+                        tubeMan.updateBlock();
+                        return InteractionResult.SUCCESS_SERVER;
+                    }
+                    if(stack.get(Thingamajigs.RENDER_MODE).intValue() == 0){
+                        tubeMan.renderType = "shiny";
+                        tubeMan.updateBlock();
+                    }
+                    else if(stack.get(Thingamajigs.RENDER_MODE).intValue() == 1){
+                        tubeMan.renderType = "end_portal";
+                        tubeMan.updateBlock();
+                    }
+                    else if(stack.get(Thingamajigs.RENDER_MODE).intValue() == 2){
+                        tubeMan.renderType = "end_gateway";
+                        tubeMan.updateBlock();
+                    }
+                    else{
+                        tubeMan.renderType = "default";
+                        tubeMan.updateBlock();
                     }
                     return InteractionResult.SUCCESS_SERVER;
                 }

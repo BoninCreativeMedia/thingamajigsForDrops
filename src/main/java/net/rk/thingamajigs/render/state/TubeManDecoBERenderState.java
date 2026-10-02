@@ -20,7 +20,6 @@ public class TubeManDecoBERenderState extends BlockEntityRenderState {
         renderState.blockPos = tubeManDeco.getBlockPos();
         renderState.blockEntityType = tubeManDeco.getType();
         renderState.lightCoords = tubeManDeco.getLevel() != null ? LightCoordsUtil.getLightCoords(tubeManDeco.getLevel(), tubeManDeco.getBlockPos()) : 15728880;
-        renderState.color = tubeManDeco.color;
         renderState.randomOffset = tubeManDeco.randomOffset;
         renderState.yAngle = tubeManDeco.yAngle;
         if(tubeManDeco.getBlockState().hasProperty(TubeManDeco.TOGGLED)){
@@ -30,6 +29,7 @@ public class TubeManDecoBERenderState extends BlockEntityRenderState {
             renderState.toggled = false;
         }
         renderState.renderingType = tubeManDeco.renderType;
+        renderState.color = tubeManDeco.color;
     }
 
     @Override
