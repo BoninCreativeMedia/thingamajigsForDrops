@@ -1,5 +1,6 @@
 package net.rk.thingamajigs.item;
 
+import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -16,6 +17,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.rk.thingamajigs.Thingamajigs;
 import net.rk.thingamajigs.Utility;
+import net.rk.thingamajigs.block.TBlocks;
 
 public class TItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Thingamajigs.MODID);
@@ -134,4 +136,29 @@ public class TItems {
             });
     public static final DeferredItem<Item> RANDOMIZE_AND_RESET_TOOL = ITEMS.register("randomize_and_reset_tool",
             () -> new RandomizeAndResetTool(new Item.Properties().setId(Thingamajigs.rKeyItem("randomize_and_reset_tool"))));
+
+    public static final DeferredItem<Item> CLEAR_BULB = ITEMS.registerItem("clear_bulb",
+            (properties -> new StandingAndWallBlockItem(
+                    TBlocks.CLEAR_BULB.get(),TBlocks.WALL_CLEAR_BULB.get(),Direction.DOWN,new Item.Properties()
+                    .setId(Thingamajigs.rKeyItem("clear_bulb")))));
+    public static final DeferredItem<Item> FULL_BULB = ITEMS.registerItem("full_bulb",
+            (properties -> new StandingAndWallBlockItem(
+                    TBlocks.FULL_BULB.get(),TBlocks.WALL_FULL_BULB.get(),Direction.DOWN,new Item.Properties()
+                    .setId(Thingamajigs.rKeyItem("full_bulb")))));
+    public static final DeferredItem<Item> CLEAR_LANTERN = ITEMS.registerItem("clear_lantern",
+            (properties -> new StandingAndWallBlockItem(
+                    TBlocks.CLEAR_LANTERN.get(),TBlocks.WALL_CLEAR_LANTERN.get(),Direction.DOWN,new Item.Properties()
+                    .setId(Thingamajigs.rKeyItem("clear_lantern")))));
+    public static final DeferredItem<Item> FULL_LANTERN = ITEMS.registerItem("full_lantern",
+            (properties -> new StandingAndWallBlockItem(
+                    TBlocks.FULL_LANTERN.get(),TBlocks.WALL_FULL_LANTERN.get(),Direction.DOWN,new Item.Properties()
+                    .setId(Thingamajigs.rKeyItem("full_lantern")))));
+    public static final DeferredItem<Item> RED_PAPER_LANTERN = ITEMS.registerItem("red_paper_lantern",
+            (properties -> new StandingAndWallBlockItem(
+                    TBlocks.RED_PAPER_LANTERN.get(),TBlocks.WALL_RED_PAPER_LANTERN.get(),Direction.DOWN,new Item.Properties()
+                    .setId(Thingamajigs.rKeyItem("red_paper_lantern")))));
+    public static final DeferredItem<Item> WHITE_PAPER_LANTERN = ITEMS.registerItem("white_paper_lantern",
+            (properties -> new StandingAndWallBlockItem(
+                    TBlocks.WHITE_PAPER_LANTERN.get(),TBlocks.WALL_WHITE_PAPER_LANTERN.get(),Direction.DOWN,new Item.Properties()
+                    .setId(Thingamajigs.rKeyItem("white_paper_lantern")))));
 }

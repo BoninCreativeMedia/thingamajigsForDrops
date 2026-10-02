@@ -2,12 +2,15 @@ package net.rk.thingamajigs.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.block.BlockModelRenderState;
 import net.minecraft.client.renderer.block.BlockModelResolver;
 import net.minecraft.client.renderer.block.model.BlockDisplayContext;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
@@ -17,7 +20,10 @@ import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.rk.thingamajigs.blockentity.CustomizableCopyingDecoBE;
+import net.rk.thingamajigs.model.AdditionalModels;
 import net.rk.thingamajigs.render.state.CustomizableCopyingDecoBERenderState;
+
+import java.util.List;
 
 public class CustomizableCopyingDecoBERenderer implements BlockEntityRenderer<CustomizableCopyingDecoBE, CustomizableCopyingDecoBERenderState> {
     private final BlockModelResolver blockModelResolver;
@@ -58,7 +64,14 @@ public class CustomizableCopyingDecoBERenderer implements BlockEntityRenderer<Cu
             double offsetZ2 = deco.offset.z;
             poseStack.translate(offsetX2,offsetY2,offsetZ2);
 
-
+            // testing only
+            /*var model = Minecraft.getInstance().getModelManager().getStandaloneModel(AdditionalModels.CEILING_FAN_BASE);
+            if(model != null){
+                submitNodeCollector.order(1)
+                        .submitBlockModel(poseStack,RenderTypes.endGateway(),
+                                List.of(model), BlockModelRenderState.EMPTY_TINTS,deco.lightCoords,
+                                OverlayTexture.NO_OVERLAY,0);
+            }*/
 
             // rendering changes use new stuff
             deco.modelToRender.submit(poseStack,

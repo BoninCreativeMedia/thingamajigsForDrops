@@ -1,6 +1,6 @@
 {
-	"credit": "Made with Blockbench",
-    "textures": {
+	"format_version": "1.9.0",
+	"textures": {
 		"tabletop": "block/stone",
 		"leg": "block/stone",
 		"particle": "#tabletop"
@@ -11,7 +11,6 @@
 			"from": [0, 14, 0],
 			"to": [16, 16, 16],
 			"rotation": {"angle": 0, "axis": "y", "origin": [8, 15, 8]},
-			"color": 2,
 			"faces": {
 				"north": {"uv": [0, 0, 16, 2], "texture": "#tabletop"},
 				"east": {"uv": [0, 0, 16, 2], "texture": "#tabletop"},
@@ -26,7 +25,6 @@
 			"from": [0, 0, 0],
 			"to": [2, 14, 2],
 			"rotation": {"angle": 0, "axis": "y", "origin": [1, 7, 1]},
-			"color": 1,
 			"faces": {
 				"north": {"uv": [0, 0, 2, 14], "texture": "#leg"},
 				"east": {"uv": [0, 0, 2, 14], "texture": "#leg"},
@@ -41,7 +39,6 @@
 			"from": [14, 0, 0],
 			"to": [16, 14, 2],
 			"rotation": {"angle": 0, "axis": "y", "origin": [15, 7, 1]},
-			"color": 1,
 			"faces": {
 				"north": {"uv": [0, 0, 2, 14], "texture": "#leg"},
 				"east": {"uv": [0, 0, 2, 14], "texture": "#leg"},
@@ -56,7 +53,6 @@
 			"from": [0, 0, 14],
 			"to": [2, 14, 16],
 			"rotation": {"angle": 0, "axis": "y", "origin": [1, 7, 15]},
-			"color": 1,
 			"faces": {
 				"north": {"uv": [0, 0, 2, 14], "texture": "#leg"},
 				"east": {"uv": [0, 0, 2, 14], "texture": "#leg"},
@@ -71,7 +67,6 @@
 			"from": [14, 0, 14],
 			"to": [16, 14, 16],
 			"rotation": {"angle": 0, "axis": "y", "origin": [15, 7, 15]},
-			"color": 1,
 			"faces": {
 				"north": {"uv": [0, 0, 2, 14], "texture": "#leg"},
 				"east": {"uv": [0, 0, 2, 14], "texture": "#leg"},
@@ -82,6 +77,44 @@
 			}
 		}
 	],
+	"display": {
+		"thirdperson_righthand": {
+			"rotation": [12, 0, 0],
+			"translation": [0, -2, -0.5],
+			"scale": [0.35, 0.35, 0.35]
+		},
+		"thirdperson_lefthand": {
+			"rotation": [12, 0, 0],
+			"translation": [0, -2, -0.5],
+			"scale": [0.35, 0.35, 0.35]
+		},
+		"firstperson_righthand": {
+			"rotation": [0, 45, 0],
+			"scale": [0.45, 0.45, 0.45]
+		},
+		"firstperson_lefthand": {
+			"rotation": [0, 45, 0],
+			"scale": [0.45, 0.45, 0.45]
+		},
+		"ground": {
+			"translation": [0, 2.5, 0],
+			"scale": [0.25, 0.25, 0.25]
+		},
+		"gui": {
+			"rotation": [35, 45, 0],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"fixed": {
+			"rotation": [-45, 0, 0],
+			"translation": [0, 0, 0.5],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"on_shelf": {
+			"rotation": [45, 0, 0],
+			"translation": [0, 0, -3.75],
+			"scale": [0.5, 0.5, 0.5]
+		}
+	},
 	"groups": [
 		0,
 		{

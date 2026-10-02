@@ -2,8 +2,8 @@ package net.rk.thingamajigs.block;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
-import net.minecraft.references.BlockItemId;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.BlockItem;
@@ -15,13 +15,11 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.rk.thingamajigs.Thingamajigs;
-import net.rk.thingamajigs.block.custom.ChairBlock;
-import net.rk.thingamajigs.block.custom.CustomizableCopyingDeco;
-import net.rk.thingamajigs.block.custom.GlowBlock;
-import net.rk.thingamajigs.block.custom.TableBlock;
+import net.rk.thingamajigs.block.custom.*;
 import net.rk.thingamajigs.item.TItems;
 
 import java.util.function.Consumer;
@@ -53,6 +51,12 @@ public class TBlocks {
             .isViewBlocking(TBlocks::never)
             .isRedstoneConductor(TBlocks::never);
 
+    public static final BlockBehaviour.Properties COMMON_TORCH_PROPERTIES = BlockBehaviour.Properties.of()
+            .noCollision()
+            .instabreak()
+            .lightLevel(state -> 14)
+            .pushReaction(PushReaction.DESTROY);
+
     public static final DeferredBlock<Block> NOT_QUITE = registerWithDesc(
             "not_quite",
             properties -> new TransparentBlock(COMMON_GLASS_PROPERTIES
@@ -60,6 +64,49 @@ public class TBlocks {
                     .setId(Thingamajigs.rKeyBlock("not_quite"))
                     .sound(SoundType.NETHERITE_BLOCK)
                     .lightLevel(state -> 7)));
+
+    public static final DeferredBlock<Block> CLEAR_BULB = registerWithoutItem("clear_bulb",
+            properties -> new NoParticleTorchBlock(COMMON_TORCH_PROPERTIES.sound(SoundType.METAL)
+                    .setId(Thingamajigs.rKeyBlock("clear_bulb"))));
+    public static final DeferredBlock<Block> WALL_CLEAR_BULB = registerWithoutItem("wall_clear_bulb",
+            properties -> new NoParticleWallTorchBlock(COMMON_TORCH_PROPERTIES.sound(SoundType.METAL)
+                    .setId(Thingamajigs.rKeyBlock("wall_clear_bulb"))));
+
+    public static final DeferredBlock<Block> FULL_BULB = registerWithoutItem("full_bulb",
+            properties -> new NoParticleTorchBlock(COMMON_TORCH_PROPERTIES.sound(SoundType.METAL)
+                    .setId(Thingamajigs.rKeyBlock("full_bulb"))));
+    public static final DeferredBlock<Block> WALL_FULL_BULB = registerWithoutItem("wall_full_bulb",
+            properties -> new NoParticleWallTorchBlock(COMMON_TORCH_PROPERTIES.sound(SoundType.METAL)
+                    .setId(Thingamajigs.rKeyBlock("wall_full_bulb"))));
+
+    public static final DeferredBlock<Block> CLEAR_LANTERN = registerWithoutItem("clear_lantern",
+            properties -> new TorchBlock(ParticleTypes.FLAME,COMMON_TORCH_PROPERTIES.sound(SoundType.LANTERN)
+                    .setId(Thingamajigs.rKeyBlock("clear_lantern"))));
+    public static final DeferredBlock<Block> WALL_CLEAR_LANTERN = registerWithoutItem("wall_clear_lantern",
+            properties -> new WallTorchBlock(ParticleTypes.FLAME,COMMON_TORCH_PROPERTIES.sound(SoundType.LANTERN)
+                    .setId(Thingamajigs.rKeyBlock("wall_clear_lantern"))));
+
+    public static final DeferredBlock<Block> FULL_LANTERN = registerWithoutItem("full_lantern",
+            properties -> new NoParticleTorchBlock(COMMON_TORCH_PROPERTIES.sound(SoundType.LANTERN)
+                    .setId(Thingamajigs.rKeyBlock("full_lantern"))));
+    public static final DeferredBlock<Block> WALL_FULL_LANTERN = registerWithoutItem("wall_full_lantern",
+            properties -> new NoParticleWallTorchBlock(COMMON_TORCH_PROPERTIES.sound(SoundType.LANTERN)
+                    .setId(Thingamajigs.rKeyBlock("wall_full_lantern"))));
+
+    public static final DeferredBlock<Block> RED_PAPER_LANTERN = registerWithoutItem("red_paper_lantern",
+            properties -> new NoParticleTorchBlock(COMMON_TORCH_PROPERTIES.sound(SoundType.SCAFFOLDING)
+                    .setId(Thingamajigs.rKeyBlock("red_paper_lantern"))));
+    public static final DeferredBlock<Block> WALL_RED_PAPER_LANTERN = registerWithoutItem("wall_red_paper_lantern",
+            properties -> new NoParticleWallTorchBlock(COMMON_TORCH_PROPERTIES.sound(SoundType.SCAFFOLDING)
+                    .setId(Thingamajigs.rKeyBlock("wall_red_paper_lantern"))));
+
+    public static final DeferredBlock<Block> WHITE_PAPER_LANTERN = registerWithoutItem("white_paper_lantern",
+            properties -> new NoParticleTorchBlock(COMMON_TORCH_PROPERTIES.sound(SoundType.SCAFFOLDING)
+                    .setId(Thingamajigs.rKeyBlock("white_paper_lantern"))));
+    public static final DeferredBlock<Block> WALL_WHITE_PAPER_LANTERN = registerWithoutItem("wall_white_paper_lantern",
+            properties -> new NoParticleWallTorchBlock(COMMON_TORCH_PROPERTIES.sound(SoundType.SCAFFOLDING)
+                    .setId(Thingamajigs.rKeyBlock("wall_white_paper_lantern"))));
+
     // wool
     public static final DeferredBlock<Block> MYSTERIOUS_WOOL = registerWithDesc(
             "mysterious_wool",
@@ -255,6 +302,12 @@ public class TBlocks {
         TItems.ITEMS.registerItem(blockName, properties -> new BlockItem(deferredBlock.get(),properties.useBlockDescriptionPrefix()));
         return deferredBlock;
     }
+
+    private static <T extends Block> DeferredBlock<T> registerWithoutItem(String blockName, Function<BlockBehaviour.Properties, T> propertiesFunc){
+        DeferredBlock<T> deferredBlock = BLOCKS.registerBlock(blockName,propertiesFunc);
+        return deferredBlock;
+    }
+
 
     private static boolean always(BlockState state, BlockGetter blockGetter, BlockPos blockPos, EntityType<?> entityType) {
         return true;

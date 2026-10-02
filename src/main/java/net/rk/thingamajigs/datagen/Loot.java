@@ -13,6 +13,7 @@ import net.rk.thingamajigs.block.TBlocks;
 import net.rk.thingamajigs.block.custom.ChairBlock;
 import net.rk.thingamajigs.block.custom.GlowBlock;
 import net.rk.thingamajigs.block.custom.TableBlock;
+import net.rk.thingamajigs.item.TItems;
 
 import java.util.List;
 import java.util.Set;
@@ -39,6 +40,18 @@ public class Loot extends BlockLootSubProvider {
         for(DeferredHolder<Block, ?> block : registeredBlocks){
             this.dropSelf(block.get());
         }
+        this.dropOther(TBlocks.CLEAR_BULB.get(),TItems.CLEAR_BULB.asItem());
+        this.dropOther(TBlocks.WALL_CLEAR_BULB.get(),TItems.CLEAR_BULB.asItem());
+        this.dropOther(TBlocks.FULL_BULB.get(),TItems.FULL_BULB.asItem());
+        this.dropOther(TBlocks.WALL_FULL_BULB.get(),TItems.FULL_BULB.asItem());
+        this.dropOther(TBlocks.CLEAR_LANTERN.get(),TItems.CLEAR_LANTERN.asItem());
+        this.dropOther(TBlocks.WALL_CLEAR_LANTERN.get(),TItems.CLEAR_LANTERN.asItem());
+        this.dropOther(TBlocks.FULL_LANTERN.get(),TItems.FULL_LANTERN.asItem());
+        this.dropOther(TBlocks.WALL_FULL_LANTERN.get(),TItems.FULL_LANTERN.asItem());
+        this.dropOther(TBlocks.RED_PAPER_LANTERN.get(),TItems.RED_PAPER_LANTERN.asItem());
+        this.dropOther(TBlocks.WALL_RED_PAPER_LANTERN.get(),TItems.RED_PAPER_LANTERN.asItem());
+        this.dropOther(TBlocks.WHITE_PAPER_LANTERN.get(),TItems.WHITE_PAPER_LANTERN.asItem());
+        this.dropOther(TBlocks.WALL_WHITE_PAPER_LANTERN.get(),TItems.WHITE_PAPER_LANTERN.asItem());
     }
 
     @Override

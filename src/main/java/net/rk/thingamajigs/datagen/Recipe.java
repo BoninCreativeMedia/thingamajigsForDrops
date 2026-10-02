@@ -5,14 +5,23 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.ColorCollection;
+import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.rk.thingamajigs.Utility;
 import net.rk.thingamajigs.block.TBlocks;
+import net.rk.thingamajigs.block.custom.ChairBlock;
+import net.rk.thingamajigs.block.custom.GlowBlock;
+import net.rk.thingamajigs.block.custom.TableBlock;
 import net.rk.thingamajigs.item.TItems;
 
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 public class Recipe extends RecipeProvider {
@@ -52,6 +61,34 @@ public class Recipe extends RecipeProvider {
                 .save(output);
         // components
         this.generateComponents();
+        // torches
+        clearBulb(TItems.CLEAR_BULB.asItem(),Items.IRON_NUGGET);
+        fullBulb(TItems.FULL_BULB.asItem(),TItems.CLEAR_BULB.asItem());
+        clearBulb(TItems.CLEAR_LANTERN.asItem(),Items.IRON_INGOT);
+        fullBulb(TItems.FULL_LANTERN.asItem(),TItems.CLEAR_LANTERN.asItem());
+        shapeless(RecipeCategory.MISC,TItems.RED_PAPER_LANTERN.asItem())
+                .requires(Items.TORCH)
+                .requires(Items.DYE.red())
+                .requires(Items.PAPER)
+                .requires(TItems.THINGAMAJIG_GLOB)
+                .unlockedBy(Utility.HAS_ITEM,has(TItems.THINGAMAJIG_GLOB))
+                .save(output);
+        shapeless(RecipeCategory.MISC,TItems.WHITE_PAPER_LANTERN.asItem())
+                .requires(Items.TORCH)
+                .requires(Items.PAPER)
+                .requires(TItems.THINGAMAJIG_GLOB)
+                .unlockedBy(Utility.HAS_ITEM,has(TItems.THINGAMAJIG_GLOB))
+                .save(output);
+        List<DeferredHolder<Block,? extends Block>> registeredBlocks = TBlocks.BLOCKS.getEntries().stream().filter(block -> block.value() instanceof GlowBlock).toList();
+        List<Item> dyes = List.of(Items.DYE.white(),Items.DYE.lightGray(),Items.DYE.gray(),Items.DYE.black(),Items.DYE.brown(),Items.DYE.red(),Items.DYE.orange(),Items.DYE.yellow(),Items.DYE.lime(),Items.DYE.green(),Items.DYE.cyan(),Items.DYE.lightBlue(),Items.DYE.blue(),Items.DYE.purple(),Items.DYE.magenta(),Items.DYE.pink());
+        int glowBlockIndex = 0;
+        for(DeferredHolder<Block, ?> block : registeredBlocks){
+            if(glowBlockIndex >= 16){
+                break;
+            }
+            glowBlock(block.value().asItem(),TItems.CLEAR_BULB.asItem(),dyes.get(glowBlockIndex));
+            glowBlockIndex++;
+        }
         // features
         chair(Items.STICK,Items.STONE,TBlocks.STONE_CHAIR.asItem());
         chair(Items.STICK,Items.GOLD_INGOT,TBlocks.GOLD_CHAIR.asItem());
@@ -66,6 +103,45 @@ public class Recipe extends RecipeProvider {
         table(Items.STONE_SLAB,Items.STONE,TBlocks.STONE_TABLE.asItem());
     }
 
+    public void glowBlock(Item outputItem, Item glowingItem, Item dyeColor){
+        shaped(RecipeCategory.MISC,outputItem,1)
+                .define('g',glowingItem)
+                .define('d',dyeColor)
+                .define('l',Items.GLASS_PANE)
+                .pattern("ldl")
+                .pattern("dgd")
+                .pattern("ldl")
+                .group("glow_blocks")
+                .unlockedBy(Utility.HAS_ITEM,has(glowingItem))
+                .save(output);
+    }
+
+    public void fullBulb(Item bulbOutputItem, Item inputBulb){
+        shaped(RecipeCategory.MISC,bulbOutputItem,4)
+                .define('d',Items.DYE.yellow())
+                .define('b', inputBulb)
+                .pattern(" d ")
+                .pattern("dbd")
+                .pattern(" d ")
+                .group("light_sources")
+                .unlockedBy(Utility.HAS_ITEM,has(inputBulb))
+                .save(output);
+    }
+
+    public void clearBulb(Item bulbOutputItem, Item specialIngredient){
+        shaped(RecipeCategory.MISC,bulbOutputItem,4)
+                .define('g', Tags.Items.GLASS_PANES_COLORLESS)
+                .define('t', TItems.THINGAMAJIG_GLOB)
+                .define('s', Tags.Items.DUSTS_GLOWSTONE)
+                .define('l', specialIngredient)
+                .pattern("gtg")
+                .pattern("gsg")
+                .pattern("lll")
+                .group("light_sources")
+                .unlockedBy(Utility.HAS_ITEM,has(Tags.Items.DUSTS_GLOWSTONE))
+                .save(output);
+    }
+
     public void table(Item slabTableTopMaterial, Item allAndLegMaterial, Item itemOutput){
         shaped(RecipeCategory.MISC,itemOutput,2)
                 .define('s',slabTableTopMaterial)
@@ -74,6 +150,7 @@ public class Recipe extends RecipeProvider {
                 .pattern("sts")
                 .pattern("l l")
                 .pattern("l l")
+                .group("tables")
                 .unlockedBy(Utility.HAS_ITEM,has(allAndLegMaterial))
                 .save(output);
     }
@@ -86,6 +163,7 @@ public class Recipe extends RecipeProvider {
                 .pattern("m  ")
                 .pattern("mtm")
                 .pattern("l l")
+                .group("chairs")
                 .unlockedBy(Utility.HAS_ITEM,has(material))
                 .save(output,itemOutput.getDescriptionId().toLowerCase().replaceAll("block.thingamajigs.","") + "_left");
         shaped(RecipeCategory.MISC,itemOutput,2)
@@ -95,6 +173,7 @@ public class Recipe extends RecipeProvider {
                 .pattern("  m")
                 .pattern("mtm")
                 .pattern("l l")
+                .group("chairs")
                 .unlockedBy(Utility.HAS_ITEM,has(material))
                 .save(output,itemOutput.getDescriptionId().toLowerCase().replaceAll("block.thingamajigs.","") + "_right");
     }

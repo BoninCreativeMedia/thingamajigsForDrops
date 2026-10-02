@@ -8,6 +8,7 @@ import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.*;
 import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
@@ -15,6 +16,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.WallTorchBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.rk.thingamajigs.Thingamajigs;
 import net.rk.thingamajigs.block.TBlocks;
@@ -41,6 +43,21 @@ public class Models extends ModelProvider {
     public static TextureSlot LEG = TextureSlot.create("leg");
     public static TextureSlot PARTICLE = TextureSlot.create("particle");
     public static TextureSlot ALL = TextureSlot.create("all");
+    public static TextureSlot TORCH = TextureSlot.create("torch");
+
+    public static ModelTemplate STANDING_TORCH = new ModelTemplate(
+            Optional.of(Identifier.parse("thingamajigs:bases/base_standing_torch")),
+            Optional.empty(),
+            TORCH,
+            PARTICLE
+    );
+
+    public static ModelTemplate WALL_TORCH = new ModelTemplate(
+            Optional.of(Identifier.parse("thingamajigs:bases/base_wall_torch")),
+            Optional.empty(),
+            TORCH,
+            PARTICLE
+    );
 
     public static ModelTemplate CHAIR = new ModelTemplate(
             Optional.of(Identifier.parse("thingamajigs:bases/base_chair")),
@@ -79,6 +96,49 @@ public class Models extends ModelProvider {
             PARTICLE,
             ALL
     );
+
+    public static Material getBlockTextureWithCustomPrefixBelowBlock(Block block, String customPrefixBelowBlock) {
+        Identifier id = BuiltInRegistries.BLOCK.getKey(block);
+        return new Material(id.withPrefix("block/" + customPrefixBelowBlock));
+    }
+
+    public static void createFlatTorch(Block standingBlockToMakeModelFor, Block wallBlockToMakeModelFor, Item flatItemForBlocks){
+        // make a model from the amazing standing torch template
+        STANDING_TORCH.create(standingBlockToMakeModelFor,
+                new TextureMapping()
+                        .put(TORCH,getBlockTextureWithCustomPrefixBelowBlock(standingBlockToMakeModelFor,"torches/"))
+                        .put(PARTICLE,getBlockTextureWithCustomPrefixBelowBlock(standingBlockToMakeModelFor,"torches/")),
+                blocks.modelOutput);
+        // make a model from the amazing wall torch template
+        WALL_TORCH.create(wallBlockToMakeModelFor,
+                new TextureMapping()
+                        .put(TORCH,getBlockTextureWithCustomPrefixBelowBlock(standingBlockToMakeModelFor,"torches/"))
+                        .put(PARTICLE,getBlockTextureWithCustomPrefixBelowBlock(standingBlockToMakeModelFor,"torches/")),
+                blocks.modelOutput);
+        // standing torches don't need to have multiple variants
+        blocks.blockStateOutput.accept(MultiVariantGenerator.dispatch(standingBlockToMakeModelFor,
+                variant(plainModel(ModelLocationUtils.getModelLocation(standingBlockToMakeModelFor)))));
+        // wall torches are placed in four directions, so for each direction rotate the base model
+        blocks.blockStateOutput.accept(MultiVariantGenerator.dispatch(wallBlockToMakeModelFor)
+                .with(PropertyDispatch.initial(
+                        WallTorchBlock.FACING
+                )
+                        .select(Direction.NORTH,
+                                variant(plainModel(ModelLocationUtils.getModelLocation(wallBlockToMakeModelFor))
+                                        ))
+                        .select(Direction.SOUTH,
+                                variant(plainModel(ModelLocationUtils.getModelLocation(wallBlockToMakeModelFor))
+                                        .with(Y_ROT_180)))
+                        .select(Direction.EAST,
+                                variant(plainModel(ModelLocationUtils.getModelLocation(wallBlockToMakeModelFor))
+                                        .with(Y_ROT_90)))
+                        .select(Direction.WEST,
+                                variant(plainModel(ModelLocationUtils.getModelLocation(wallBlockToMakeModelFor))
+                                        .with(Y_ROT_270)))
+                ));
+        // make the item form of the torchlike that will place the two types of blocks
+        items.createFlatItemModel(flatItemForBlocks,ModelTemplates.FLAT_HANDHELD_ITEM);
+    }
 
     public static void createGlowBlock(Block blockToMakeModelFor){
         GLOW_BLOCK.create(blockToMakeModelFor,
@@ -317,8 +377,7 @@ public class Models extends ModelProvider {
         }
         // tables
         createTable(TBlocks.STONE_TABLE.get(),Blocks.STONE,Blocks.STONE);
-
-        // chairss
+        // chairs
         createChair(TBlocks.STONE_CHAIR.get(),Blocks.COBBLESTONE,Blocks.STONE);
         createChair(TBlocks.GOLD_CHAIR.get(),Blocks.GOLD_BLOCK,Blocks.GOLD_BLOCK);
         createChairCustomChairTextureFromSideAndBottom(TBlocks.QUARTZ_CHAIR.get(),Blocks.QUARTZ_BLOCK,Blocks.QUARTZ_PILLAR);
@@ -360,6 +419,14 @@ public class Models extends ModelProvider {
         itemModels.generateFlatItem(TItems.SPORTS_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TItems.TECHNOLOGY_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(TItems.TOY_COMPONENT.get(),ModelTemplates.FLAT_ITEM);
+        // torches
+        createFlatTorch(TBlocks.CLEAR_BULB.get(),TBlocks.WALL_CLEAR_BULB.get(),TItems.CLEAR_BULB.asItem());
+        createFlatTorch(TBlocks.FULL_BULB.get(),TBlocks.WALL_FULL_BULB.get(),TItems.FULL_BULB.asItem());
+        createFlatTorch(TBlocks.CLEAR_LANTERN.get(),TBlocks.WALL_CLEAR_LANTERN.get(),TItems.CLEAR_LANTERN.asItem());
+        createFlatTorch(TBlocks.FULL_LANTERN.get(),TBlocks.WALL_FULL_LANTERN.get(),TItems.FULL_LANTERN.asItem());
+        createFlatTorch(TBlocks.RED_PAPER_LANTERN.get(),TBlocks.WALL_RED_PAPER_LANTERN.get(),TItems.RED_PAPER_LANTERN.asItem());
+        createFlatTorch(TBlocks.WHITE_PAPER_LANTERN.get(),TBlocks.WALL_WHITE_PAPER_LANTERN.get(),TItems.WHITE_PAPER_LANTERN.asItem());
+        // decorations
     }
 
     @Override
