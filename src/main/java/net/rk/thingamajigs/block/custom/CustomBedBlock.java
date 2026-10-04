@@ -238,6 +238,44 @@ public class CustomBedBlock extends BedBlock {
             Block.box(17, 12, -1, 24, 15, 0),
             Block.box(17, 12, 16, 24, 15, 17)
     ).reduce((v1, v2) -> Shapes.join(v1, v2, BooleanOp.OR)).get();
+    public static final VoxelShape ELECTRIC_NORTH_FEET = Stream.of(
+            Block.box(0, 7, 2, 16, 10, 12),
+            Block.box(-1, 6, 1, 0, 13, 14),
+            Block.box(16, 6, 1, 17, 13, 14),
+            Block.box(-1, 3, 0, 17, 15, 1),
+            Block.box(-2, 8, 7, -1, 12, 14),
+            Block.box(-2, 9, 3, -1, 13, 5),
+            Block.box(1, 1, 4, 15, 2, 5),
+            Block.box(0, 0, 3, 1, 3, 6),
+            Block.box(15, 0, 3, 16, 3, 6),
+            Block.box(7, 2, 2, 9, 4, 30),
+            Block.box(5, 1, 6, 7, 5, 8),
+            Block.box(9, 1, 6, 11, 5, 8),
+            Block.box(4, 5, 6, 12, 6, 23),
+            Block.box(-1.5, 7, 4, -1.5, 9, 8)
+    ).reduce((v1, v2) -> Shapes.join(v1, v2, BooleanOp.OR)).get();
+    public static final VoxelShape ELECTRIC_EAST_FEET = Shapes.rotate(ELECTRIC_NORTH_FEET, OctahedralGroup.BLOCK_ROT_Y_90);
+    public static final VoxelShape ELECTRIC_SOUTH_FEET = Shapes.rotate(ELECTRIC_NORTH_FEET, OctahedralGroup.BLOCK_ROT_Y_180);
+    public static final VoxelShape ELECTRIC_WEST_FEET = Shapes.rotate(ELECTRIC_NORTH_FEET, OctahedralGroup.BLOCK_ROT_Y_270);
+    public static final VoxelShape ELECTRIC_NORTH_HEAD = Stream.of(
+            Block.box(-1, 4, 1, 0, 15, 14),
+            Block.box(16, 4, 1, 17, 15, 14),
+            Block.box(0, 5, -4, 16, 7, 4),
+            Block.box(0, 5, 4, 16, 11, 9),
+            Block.box(0, 10, 8, 16, 16, 11),
+            Block.box(-0.01, 5, 12, 15.99, 15, 13),
+            Block.box(5, 1, 4, 7, 5, 6),
+            Block.box(9, 1, 4, 11, 5, 6),
+            Block.box(0, 0, 6, 1, 3, 9),
+            Block.box(1, 1, 7, 15, 2, 8),
+            Block.box(15, 0, 6, 16, 3, 9),
+            Block.box(7, 2, 14, 14, 4, 15),
+            Block.box(13, 3, 13, 14, 11, 14),
+            Block.box(12, 11, 13, 15, 12, 14)
+    ).reduce((v1, v2) -> Shapes.join(v1, v2, BooleanOp.OR)).get();
+    public static final VoxelShape ELECTRIC_EAST_HEAD = Shapes.rotate(ELECTRIC_NORTH_HEAD, OctahedralGroup.BLOCK_ROT_Y_90);
+    public static final VoxelShape ELECTRIC_SOUTH_HEAD = Shapes.rotate(ELECTRIC_NORTH_HEAD, OctahedralGroup.BLOCK_ROT_Y_180);
+    public static final VoxelShape ELECTRIC_WEST_HEAD = Shapes.rotate(ELECTRIC_NORTH_HEAD, OctahedralGroup.BLOCK_ROT_Y_270);
 
     public CustomBedBlock(DyeColor color, Properties properties) {
         super(color, properties.strength(1.25F,10F).noOcclusion());
@@ -247,33 +285,39 @@ public class CustomBedBlock extends BedBlock {
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         if(state.is(TBlocks.ELECTRIC_HOSPITAL_BED.get())){
             if(state.getValue(BedBlock.PART).equals(BedPart.HEAD)){
-                return Shapes.block();
+                switch (state.getValue(FACING)){
+                    case NORTH -> {return ELECTRIC_SOUTH_HEAD;}
+                    case SOUTH -> {return ELECTRIC_NORTH_HEAD;}
+                    case EAST -> {return ELECTRIC_WEST_HEAD;}
+                    case WEST -> {return ELECTRIC_EAST_HEAD;}
+                    default -> {return Shapes.block();}
+                }
             }
             else{
                 switch (state.getValue(FACING)){
-                    case NORTH -> {return NORTH_ELECTRIC_SHAPE;}
-                    case SOUTH -> {return SOUTH_ELECTRIC_SHAPE;}
-                    case EAST -> {return EAST_ELECTRIC_SHAPE;}
-                    case WEST -> {return WEST_ELECTRIC_SHAPE;}
+                    case NORTH -> {return ELECTRIC_SOUTH_FEET;}
+                    case SOUTH -> {return ELECTRIC_NORTH_FEET;}
+                    case EAST -> {return ELECTRIC_WEST_FEET;}
+                    case WEST -> {return ELECTRIC_EAST_FEET;}
                     default -> {return Shapes.block();}
                 }
             }
         }
         if(state.getValue(BedBlock.PART).equals(BedPart.HEAD)){
             switch (state.getValue(FACING)){
-                case NORTH -> {return NORTH_HEAD;}
-                case SOUTH -> {return SOUTH_HEAD;}
-                case EAST -> {return EAST_HEAD;}
-                case WEST -> {return WEST_HEAD;}
+                case NORTH -> {return SOUTH_HEAD;}
+                case SOUTH -> {return NORTH_HEAD;}
+                case EAST -> {return WEST_HEAD;}
+                case WEST -> {return EAST_HEAD;}
                 default -> {return Shapes.block();}
             }
         }
         else{
             switch (state.getValue(FACING)){
-                case NORTH -> {return NORTH_FEET;}
-                case SOUTH -> {return SOUTH_FEET;}
-                case EAST -> {return EAST_FEET;}
-                case WEST -> {return WEST_FEET;}
+                case NORTH -> {return SOUTH_FEET;}
+                case SOUTH -> {return NORTH_FEET;}
+                case EAST -> {return WEST_FEET;}
+                case WEST -> {return EAST_FEET;}
                 default -> {return Shapes.block();}
             }
         }

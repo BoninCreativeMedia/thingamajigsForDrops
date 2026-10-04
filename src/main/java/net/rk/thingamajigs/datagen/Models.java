@@ -472,25 +472,26 @@ public class Models extends ModelProvider {
         Identifier hospitalBedFeetModel = feetBedModel;
         MultiVariant headVariant = variant(plainModel(hospitalBedHeadModel));
         MultiVariant feetVariant = variant(plainModel(hospitalBedFeetModel));
-        // the offset for the feet bed piece
+        // the offset for the foot bed piece
         Transformation footTransformation = new Transformation(new Vector3f(0.0F, 0.0F, 1.0F), null, null, null);
         // beds use two pieces to create one seamless item model
-        ItemModel.Unbaked itemModelHead = ItemModelUtils.plainModel(hospitalBedHeadModel);
-        ItemModel.Unbaked itemModelFoot = ItemModelUtils.plainModel(hospitalBedFeetModel, footTransformation);
+        ItemModel.Unbaked itemModelHead = ItemModelUtils.plainModel(hospitalBedFeetModel);
+        ItemModel.Unbaked itemModelFoot = ItemModelUtils.plainModel(hospitalBedHeadModel, footTransformation);
         // generate the client item
-        items.itemModelOutput.accept(block.asItem(), ItemModelUtils.composite(itemModelHead, itemModelFoot));
+        items.itemModelOutput.accept(block.asItem(), ItemModelUtils.composite(itemModelFoot, itemModelHead)); // reversed
         // return the bed variants for the blockstate definition file
         return MultiVariantGenerator.dispatch(block)
                 .with(
                         PropertyDispatch.initial(BlockStateProperties.HORIZONTAL_FACING, BlockStateProperties.BED_PART)
-                                .select(Direction.NORTH, BedPart.HEAD, headVariant)
-                                .select(Direction.SOUTH, BedPart.HEAD, headVariant.with(Y_ROT_180))
-                                .select(Direction.EAST, BedPart.HEAD, headVariant.with(Y_ROT_90))
-                                .select(Direction.WEST, BedPart.HEAD, headVariant.with(Y_ROT_270))
-                                .select(Direction.NORTH, BedPart.FOOT, feetVariant)
-                                .select(Direction.SOUTH, BedPart.FOOT, feetVariant.with(Y_ROT_180))
-                                .select(Direction.EAST, BedPart.FOOT, feetVariant.with(Y_ROT_90))
-                                .select(Direction.WEST, BedPart.FOOT, feetVariant.with(Y_ROT_270))
+                                // reversed from normal bed as model was set up as such
+                                .select(Direction.NORTH, BedPart.HEAD, headVariant.with(Y_ROT_180))
+                                .select(Direction.SOUTH, BedPart.HEAD, headVariant)
+                                .select(Direction.EAST, BedPart.HEAD, headVariant.with(Y_ROT_270))
+                                .select(Direction.WEST, BedPart.HEAD, headVariant.with(Y_ROT_90))
+                                .select(Direction.NORTH, BedPart.FOOT, feetVariant.with(Y_ROT_180))
+                                .select(Direction.SOUTH, BedPart.FOOT, feetVariant)
+                                .select(Direction.EAST, BedPart.FOOT, feetVariant.with(Y_ROT_270))
+                                .select(Direction.WEST, BedPart.FOOT, feetVariant.with(Y_ROT_90))
                 );
     }
 
@@ -565,7 +566,7 @@ public class Models extends ModelProvider {
         blockModels.blockStateOutput.accept(createHospitalBed(TBlocks.HOSPITAL_BED.get(),
                 Identifier.parse("thingamajigs:block/hospital_bed_top"),Identifier.parse("thingamajigs:block/hospital_bed_bottom")));
         blockModels.blockStateOutput.accept(createHospitalBed(TBlocks.ELECTRIC_HOSPITAL_BED.get(),
-                Identifier.withDefaultNamespace("block/air"),Identifier.parse("thingamajigs:block/electric_hospital_bed")));
+                Identifier.parse("thingamajigs:block/electric_hospital_bed_top"),Identifier.parse("thingamajigs:block/electric_hospital_bed_bottom")));
         blockModels.blockStateOutput.accept(createSimpleBlock(TBlocks.CEILING_FAN.get(),
                 plainVariant(Identifier.parse("thingamajigs:block/ceiling_fan"))));
         createTubeManBase(TBlocks.TUBE_MAN_DECO.get());
