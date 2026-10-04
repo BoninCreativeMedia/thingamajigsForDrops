@@ -36,6 +36,8 @@ public class Language extends LanguageProvider {
         add(TBlocks.OLD_TEAL_WOOL.get(),"Old Teal Wool");
         addBlockWithDescription(TBlocks.MYSTERIOUS_WOOL.get(),"Mysterious Wool","It's design comes from another dimension");
         // decorations
+        add(TBlocks.HOSPITAL_BED.get(),"Hospital Bed");
+        add(TBlocks.ELECTRIC_HOSPITAL_BED.get(),"Electric Hospital Bed");
         addBlockWithDescription(TBlocks.CEILING_FAN.get(),"Ceiling Fan","Right click with an empty hand to toggle on/off, and use wrenches/axes to toggle reversed spinning");
         addBlockWithDescription(TBlocks.TUBE_MAN_DECO.get(),"Tube Man","Right click with an empty hand to fill/empty it, dyes to change the color, and use wrenches/axes to rotate it");
         add(TBlocks.OLD_LEGENDARY_COMPUTER.get(),"Legendary Old Computer");

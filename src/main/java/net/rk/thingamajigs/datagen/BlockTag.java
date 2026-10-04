@@ -97,5 +97,9 @@ public class BlockTag extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_SHOVEL)
                 .add(TBlocks.POOP_CHAIR.getKey())
         ;
+        tag(BlockTags.BEDS)
+                .add(TBlocks.HOSPITAL_BED.getKey())
+                .add(TBlocks.ELECTRIC_HOSPITAL_BED.getKey())
+        ;
     }
 }

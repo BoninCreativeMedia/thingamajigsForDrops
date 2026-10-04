@@ -7,6 +7,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
@@ -270,6 +271,18 @@ public class TBlocks {
                     .sound(SoundType.COPPER)));
      */
     // decorations
+    public static final DeferredBlock<Block> HOSPITAL_BED = register(
+            "hospital_bed",
+            properties -> new CustomBedBlock(DyeColor.LIGHT_BLUE,
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).pushReaction(PushReaction.BLOCK)
+                    .setId(Thingamajigs.rKeyBlock("hospital_bed"))));
+
+    public static final DeferredBlock<Block> ELECTRIC_HOSPITAL_BED = register(
+            "electric_hospital_bed",
+            properties -> new CustomBedBlock(DyeColor.BLUE,BlockBehaviour.Properties.of()
+                    .sound(SoundType.IRON).mapColor(MapColor.COLOR_BLUE).pushReaction(PushReaction.BLOCK)
+                    .setId(Thingamajigs.rKeyBlock("electric_hospital_bed"))));
+
     public static final DeferredBlock<Block> CEILING_FAN = registerWithDesc(
             "ceiling_fan",
             properties -> new CeilingFan(BlockBehaviour.Properties.of()

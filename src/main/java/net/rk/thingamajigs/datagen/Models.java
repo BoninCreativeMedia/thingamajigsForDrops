@@ -1,9 +1,11 @@
 package net.rk.thingamajigs.datagen;
 
+import com.mojang.math.Transformation;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
 import net.minecraft.client.data.models.MultiVariant;
+import net.minecraft.client.data.models.blockstates.BlockModelDefinitionGenerator;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.*;
@@ -20,6 +22,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.WallTorchBlock;
+import net.minecraft.world.level.block.state.properties.BedPart;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.rk.thingamajigs.Thingamajigs;
 import net.rk.thingamajigs.block.TBlocks;
@@ -27,6 +31,7 @@ import net.rk.thingamajigs.block.custom.GlowBlock;
 import net.rk.thingamajigs.block.custom.TableBlock;
 import net.rk.thingamajigs.block.custom.ThingamajigsDecorativeBlock;
 import net.rk.thingamajigs.item.TItems;
+import org.joml.Vector3f;
 
 import java.util.Optional;
 import java.util.stream.Stream;
@@ -462,6 +467,33 @@ public class Models extends ModelProvider {
                 ));
     }
 
+    public static BlockModelDefinitionGenerator createHospitalBed(Block block, Identifier headBedModel, Identifier feetBedModel) {
+        Identifier hospitalBedHeadModel = headBedModel;
+        Identifier hospitalBedFeetModel = feetBedModel;
+        MultiVariant headVariant = variant(plainModel(hospitalBedHeadModel));
+        MultiVariant feetVariant = variant(plainModel(hospitalBedFeetModel));
+        // the offset for the feet bed piece
+        Transformation footTransformation = new Transformation(new Vector3f(0.0F, 0.0F, 1.0F), null, null, null);
+        // beds use two pieces to create one seamless item model
+        ItemModel.Unbaked itemModelHead = ItemModelUtils.plainModel(hospitalBedHeadModel);
+        ItemModel.Unbaked itemModelFoot = ItemModelUtils.plainModel(hospitalBedFeetModel, footTransformation);
+        // generate the client item
+        items.itemModelOutput.accept(block.asItem(), ItemModelUtils.composite(itemModelHead, itemModelFoot));
+        // return the bed variants for the blockstate definition file
+        return MultiVariantGenerator.dispatch(block)
+                .with(
+                        PropertyDispatch.initial(BlockStateProperties.HORIZONTAL_FACING, BlockStateProperties.BED_PART)
+                                .select(Direction.NORTH, BedPart.HEAD, headVariant)
+                                .select(Direction.SOUTH, BedPart.HEAD, headVariant.with(Y_ROT_180))
+                                .select(Direction.EAST, BedPart.HEAD, headVariant.with(Y_ROT_90))
+                                .select(Direction.WEST, BedPart.HEAD, headVariant.with(Y_ROT_270))
+                                .select(Direction.NORTH, BedPart.FOOT, feetVariant)
+                                .select(Direction.SOUTH, BedPart.FOOT, feetVariant.with(Y_ROT_180))
+                                .select(Direction.EAST, BedPart.FOOT, feetVariant.with(Y_ROT_90))
+                                .select(Direction.WEST, BedPart.FOOT, feetVariant.with(Y_ROT_270))
+                );
+    }
+
     @Override
     public void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
         this.blocks = blockModels;
@@ -530,6 +562,10 @@ public class Models extends ModelProvider {
         createFlatTorch(TBlocks.RED_PAPER_LANTERN.get(),TBlocks.WALL_RED_PAPER_LANTERN.get(),TItems.RED_PAPER_LANTERN.asItem());
         createFlatTorch(TBlocks.WHITE_PAPER_LANTERN.get(),TBlocks.WALL_WHITE_PAPER_LANTERN.get(),TItems.WHITE_PAPER_LANTERN.asItem());
         // decorations
+        blockModels.blockStateOutput.accept(createHospitalBed(TBlocks.HOSPITAL_BED.get(),
+                Identifier.parse("thingamajigs:block/hospital_bed_top"),Identifier.parse("thingamajigs:block/hospital_bed_bottom")));
+        blockModels.blockStateOutput.accept(createHospitalBed(TBlocks.ELECTRIC_HOSPITAL_BED.get(),
+                Identifier.withDefaultNamespace("block/air"),Identifier.parse("thingamajigs:block/electric_hospital_bed")));
         blockModels.blockStateOutput.accept(createSimpleBlock(TBlocks.CEILING_FAN.get(),
                 plainVariant(Identifier.parse("thingamajigs:block/ceiling_fan"))));
         createTubeManBase(TBlocks.TUBE_MAN_DECO.get());

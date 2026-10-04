@@ -1,5 +1,6 @@
 package net.rk.thingamajigs.datagen;
 
+import net.minecraft.advancements.predicates.StatePropertiesPredicate;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -7,7 +8,14 @@ import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.properties.BedPart;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
+import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.rk.thingamajigs.block.TBlocks;
 import net.rk.thingamajigs.block.custom.ChairBlock;
@@ -54,6 +62,18 @@ public class Loot extends BlockLootSubProvider {
         this.dropOther(TBlocks.WHITE_PAPER_LANTERN.get(),TItems.WHITE_PAPER_LANTERN.asItem());
         this.dropOther(TBlocks.WALL_WHITE_PAPER_LANTERN.get(),TItems.WHITE_PAPER_LANTERN.asItem());
         // decorations
+        this.add(TBlocks.HOSPITAL_BED.get(),LootTable.lootTable().withPool(this.applyExplosionCondition(TBlocks.HOSPITAL_BED.asItem(),
+                LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(TBlocks.HOSPITAL_BED.asItem())
+                                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(TBlocks.HOSPITAL_BED.get())
+                                        .setProperties(StatePropertiesPredicate.Builder.properties()
+                                                .hasProperty(BedBlock.PART, BedPart.HEAD)))))));
+        this.add(TBlocks.ELECTRIC_HOSPITAL_BED.get(),LootTable.lootTable().withPool(this.applyExplosionCondition(TBlocks.ELECTRIC_HOSPITAL_BED.asItem(),
+                LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(TBlocks.ELECTRIC_HOSPITAL_BED.asItem())
+                                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(TBlocks.ELECTRIC_HOSPITAL_BED.get())
+                                        .setProperties(StatePropertiesPredicate.Builder.properties()
+                                                .hasProperty(BedBlock.PART, BedPart.HEAD)))))));
         this.dropSelf(TBlocks.CEILING_FAN.get());
         this.dropSelf(TBlocks.TUBE_MAN_DECO.get());
     }
