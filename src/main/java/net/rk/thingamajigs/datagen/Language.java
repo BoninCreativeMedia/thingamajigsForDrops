@@ -11,7 +11,7 @@ import net.rk.thingamajigs.item.TItems;
 
 public class Language extends LanguageProvider {
     public Language(PackOutput output) {
-        super(output, Thingamajigs.MODID, "en_US");
+        super(output, Thingamajigs.MODID, "en_us");
     }
 
     public void addCategory(Thingamajigs.Category category, String nameValue, String descValue) {
@@ -28,7 +28,30 @@ public class Language extends LanguageProvider {
     protected void addTranslations() {
         // menus and containers
         add("itemGroup.thingamajigs.decorations","Thingamajigs");
-
+        // rubber wood block set
+        add(TBlocks.RUBBER_PLANKS.get(),"Rubber Planks");
+        add(TBlocks.RUBBER_LOG.get(),"Rubber Log");
+        add(TBlocks.RUBBER_WOOD.get(),"Rubber Wood");
+        add(TBlocks.STRIPPED_RUBBER_LOG.get(),"Stripped Rubber Log");
+        add(TBlocks.STRIPPED_RUBBER_WOOD.get(),"Stripped Rubber Wood");
+        add(TBlocks.RUBBER_LEAVES.get(),"Rubber Leaves");
+        add(TBlocks.RUBBER_SAPLING.get(),"Rubber Sapling");
+        add(TBlocks.POTTED_RUBBER_SAPLING.get(),"Potted Rubber Sapling");
+        add(TBlocks.RUBBER_SLAB.get(),"Rubber Slab");
+        add(TBlocks.RUBBER_STAIRS.get(),"Rubber Stairs");
+        add(TBlocks.RUBBER_SHELF.get(),"Rubber Shelf");
+        add(TBlocks.RUBBER_FENCE.get(),"Rubber Fence");
+        add(TBlocks.RUBBER_FENCE_GATE.get(),"Rubber Fence Gate");
+        add(TBlocks.RUBBER_SIGN.get(),"Rubber Sign");
+        add(TBlocks.RUBBER_WALL_SIGN.get(),"Rubber Wall Sign");
+        add(TBlocks.RUBBER_WALL_HANGING_SIGN.get(),"Rubber Wall Hanging Sign");
+        add(TBlocks.RUBBER_HANGING_SIGN.get(),"Rubber Hanging Sign");
+        add(TBlocks.RUBBER_BUTTON.get(),"Rubber Button");
+        add(TBlocks.RUBBER_PRESSURE_PLATE.get(),"Rubber Pressure Plate");
+        add(TBlocks.RUBBER_DOOR.get(),"Rubber Door");
+        add(TBlocks.RUBBER_TRAPDOOR.get(),"Rubber Trapdoor");
+        add(TItems.RUBBER_BOAT.get(),"Rubber Boat");
+        add(TItems.RUBBER_CHEST_BOAT.get(),"Rubber Chest Boat");
         // blocks
         addBlockWithDescription(TBlocks.NOT_QUITE.get(),"The Not Quite Block","It wanted to be self similar, but is not");
         addBlockWithDescription(TBlocks.CUSTOMIZABLE_COPYING_DECO.get(),"Customizable Copying Deco","Can be customized with the Customization, Randomize, and Rendering tools");

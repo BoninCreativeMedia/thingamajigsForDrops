@@ -594,21 +594,30 @@ public class Models extends ModelProvider {
         this.blocks = blockModels;
         this.items = itemModels;
         // rubber block family
-        blockModels.createTrivialCube(TBlocks.RUBBER_PLANKS.get());
         blockModels.woodProvider(TBlocks.RUBBER_LOG.get())
                 .logWithHorizontal(TBlocks.RUBBER_LOG.get());
         blockModels.woodProvider(TBlocks.RUBBER_WOOD.get())
-                .wood(TBlocks.RUBBER_LOG.get());
+                .wood(TBlocks.RUBBER_WOOD.get());
         blockModels.woodProvider(TBlocks.STRIPPED_RUBBER_LOG.get())
                 .logWithHorizontal(TBlocks.STRIPPED_RUBBER_LOG.get());
         blockModels.woodProvider(TBlocks.STRIPPED_RUBBER_WOOD.get())
-                .wood(TBlocks.STRIPPED_RUBBER_LOG.get());
+                .wood(TBlocks.STRIPPED_RUBBER_WOOD.get());
         createSign(TBlocks.RUBBER_PLANKS.get(),TBlocks.RUBBER_SIGN.get(),TBlocks.RUBBER_WALL_SIGN.get());
         createHangingSign(TBlocks.RUBBER_PLANKS.get(),TBlocks.RUBBER_HANGING_SIGN.get(),TBlocks.RUBBER_WALL_HANGING_SIGN.get());
-
+        blockModels.family(TBlocks.RUBBER_PLANKS.get())
+                .button(TBlocks.RUBBER_BUTTON.get())
+                .fence(TBlocks.RUBBER_FENCE.get())
+                .fenceGate(TBlocks.RUBBER_FENCE_GATE.get())
+                .slab(TBlocks.RUBBER_SLAB.get())
+                .pressurePlate(TBlocks.RUBBER_PRESSURE_PLATE.get())
+                .stairs(TBlocks.RUBBER_STAIRS.get())
+                .door(TBlocks.RUBBER_DOOR.get())
+                .trapdoor(TBlocks.RUBBER_TRAPDOOR.get());
         blockModels.createShelf(TBlocks.RUBBER_SHELF.get(),TBlocks.STRIPPED_RUBBER_WOOD.get());
         blockModels.createTintedLeaves(TBlocks.RUBBER_LEAVES.get(),TexturedModel.LEAVES,-12012264);
         blockModels.createPlantWithDefaultItem(TBlocks.RUBBER_SAPLING.get(),TBlocks.POTTED_RUBBER_SAPLING.get(),BlockModelGenerators.PlantType.NOT_TINTED);
+        itemModels.generateFlatItem(TItems.RUBBER_BOAT.asItem(),ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(TItems.RUBBER_CHEST_BOAT.asItem(),ModelTemplates.FLAT_ITEM);
         // blocks
         blockModels.createTrivialCube(TBlocks.NOT_QUITE.get());
         blockModels.createTrivialCube(TBlocks.MYSTERIOUS_WOOL.get());

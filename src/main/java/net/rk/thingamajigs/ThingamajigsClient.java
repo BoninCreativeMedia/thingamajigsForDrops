@@ -1,7 +1,10 @@
 package net.rk.thingamajigs;
 
+import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.client.renderer.entity.BoatRenderer;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.api.distmarker.Dist;
@@ -48,6 +51,8 @@ public class ThingamajigsClient {
         registerRenderers.registerBlockEntityRenderer(TBlockEntity.CUSTOMIZABLE_COPYING_DECO_BE.get(), CustomizableCopyingDecoBERenderer::new);
         registerRenderers.registerBlockEntityRenderer(TBlockEntity.CEILING_FAN_BE.get(), CeilingFanBeRenderer::new);
         registerRenderers.registerBlockEntityRenderer(TBlockEntity.TUBE_MAN_DECO_BE.get(), TubeManDecoBERenderer::new);
+        registerRenderers.registerEntityRenderer(TEntity.RUBBER_BOAT.get(),(ctx) -> new BoatRenderer(ctx,new ModelLayerLocation(Identifier.parse(""),"main")));
+        registerRenderers.registerEntityRenderer(TEntity.RUBBER_CHEST_BOAT.get(),(ctx) -> new BoatRenderer(ctx,new ModelLayerLocation(Identifier.parse(""),"main")));
     }
 
     public static void buildCreativeTabContents(BuildCreativeModeTabContentsEvent event){

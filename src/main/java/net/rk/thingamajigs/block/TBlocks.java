@@ -6,12 +6,14 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -80,7 +82,7 @@ public class TBlocks {
             properties -> new SaplingBlock(TreeGrower.JUNGLE,
                     BlockBehaviour.Properties.ofFullCopy(Blocks.JUNGLE_SAPLING)
                             .setId(Thingamajigs.rKeyBlock("rubber_sapling"))));
-    public static final DeferredBlock<Block> POTTED_RUBBER_SAPLING = register("potted_rubber_sapling",
+    public static final DeferredBlock<Block> POTTED_RUBBER_SAPLING = registerWithoutItem("potted_rubber_sapling",
             properties -> new FlowerPotBlock(TBlocks.RUBBER_SAPLING.get(),
                     BlockBehaviour.Properties.ofFullCopy(Blocks.POTTED_JUNGLE_SAPLING)
                             .setId(Thingamajigs.rKeyBlock("potted_rubber_sapling"))));
@@ -108,20 +110,30 @@ public class TBlocks {
             properties -> new StandingSignBlock(TBlockSetAndWoodTypes.RUBBER_WOOD,
                     BlockBehaviour.Properties.ofFullCopy(Blocks.BAMBOO_SIGN)
                             .setId(Thingamajigs.rKeyBlock("rubber_sign"))));
-    public static final DeferredBlock<Block> RUBBER_WALL_SIGN = register("rubber_wall_sign",
-            properties -> new StandingSignBlock(TBlockSetAndWoodTypes.RUBBER_WOOD,
+    public static final DeferredBlock<Block> RUBBER_WALL_SIGN = registerWithoutItem("rubber_wall_sign",
+            properties -> new WallSignBlock(TBlockSetAndWoodTypes.RUBBER_WOOD,
                     BlockBehaviour.Properties.ofFullCopy(Blocks.BAMBOO_WALL_SIGN)
-                            .setId(Thingamajigs.rKeyBlock("rubber_wall_sign"))));
+                            .setId(Thingamajigs.rKeyBlock("rubber_wall_sign"))){
+                @Override
+                public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player) {
+                    return TBlocks.RUBBER_SIGN.get().asItem().getDefaultInstance();
+                }
+            });
     public static final DeferredBlock<Block> RUBBER_HANGING_SIGN = register("rubber_hanging_sign",
             properties -> new CeilingHangingSignBlock(TBlockSetAndWoodTypes.RUBBER_WOOD,
                     BlockBehaviour.Properties.ofFullCopy(Blocks.BAMBOO_HANGING_SIGN)
                             .noOcclusion()
                             .setId(Thingamajigs.rKeyBlock("rubber_hanging_sign"))));
-    public static final DeferredBlock<Block> RUBBER_WALL_HANGING_SIGN = register("rubber_wall_hanging_sign",
+    public static final DeferredBlock<Block> RUBBER_WALL_HANGING_SIGN = registerWithoutItem("rubber_wall_hanging_sign",
             properties -> new WallHangingSignBlock(TBlockSetAndWoodTypes.RUBBER_WOOD,
                     BlockBehaviour.Properties.ofFullCopy(Blocks.BAMBOO_WALL_HANGING_SIGN)
                             .noOcclusion()
-                            .setId(Thingamajigs.rKeyBlock("rubber_wall_hanging_sign"))));
+                            .setId(Thingamajigs.rKeyBlock("rubber_wall_hanging_sign"))){
+                @Override
+                public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player) {
+                    return TBlocks.RUBBER_HANGING_SIGN.get().asItem().getDefaultInstance();
+                }
+            });
     public static final DeferredBlock<Block> RUBBER_PRESSURE_PLATE = register("rubber_pressure_plate",
             properties -> new PressurePlateBlock(TBlockSetAndWoodTypes.RUBBER,
                     BlockBehaviour.Properties.ofFullCopy(Blocks.BAMBOO_PRESSURE_PLATE)

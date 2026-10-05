@@ -18,9 +18,17 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.rk.thingamajigs.Thingamajigs;
 import net.rk.thingamajigs.Utility;
 import net.rk.thingamajigs.block.TBlocks;
+import net.rk.thingamajigs.entity.TEntity;
 
 public class TItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Thingamajigs.MODID);
+
+    public static final DeferredItem<Item> RUBBER_BOAT = ITEMS.registerItem("rubber_boat",
+            properties -> new BoatItem(TEntity.RUBBER_BOAT.get(),new Item.Properties()
+                    .setId(Thingamajigs.rKeyItem("rubber_boat"))));
+    public static final DeferredItem<Item> RUBBER_CHEST_BOAT = ITEMS.registerItem("rubber_chest_boat",
+            properties -> new BoatItem(TEntity.RUBBER_CHEST_BOAT.get(),new Item.Properties()
+                    .setId(Thingamajigs.rKeyItem("rubber_chest_boat"))));
 
     public static final DeferredItem<Item> THINGAMAJIG = ITEMS.registerItem("thingamajig",(properties -> new Item(
             new Item.Properties()

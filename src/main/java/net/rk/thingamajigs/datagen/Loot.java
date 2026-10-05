@@ -41,6 +41,28 @@ public class Loot extends BlockLootSubProvider {
         HolderLookup.RegistryLookup<Item> items = this.registries.lookupOrThrow(Registries.ITEM);
 
         // rubber wood block
+        this.add(TBlocks.RUBBER_LEAVES.get(),createLeavesDrops(TBlocks.RUBBER_LEAVES.get(),TBlocks.RUBBER_SAPLING.get(),0.15f));
+        this.add(TBlocks.POTTED_RUBBER_SAPLING.get(),createPotFlowerItemTable(TBlocks.RUBBER_SAPLING.asItem()));
+        this.dropSelf(TBlocks.RUBBER_SAPLING.get());
+        this.dropSelf(TBlocks.RUBBER_PLANKS.get());
+        this.dropSelf(TBlocks.RUBBER_LOG.get());
+        this.dropSelf(TBlocks.RUBBER_WOOD.get());
+        this.dropSelf(TBlocks.STRIPPED_RUBBER_LOG.get());
+        this.dropSelf(TBlocks.STRIPPED_RUBBER_WOOD.get());
+        this.dropSelf(TBlocks.RUBBER_STAIRS.get());
+        this.dropSelf(TBlocks.RUBBER_TRAPDOOR.get());
+        this.dropSelf(TBlocks.RUBBER_BUTTON.get());
+        this.dropSelf(TBlocks.RUBBER_PRESSURE_PLATE.get());
+        this.dropSelf(TBlocks.RUBBER_FENCE.get());
+        this.dropSelf(TBlocks.RUBBER_FENCE_GATE.get());
+        this.dropSelf(TBlocks.RUBBER_SHELF.get());
+        this.dropSelf(TBlocks.RUBBER_SIGN.get());
+        this.dropOther(TBlocks.RUBBER_WALL_SIGN.get(),TBlocks.RUBBER_SIGN.get().asItem());
+        this.dropSelf(TBlocks.RUBBER_HANGING_SIGN.get());
+        this.dropOther(TBlocks.RUBBER_WALL_HANGING_SIGN.get(),TBlocks.RUBBER_HANGING_SIGN.get().asItem());
+        this.add(TBlocks.RUBBER_SLAB.get(),createSlabItemTable(TBlocks.RUBBER_SLAB.get()));
+        this.add(TBlocks.RUBBER_DOOR.get(),createDoorTable(TBlocks.RUBBER_DOOR.get()));
+        // blocks
         this.dropSelf(TBlocks.NOT_QUITE.get());
         this.dropSelf(TBlocks.CUSTOMIZABLE_COPYING_DECO.get());
         this.dropSelf(TBlocks.MYSTERIOUS_WOOL.get());
