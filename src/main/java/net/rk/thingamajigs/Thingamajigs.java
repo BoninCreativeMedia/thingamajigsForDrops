@@ -12,10 +12,12 @@ import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.rk.thingamajigs.block.TBlocks;
@@ -128,6 +130,14 @@ public class Thingamajigs {
         TItems.ITEMS.addAlias(Identifier.parse("thingamajigs:christmas_wreath"),
                 Identifier.parse("thingamajigs:holiday_wreath"));
         TItems.ITEMS.register(modEventBus);
+
+    }
+
+    @SubscribeEvent
+    public static void registerAdditionalBlocksForBlockEntities(BlockEntityTypeAddBlocksEvent event){
+        event.modify(BlockEntityTypes.SIGN,TBlocks.RUBBER_SIGN.get(),TBlocks.RUBBER_WALL_SIGN.get());
+        event.modify(BlockEntityTypes.HANGING_SIGN,TBlocks.RUBBER_HANGING_SIGN.get(),TBlocks.RUBBER_WALL_HANGING_SIGN.get());
+        event.modify(BlockEntityTypes.SHELF,TBlocks.RUBBER_SHELF.get());
     }
 
     @SubscribeEvent

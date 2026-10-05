@@ -13,12 +13,11 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
-import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.rk.thingamajigs.Thingamajigs;
@@ -59,6 +58,91 @@ public class TBlocks {
             .instabreak()
             .lightLevel(state -> 14)
             .pushReaction(PushReaction.DESTROY);
+
+    // rubber wood block family
+    public static final DeferredBlock<Block> RUBBER_LOG = register("rubber_log",
+            properties -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BAMBOO_BLOCK)
+                    .setId(Thingamajigs.rKeyBlock("rubber_log"))));
+    public static final DeferredBlock<Block> STRIPPED_RUBBER_LOG = register("stripped_rubber_log",
+            properties -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_BAMBOO_BLOCK)
+                    .setId(Thingamajigs.rKeyBlock("stripped_rubber_log"))));
+    public static final DeferredBlock<Block> RUBBER_WOOD = register("rubber_wood",
+            properties -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BAMBOO_BLOCK)
+                    .setId(Thingamajigs.rKeyBlock("rubber_wood"))));
+    public static final DeferredBlock<Block> STRIPPED_RUBBER_WOOD = register("stripped_rubber_wood",
+            properties -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_BAMBOO_BLOCK)
+                    .setId(Thingamajigs.rKeyBlock("stripped_rubber_wood"))));
+    public static final DeferredBlock<Block> RUBBER_LEAVES = register("rubber_leaves",
+            properties -> new TintedParticleLeavesBlock(0.1f,
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.JUNGLE_LEAVES)
+                    .setId(Thingamajigs.rKeyBlock("rubber_leaves"))));
+    public static final DeferredBlock<Block> RUBBER_SAPLING = register("rubber_sapling",
+            properties -> new SaplingBlock(TreeGrower.JUNGLE,
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.JUNGLE_SAPLING)
+                            .setId(Thingamajigs.rKeyBlock("rubber_sapling"))));
+    public static final DeferredBlock<Block> POTTED_RUBBER_SAPLING = register("potted_rubber_sapling",
+            properties -> new FlowerPotBlock(TBlocks.RUBBER_SAPLING.get(),
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.POTTED_JUNGLE_SAPLING)
+                            .setId(Thingamajigs.rKeyBlock("potted_rubber_sapling"))));
+    public static final DeferredBlock<Block> RUBBER_PLANKS = register("rubber_planks",
+            properties -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BAMBOO_PLANKS)
+                    .setId(Thingamajigs.rKeyBlock("rubber_planks"))));
+    public static final DeferredBlock<Block> RUBBER_STAIRS = register("rubber_stairs",
+            properties -> new StairBlock(TBlocks.RUBBER_PLANKS.get().defaultBlockState(),
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.BAMBOO_STAIRS)
+                            .setId(Thingamajigs.rKeyBlock("rubber_stairs"))));
+    public static final DeferredBlock<Block> RUBBER_SLAB = register("rubber_slab",
+            properties -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BAMBOO_SLAB)
+                    .setId(Thingamajigs.rKeyBlock("rubber_slab"))));
+    public static final DeferredBlock<Block> RUBBER_DOOR = register("rubber_door",
+            properties -> new DoorBlock(TBlockSetAndWoodTypes.RUBBER,
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.BAMBOO_DOOR)
+                            .noOcclusion()
+                            .setId(Thingamajigs.rKeyBlock("rubber_door"))));
+    public static final DeferredBlock<Block> RUBBER_TRAPDOOR = register("rubber_trapdoor",
+            properties -> new TrapDoorBlock(TBlockSetAndWoodTypes.RUBBER,
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.BAMBOO_TRAPDOOR)
+                            .noOcclusion()
+                            .setId(Thingamajigs.rKeyBlock("rubber_trapdoor"))));
+    public static final DeferredBlock<Block> RUBBER_SIGN = register("rubber_sign",
+            properties -> new StandingSignBlock(TBlockSetAndWoodTypes.RUBBER_WOOD,
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.BAMBOO_SIGN)
+                            .setId(Thingamajigs.rKeyBlock("rubber_sign"))));
+    public static final DeferredBlock<Block> RUBBER_WALL_SIGN = register("rubber_wall_sign",
+            properties -> new StandingSignBlock(TBlockSetAndWoodTypes.RUBBER_WOOD,
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.BAMBOO_WALL_SIGN)
+                            .setId(Thingamajigs.rKeyBlock("rubber_wall_sign"))));
+    public static final DeferredBlock<Block> RUBBER_HANGING_SIGN = register("rubber_hanging_sign",
+            properties -> new CeilingHangingSignBlock(TBlockSetAndWoodTypes.RUBBER_WOOD,
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.BAMBOO_HANGING_SIGN)
+                            .noOcclusion()
+                            .setId(Thingamajigs.rKeyBlock("rubber_hanging_sign"))));
+    public static final DeferredBlock<Block> RUBBER_WALL_HANGING_SIGN = register("rubber_wall_hanging_sign",
+            properties -> new WallHangingSignBlock(TBlockSetAndWoodTypes.RUBBER_WOOD,
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.BAMBOO_WALL_HANGING_SIGN)
+                            .noOcclusion()
+                            .setId(Thingamajigs.rKeyBlock("rubber_wall_hanging_sign"))));
+    public static final DeferredBlock<Block> RUBBER_PRESSURE_PLATE = register("rubber_pressure_plate",
+            properties -> new PressurePlateBlock(TBlockSetAndWoodTypes.RUBBER,
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.BAMBOO_PRESSURE_PLATE)
+                            .setId(Thingamajigs.rKeyBlock("rubber_pressure_plate"))));
+    public static final DeferredBlock<Block> RUBBER_BUTTON = register("rubber_button",
+            properties -> new ButtonBlock(TBlockSetAndWoodTypes.RUBBER,15,
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.BAMBOO_BUTTON)
+                            .setId(Thingamajigs.rKeyBlock("rubber_button"))));
+    public static final DeferredBlock<Block> RUBBER_FENCE = register("rubber_fence",
+            properties -> new FenceBlock(
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.BAMBOO_FENCE)
+                            .setId(Thingamajigs.rKeyBlock("rubber_fence"))));
+    public static final DeferredBlock<Block> RUBBER_FENCE_GATE = register("rubber_fence_gate",
+            properties -> new FenceGateBlock(TBlockSetAndWoodTypes.RUBBER_WOOD,
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.BAMBOO_FENCE_GATE)
+                            .setId(Thingamajigs.rKeyBlock("rubber_fence_gate"))));
+    public static final DeferredBlock<Block> RUBBER_SHELF = register("rubber_shelf",
+            properties -> new ShelfBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BAMBOO_SHELF)
+                            .setId(Thingamajigs.rKeyBlock("rubber_shelf"))));
+
+
 
     public static final DeferredBlock<Block> NOT_QUITE = registerWithDesc(
             "not_quite",

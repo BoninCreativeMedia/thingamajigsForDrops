@@ -40,6 +40,7 @@ public class Loot extends BlockLootSubProvider {
         HolderLookup.RegistryLookup<Enchantment> enchantments = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
         HolderLookup.RegistryLookup<Item> items = this.registries.lookupOrThrow(Registries.ITEM);
 
+        // rubber wood block
         this.dropSelf(TBlocks.NOT_QUITE.get());
         this.dropSelf(TBlocks.CUSTOMIZABLE_COPYING_DECO.get());
         this.dropSelf(TBlocks.MYSTERIOUS_WOOL.get());
@@ -62,18 +63,8 @@ public class Loot extends BlockLootSubProvider {
         this.dropOther(TBlocks.WHITE_PAPER_LANTERN.get(),TItems.WHITE_PAPER_LANTERN.asItem());
         this.dropOther(TBlocks.WALL_WHITE_PAPER_LANTERN.get(),TItems.WHITE_PAPER_LANTERN.asItem());
         // decorations
-        this.add(TBlocks.HOSPITAL_BED.get(),LootTable.lootTable().withPool(this.applyExplosionCondition(TBlocks.HOSPITAL_BED.asItem(),
-                LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
-                        .add(LootItem.lootTableItem(TBlocks.HOSPITAL_BED.asItem())
-                                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(TBlocks.HOSPITAL_BED.get())
-                                        .setProperties(StatePropertiesPredicate.Builder.properties()
-                                                .hasProperty(BedBlock.PART, BedPart.HEAD)))))));
-        this.add(TBlocks.ELECTRIC_HOSPITAL_BED.get(),LootTable.lootTable().withPool(this.applyExplosionCondition(TBlocks.ELECTRIC_HOSPITAL_BED.asItem(),
-                LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
-                        .add(LootItem.lootTableItem(TBlocks.ELECTRIC_HOSPITAL_BED.asItem())
-                                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(TBlocks.ELECTRIC_HOSPITAL_BED.get())
-                                        .setProperties(StatePropertiesPredicate.Builder.properties()
-                                                .hasProperty(BedBlock.PART, BedPart.HEAD)))))));
+        this.add(TBlocks.HOSPITAL_BED.get(),(block) -> createSinglePropConditionTable(block,BedBlock.PART,BedPart.HEAD));
+        this.add(TBlocks.ELECTRIC_HOSPITAL_BED.get(),(block) -> createSinglePropConditionTable(block,BedBlock.PART,BedPart.HEAD));
         this.dropSelf(TBlocks.CEILING_FAN.get());
         this.dropSelf(TBlocks.TUBE_MAN_DECO.get());
     }

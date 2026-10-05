@@ -9,18 +9,19 @@ import net.minecraft.client.data.models.blockstates.BlockModelDefinitionGenerato
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.*;
-import net.minecraft.client.renderer.item.ClientItem;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.data.BlockFamily;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CeilingHangingSignBlock;
 import net.minecraft.world.level.block.WallTorchBlock;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -41,6 +42,24 @@ import static net.minecraft.client.data.models.BlockModelGenerators.*;
 public class Models extends ModelProvider {
     private static BlockModelGenerators blocks;
     private static ItemModelGenerators items;
+
+    public static final BlockFamily RUBBER_BLOCK_FAMILY =
+            new BlockFamily.Builder(TBlocks.RUBBER_PLANKS.get())
+                    .sign(TBlocks.RUBBER_SIGN.get(),TBlocks.RUBBER_WALL_SIGN.get())
+                    .hangingSign(TBlocks.RUBBER_HANGING_SIGN.get(),TBlocks.RUBBER_WALL_HANGING_SIGN.get())
+                    .button(TBlocks.RUBBER_BUTTON.get())
+                    .door(TBlocks.RUBBER_DOOR.get())
+                    .pressurePlate(TBlocks.RUBBER_PRESSURE_PLATE.get())
+                    .fence(TBlocks.RUBBER_FENCE.get())
+                    .fenceGate(TBlocks.RUBBER_FENCE_GATE.get())
+                    .log(TBlocks.RUBBER_LOG.get())
+                    .strippedLog(TBlocks.STRIPPED_RUBBER_LOG.get())
+                    .slab(TBlocks.RUBBER_SLAB.get())
+                    .stairs(TBlocks.RUBBER_STAIRS.get())
+                    .trapdoor(TBlocks.RUBBER_TRAPDOOR.get())
+                    .recipeGroupPrefix("wooden")
+                    .recipeUnlockedBy("has_planks")
+                    .getFamily();
 
     public Models(PackOutput output) {
         super(output, Thingamajigs.MODID);
@@ -495,10 +514,101 @@ public class Models extends ModelProvider {
                 );
     }
 
+    public static void createSign(Block baseBlock, Block sign, Block wallSign){
+        TextureMapping mapping = new TextureMapping()
+                .put(TextureSlot.ALL, TextureMapping.getBlockTexture(sign))
+                .put(TextureSlot.PARTICLE, TextureMapping.getBlockTexture(baseBlock));
+        MultiVariant standingRot0 = BlockModelGenerators.plainVariant(
+                ModelTemplates.SIGN_ROT_0.create(ModelLocationUtils.getModelLocation(sign, "_rot_0"), mapping, blocks.modelOutput)
+        );
+        MultiVariant standingRot1 = BlockModelGenerators.plainVariant(
+                ModelTemplates.SIGN_ROT_1.create(ModelLocationUtils.getModelLocation(sign, "_rot_1"), mapping, blocks.modelOutput)
+        );
+        MultiVariant standingRot2 = BlockModelGenerators.plainVariant(
+                ModelTemplates.SIGN_ROT_2.create(ModelLocationUtils.getModelLocation(sign, "_rot_2"), mapping, blocks.modelOutput)
+        );
+        MultiVariant standingRot3 = BlockModelGenerators.plainVariant(
+                ModelTemplates.SIGN_ROT_3.create(ModelLocationUtils.getModelLocation(sign, "_rot_3"), mapping, blocks.modelOutput)
+        );
+        blocks.blockStateOutput.accept(BlockModelGenerators.createSign(sign, standingRot0, standingRot1, standingRot2, standingRot3));
+        MultiVariant wallModel = BlockModelGenerators.plainVariant(
+                ModelTemplates.WALL_SIGN.create(wallSign, mapping, blocks.modelOutput)
+        );
+        blocks.blockStateOutput
+                .accept(MultiVariantGenerator.dispatch(wallSign, wallModel).with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING_ALT));
+        blocks.registerSimpleFlatItemModel(sign.asItem());
+    }
+
+    public static void createHangingSign(Block particleBlock, Block hangingSign, Block wallHangingSign){
+        TextureMapping mapping = new TextureMapping()
+                .put(TextureSlot.ALL, TextureMapping.getBlockTexture(hangingSign))
+                .put(TextureSlot.PARTICLE, TextureMapping.getBlockTexture(particleBlock));
+        blocks.blockStateOutput
+                .accept(
+                        BlockModelGenerators.createHangingSign(
+                                hangingSign,
+                                BlockModelGenerators.plainVariant(
+                                        ModelTemplates.HANGING_SIGN_ROT_0
+                                                .create(ModelLocationUtils.getModelLocation(hangingSign, "_rot_0"), mapping, blocks.modelOutput)
+                                ),
+                                BlockModelGenerators.plainVariant(
+                                        ModelTemplates.HANGING_SIGN_ROT_1
+                                                .create(ModelLocationUtils.getModelLocation(hangingSign, "_rot_1"), mapping, blocks.modelOutput)
+                                ),
+                                BlockModelGenerators.plainVariant(
+                                        ModelTemplates.HANGING_SIGN_ROT_2
+                                                .create(ModelLocationUtils.getModelLocation(hangingSign, "_rot_2"), mapping, blocks.modelOutput)
+                                ),
+                                BlockModelGenerators.plainVariant(
+                                        ModelTemplates.HANGING_SIGN_ROT_3
+                                                .create(ModelLocationUtils.getModelLocation(hangingSign, "_rot_3"), mapping, blocks.modelOutput)
+                                ),
+                                BlockModelGenerators.plainVariant(
+                                        ModelTemplates.ATTACHED_HANGING_SIGN_ROT_0
+                                                .create(ModelLocationUtils.getModelLocation(hangingSign, "_attached_rot_0"), mapping, blocks.modelOutput)
+                                ),
+                                BlockModelGenerators.plainVariant(
+                                        ModelTemplates.ATTACHED_HANGING_SIGN_ROT_1
+                                                .create(ModelLocationUtils.getModelLocation(hangingSign, "_attached_rot_1"), mapping, blocks.modelOutput)
+                                ),
+                                BlockModelGenerators.plainVariant(
+                                        ModelTemplates.ATTACHED_HANGING_SIGN_ROT_2
+                                                .create(ModelLocationUtils.getModelLocation(hangingSign, "_attached_rot_2"), mapping, blocks.modelOutput)
+                                ),
+                                BlockModelGenerators.plainVariant(
+                                        ModelTemplates.ATTACHED_HANGING_SIGN_ROT_3
+                                                .create(ModelLocationUtils.getModelLocation(hangingSign, "_attached_rot_3"), mapping, blocks.modelOutput)
+                                )
+                        )
+                );
+        MultiVariant wallModel = BlockModelGenerators.plainVariant(
+                ModelTemplates.WALL_HANGING_SIGN.create(wallHangingSign, mapping, blocks.modelOutput)
+        );
+        blocks.blockStateOutput
+                .accept(MultiVariantGenerator.dispatch(wallHangingSign, wallModel).with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING_ALT));
+        blocks.registerSimpleFlatItemModel(hangingSign.asItem());
+    }
+
     @Override
     public void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
         this.blocks = blockModels;
         this.items = itemModels;
+        // rubber block family
+        blockModels.createTrivialCube(TBlocks.RUBBER_PLANKS.get());
+        blockModels.woodProvider(TBlocks.RUBBER_LOG.get())
+                .logWithHorizontal(TBlocks.RUBBER_LOG.get());
+        blockModels.woodProvider(TBlocks.RUBBER_WOOD.get())
+                .wood(TBlocks.RUBBER_LOG.get());
+        blockModels.woodProvider(TBlocks.STRIPPED_RUBBER_LOG.get())
+                .logWithHorizontal(TBlocks.STRIPPED_RUBBER_LOG.get());
+        blockModels.woodProvider(TBlocks.STRIPPED_RUBBER_WOOD.get())
+                .wood(TBlocks.STRIPPED_RUBBER_LOG.get());
+        createSign(TBlocks.RUBBER_PLANKS.get(),TBlocks.RUBBER_SIGN.get(),TBlocks.RUBBER_WALL_SIGN.get());
+        createHangingSign(TBlocks.RUBBER_PLANKS.get(),TBlocks.RUBBER_HANGING_SIGN.get(),TBlocks.RUBBER_WALL_HANGING_SIGN.get());
+
+        blockModels.createShelf(TBlocks.RUBBER_SHELF.get(),TBlocks.STRIPPED_RUBBER_WOOD.get());
+        blockModels.createTintedLeaves(TBlocks.RUBBER_LEAVES.get(),TexturedModel.LEAVES,-12012264);
+        blockModels.createPlantWithDefaultItem(TBlocks.RUBBER_SAPLING.get(),TBlocks.POTTED_RUBBER_SAPLING.get(),BlockModelGenerators.PlantType.NOT_TINTED);
         // blocks
         blockModels.createTrivialCube(TBlocks.NOT_QUITE.get());
         blockModels.createTrivialCube(TBlocks.MYSTERIOUS_WOOL.get());
