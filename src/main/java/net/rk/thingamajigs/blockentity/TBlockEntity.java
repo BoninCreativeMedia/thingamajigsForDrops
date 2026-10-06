@@ -23,4 +23,8 @@ public class TBlockEntity {
     public static final Supplier<BlockEntityType<TubeManDecoBE>> TUBE_MAN_DECO_BE =
             BLOCK_ENTITIES.register("tube_man_deco_be", () -> new BlockEntityType<>(
                     TubeManDecoBE::new, Set.of(TBlocks.TUBE_MAN_DECO.get()), false));
+
+    public static final Supplier<BlockEntityType<LaserLightBE>> LASER_LIGHT_BE =
+            BLOCK_ENTITIES.register("laser_light_be", () -> new BlockEntityType<>(
+                    LaserLightBE::new, Set.of(TBlocks.LASER_LIGHT.get()), false));
 }

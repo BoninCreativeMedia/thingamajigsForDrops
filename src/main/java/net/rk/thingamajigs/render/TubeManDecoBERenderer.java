@@ -19,8 +19,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey;
-import net.rk.thingamajigs.Thingamajigs;
 import net.rk.thingamajigs.blockentity.TubeManDecoBE;
 import net.rk.thingamajigs.model.AdditionalModels;
 import net.rk.thingamajigs.render.state.TubeManDecoBERenderState;

@@ -369,6 +369,11 @@ public class TBlocks {
                     .sound(SoundType.COPPER)));
      */
     // decorations
+
+    public static final DeferredBlock<Block> LASER_LIGHT = register("laser_light",
+            properties -> new LaserLight(BlockBehaviour.Properties.of()
+                    .setId(Thingamajigs.rKeyBlock("laser_light"))));
+
     public static final DeferredBlock<Block> HOSPITAL_BED = register(
             "hospital_bed",
             properties -> new CustomBedBlock(DyeColor.LIGHT_BLUE,
