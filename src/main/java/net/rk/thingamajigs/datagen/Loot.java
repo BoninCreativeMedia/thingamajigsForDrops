@@ -7,15 +7,23 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
+import net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer;
+import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
+import net.minecraft.world.level.storage.loot.predicates.BonusLevelTableCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.rk.thingamajigs.block.TBlocks;
 import net.rk.thingamajigs.block.custom.ChairBlock;
@@ -41,7 +49,7 @@ public class Loot extends BlockLootSubProvider {
         HolderLookup.RegistryLookup<Item> items = this.registries.lookupOrThrow(Registries.ITEM);
 
         // rubber wood block
-        this.add(TBlocks.RUBBER_LEAVES.get(),createLeavesDrops(TBlocks.RUBBER_LEAVES.get(),TBlocks.RUBBER_SAPLING.get(),0.15f));
+        this.add(TBlocks.RUBBER_LEAVES.get(),createRubberLeavesDrops(TBlocks.RUBBER_LEAVES.get(),TBlocks.RUBBER_SAPLING.get(),0.15f));
         this.add(TBlocks.POTTED_RUBBER_SAPLING.get(),createPotFlowerItemTable(TBlocks.RUBBER_SAPLING.asItem()));
         this.dropSelf(TBlocks.RUBBER_SAPLING.get());
         this.dropSelf(TBlocks.RUBBER_PLANKS.get());
@@ -89,6 +97,44 @@ public class Loot extends BlockLootSubProvider {
         this.add(TBlocks.ELECTRIC_HOSPITAL_BED.get(),(block) -> createSinglePropConditionTable(block,BedBlock.PART,BedPart.HEAD));
         this.dropSelf(TBlocks.CEILING_FAN.get());
         this.dropSelf(TBlocks.TUBE_MAN_DECO.get());
+    }
+
+    public LootItemCondition.Builder hasShearsOrSilkTouch() {
+        return this.hasShears().or(this.hasSilkTouch());
+    }
+
+    public LootItemCondition.Builder doesNotHaveShearsOrSilkTouch() {
+        return this.hasShearsOrSilkTouch().invert();
+    }
+
+    protected LootTable.Builder createRubberLeavesDrops(Block original, Block sapling, float... saplingChances) {
+        HolderLookup.RegistryLookup<Enchantment> enchantments = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
+        float[] leafDropStickChances = {0.02f, 0.022222223f, 0.025f, 0.033333335f, 0.1f};
+        float[] treeResinDropChances = {0.01f, 0.01100001f, 0.015111117f, 0.02111115f, 0.1f};
+        return this.createSilkTouchOrShearsDispatchTable(original, ((LootPoolSingletonContainer.Builder)
+                this.applyExplosionCondition(original,
+                        LootItem.lootTableItem(sapling)))
+                .when(BonusLevelTableCondition
+                        .bonusLevelFlatChance(enchantments.getOrThrow(Enchantments.FORTUNE), saplingChances)))
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .when(doesNotHaveShearsOrSilkTouch())
+                        .add(((LootPoolEntryContainer.Builder)
+                                this.applyExplosionDecay(original,
+                                        LootItem.lootTableItem(TItems.TREE_RESIN)
+                                                .apply(SetItemCountFunction
+                                                        .setCount(UniformGenerator.between(1.0f,3.0f)))))
+                                .when(BonusLevelTableCondition.bonusLevelFlatChance(
+                                        enchantments.getOrThrow(Enchantments.FORTUNE),
+                                        treeResinDropChances
+                                ))
+                        )
+                        .add(((LootPoolSingletonContainer.Builder)
+                                this.applyExplosionDecay(original,
+                                        LootItem.lootTableItem(Items.STICK)
+                                                .apply(SetItemCountFunction
+                                                        .setCount(UniformGenerator.between(1.0F, 2.0F)))))
+                                .when(BonusLevelTableCondition
+                                        .bonusLevelFlatChance(enchantments.getOrThrow(Enchantments.FORTUNE),leafDropStickChances))));
     }
 
     @Override

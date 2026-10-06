@@ -3,6 +3,7 @@ package net.rk.thingamajigs.datagen;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.rk.thingamajigs.Thingamajigs;
 import net.rk.thingamajigs.block.TBlocks;
@@ -54,6 +55,25 @@ public class BlockTag extends BlockTagsProvider {
                 .add(TBlocks.FALL_WREATH.getKey())
                 .add(TBlocks.RUBBER_SAPLING.getKey())
                 .add(TBlocks.RUBBER_LEAVES.getKey())
+        ;
+        tag(BlockTags.PREVENTS_NEARBY_LEAF_DECAY)
+                .add(TBlocks.RUBBER_LOG.getKey())
+                .add(TBlocks.RUBBER_WOOD.getKey())
+                .add(TBlocks.STRIPPED_RUBBER_LOG.getKey())
+                .add(TBlocks.STRIPPED_RUBBER_WOOD.getKey())
+        ;
+        tag(BlockTags.PLANKS)
+                .add(TBlocks.RUBBER_PLANKS.getKey())
+        ;
+        tag(BlockTags.LOGS)
+                .add(TBlocks.RUBBER_LOG.getKey())
+                .add(TBlocks.STRIPPED_RUBBER_LOG.getKey())
+        ;
+        tag(BlockTags.OVERWORLD_NATURAL_LOGS)
+                .add(TBlocks.RUBBER_LOG.getKey())
+        ;
+        tag(Tags.Blocks.NATURAL_WOODS)
+                .add(TBlocks.RUBBER_WOOD.getKey())
         ;
         tag(BlockTags.LEAVES)
                 .add(TBlocks.RUBBER_LEAVES.getKey())
@@ -152,5 +172,25 @@ public class BlockTag extends BlockTagsProvider {
         tag(BlockTags.WOODEN_SHELVES)
                 .add(TBlocks.RUBBER_SHELF.getKey())
         ;
+        tag(Tag.Block.CHAIRS)
+                .add(TBlocks.STONE_CHAIR.getKey())
+                .add(TBlocks.GOLD_CHAIR.getKey())
+                .add(TBlocks.QUARTZ_CHAIR.getKey())
+                .add(TBlocks.NETHER_BRICK_CHAIR.getKey())
+                .add(TBlocks.PRISMARINE_CHAIR.getKey())
+                .add(TBlocks.PURPUR_CHAIR.getKey())
+                .add(TBlocks.SCULK_CHAIR.getKey())
+                .add(TBlocks.POOP_CHAIR.getKey())
+                .add(TBlocks.DIAMOND_CHAIR.getKey())
+                .add(TBlocks.IRON_CHAIR.getKey())
+        ;
+        tag(Tag.Block.TABLES)
+                .add(TBlocks.STONE_TABLE.getKey())
+        ;
+    }
+
+    @Override
+    public String getName() {
+        return "Thingamajigs Block Tags";
     }
 }

@@ -41,6 +41,7 @@ public class ThingamajigsClient {
                     .icon(() -> TItems.THINGAMAJIG.get().getDefaultInstance())
                     .title(Component.translatable("itemGroup.thingamajigs.decorations"))
                     .displayItems(TItems.ITEMS.getEntries())
+                    .withTabsBefore(CreativeModeTabs.SPAWN_EGGS.registry())
                     .build());
 
     public static final ModelLayerLocation RUBBER_BOAT = new ModelLayerLocation(Identifier.parse("thingamajigs:boat/rubber"),"main");

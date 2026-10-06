@@ -16,6 +16,7 @@ import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -23,6 +24,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.rk.thingamajigs.block.TBlocks;
 import net.rk.thingamajigs.blockentity.TBlockEntity;
 import net.rk.thingamajigs.datagen.*;
+import net.rk.thingamajigs.datagen.world.TWorldGen;
 import net.rk.thingamajigs.entity.TEntity;
 import net.rk.thingamajigs.item.TItems;
 import org.slf4j.Logger;
@@ -41,7 +43,6 @@ import java.util.Set;
 public class Thingamajigs {
     public static final String MODID = "thingamajigs";
     public static final Logger LOGGER = LogUtils.getLogger();
-    public static final boolean releaseMode = false;
 
     public enum Category implements StringRepresentable {
         APPLIANCE("appliance",Utility.hexToInt("0xFDBE00")),
@@ -142,7 +143,8 @@ public class Thingamajigs {
 
     @SubscribeEvent
     public static void gatherClientData(GatherDataEvent.Client event){
-        if(!releaseMode){
+        if(!FMLEnvironment.isProduction()){
+            event.createProvider(TDataMaps::new);
             event.createProvider(Models::new);
             event.createProvider(Language::new);
             event.createProvider(((output, lookupProvider) -> new LootTableProvider(
@@ -152,7 +154,10 @@ public class Thingamajigs {
             )));
             event.createProvider(BlockTag::new);
             event.createProvider(ItemTag::new);
+            event.createProvider(EntityTag::new);
+            event.createProvider(BiomeTag::new);
             event.createProvider(Recipe.RecipeRunner::new);
+            event.createDatapackRegistryObjects(TWorldGen.BUILDER);
         }
     }
 }

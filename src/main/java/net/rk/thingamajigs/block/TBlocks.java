@@ -24,6 +24,7 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.rk.thingamajigs.Thingamajigs;
 import net.rk.thingamajigs.block.custom.*;
+import net.rk.thingamajigs.datagen.world.TTreeGrower;
 import net.rk.thingamajigs.item.TItems;
 
 import java.util.function.Consumer;
@@ -75,11 +76,12 @@ public class TBlocks {
             properties -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_BAMBOO_BLOCK)
                     .setId(Thingamajigs.rKeyBlock("stripped_rubber_wood"))));
     public static final DeferredBlock<Block> RUBBER_LEAVES = register("rubber_leaves",
-            properties -> new TintedParticleLeavesBlock(0.1f,
+            properties -> new TintedParticleLeavesBlock(0.01f,
                     BlockBehaviour.Properties.ofFullCopy(Blocks.JUNGLE_LEAVES)
+                            .sound(SoundType.AZALEA_LEAVES)
                     .setId(Thingamajigs.rKeyBlock("rubber_leaves"))));
     public static final DeferredBlock<Block> RUBBER_SAPLING = register("rubber_sapling",
-            properties -> new SaplingBlock(TreeGrower.JUNGLE,
+            properties -> new SaplingBlock(TTreeGrower.RUBBER,
                     BlockBehaviour.Properties.ofFullCopy(Blocks.JUNGLE_SAPLING)
                             .setId(Thingamajigs.rKeyBlock("rubber_sapling"))));
     public static final DeferredBlock<Block> POTTED_RUBBER_SAPLING = registerWithoutItem("potted_rubber_sapling",

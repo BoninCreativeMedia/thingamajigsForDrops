@@ -5,6 +5,8 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.flag.FeatureFlagSet;
+import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -32,7 +34,15 @@ public class Recipe extends RecipeProvider {
     @Override
     public void buildRecipes() {
         LogUtils.getLogger().debug("Thingamajigs is running as fast as it can to make recipes!");
-
+        // rubber block set
+        generateRecipes(TBlockFamilies.RUBBER_BLOCK_FAMILY, FeatureFlagSet.of(FeatureFlags.VANILLA));
+        planksFromLogs(TBlocks.RUBBER_PLANKS.asItem(),Tag.Item.RUBBER_LOGS,4);
+        woodFromLogs(TBlocks.RUBBER_WOOD.asItem(),TBlocks.RUBBER_LOG.asItem());
+        woodFromLogs(TBlocks.STRIPPED_RUBBER_WOOD.asItem(),TBlocks.STRIPPED_RUBBER_LOG.asItem());
+        shelf(TBlocks.RUBBER_SHELF.asItem(),TBlocks.STRIPPED_RUBBER_LOG.asItem());
+        chestBoat(TItems.RUBBER_CHEST_BOAT.asItem(),TBlocks.RUBBER_PLANKS.asItem());
+        woodenBoat(TItems.RUBBER_BOAT.asItem(),TBlocks.RUBBER_PLANKS.asItem());
+        //
         shapeless(RecipeCategory.MISC, TItems.THINGAMAJIG.asItem(),4)
                 .requires(Items.LAPIS_LAZULI)
                 .requires(Items.CLAY_BALL)
@@ -59,6 +69,8 @@ public class Recipe extends RecipeProvider {
                 .unlockedBy(Utility.HAS_ITEM,has(TItems.THINGAMAJIG_GLOB))
                 .group("wool")
                 .save(output);
+        // tools
+        // todo generate customizable block tool item recipes
         // components
         this.generateComponents();
         // torches
@@ -101,6 +113,74 @@ public class Recipe extends RecipeProvider {
         chair(Items.STICK,Items.DIAMOND,TBlocks.DIAMOND_CHAIR.asItem());
         chair(Items.STICK,Items.IRON_INGOT,TBlocks.IRON_CHAIR.asItem());
         table(Items.STONE_SLAB,Items.STONE,TBlocks.STONE_TABLE.asItem());
+        // decorations
+        shapeless(RecipeCategory.MISC,TBlocks.HOSPITAL_BED.asItem(),1)
+                .requires(Items.BED.cyan())
+                .requires(Items.DYE.lightBlue())
+                .requires(Items.DYE.white())
+                .requires(TItems.HEALTH_COMPONENT)
+                .group("beds")
+                .unlockedBy(Utility.HAS_ITEM,has(TItems.HEALTH_COMPONENT))
+                .save(output);
+        shapeless(RecipeCategory.MISC,TBlocks.ELECTRIC_HOSPITAL_BED.asItem(),1)
+                .requires(Items.BED.blue())
+                .requires(Items.IRON_INGOT)
+                .requires(Items.IRON_INGOT)
+                .requires(TItems.HEALTH_COMPONENT)
+                .group("beds")
+                .unlockedBy(Utility.HAS_ITEM,has(TItems.HEALTH_COMPONENT))
+                .save(output);
+        shapeless(RecipeCategory.MISC,TBlocks.CEILING_FAN.asItem(),1)
+                .requires(Items.IRON_INGOT)
+                .requires(Items.IRON_INGOT)
+                .requires(TItems.HOME_COMPONENT)
+                .requires(TItems.APPLIANCE_COMPONENT)
+                .unlockedBy(Utility.HAS_ITEM,has(TItems.HOME_COMPONENT))
+                .group("dynamic_decoration")
+                .save(output);
+        shapeless(RecipeCategory.MISC,TBlocks.TUBE_MAN_DECO.asItem(),1)
+                .requires(Items.IRON_BARS)
+                .requires(Items.HEAVY_WEIGHTED_PRESSURE_PLATE)
+                .requires(ItemTags.DYES)
+                .requires(ItemTags.WOOL)
+                .requires(TItems.MISC_COMPONENT)
+                .unlockedBy(Utility.HAS_ITEM,has(TItems.MISC_COMPONENT))
+                .group("dynamic_decoration")
+                .save(output);
+        shapeless(RecipeCategory.MISC,TBlocks.HOLIDAY_WREATH.asItem(),4)
+                .requires(Items.SWEET_BERRIES)
+                .requires(ItemTags.LEAVES)
+                .requires(TItems.HOLIDAY_COMPONENT)
+                .unlockedBy(Utility.HAS_ITEM,has(TItems.HOLIDAY_COMPONENT))
+                .group("wreathes")
+                .save(output);
+        shapeless(RecipeCategory.MISC,TBlocks.FALL_WREATH.asItem(),1)
+                .requires(Items.SWEET_BERRIES)
+                .requires(Items.DYE.red())
+                .requires(Items.DYE.orange())
+                .requires(Items.DYE.yellow())
+                .requires(ItemTags.LEAVES)
+                .requires(TItems.HOLIDAY_COMPONENT)
+                .unlockedBy(Utility.HAS_ITEM,has(TItems.HOLIDAY_COMPONENT))
+                .group("wreathes")
+                .save(output);
+        shaped(RecipeCategory.MISC,TBlocks.CUSTOMIZABLE_COPYING_DECO.asItem(),1)
+                .define('x',TItems.THINGAMAJIG_GLOB)
+                .define('a',TItems.MISC_COMPONENT)
+                .define('i',TBlocks.NOT_QUITE.asItem())
+                .pattern("ixi")
+                .pattern("xax")
+                .pattern("ixi")
+                .unlockedBy(Utility.HAS_ITEM,has(TBlocks.NOT_QUITE.asItem()))
+                .group("customizable_decoration")
+                .save(output);
+        shapeless(RecipeCategory.MISC,TBlocks.OLD_LEGENDARY_COMPUTER.asItem(),1)
+                .requires(TItems.COMPUTER_COMPONENT)
+                .requires(Items.REDSTONE)
+                .requires(TItems.MISC_COMPONENT)
+                .unlockedBy(Utility.HAS_ITEM,has(TItems.COMPUTER_COMPONENT))
+                .group("computers")
+                .save(output);
     }
 
     public void glowBlock(Item outputItem, Item glowingItem, Item dyeColor){
