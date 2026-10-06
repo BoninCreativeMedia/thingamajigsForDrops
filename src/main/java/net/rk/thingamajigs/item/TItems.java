@@ -29,6 +29,12 @@ public class TItems {
     public static final DeferredItem<Item> RUBBER_CHEST_BOAT = ITEMS.registerItem("rubber_chest_boat",
             properties -> new BoatItem(TEntity.RUBBER_CHEST_BOAT.get(),new Item.Properties()
                     .setId(Thingamajigs.rKeyItem("rubber_chest_boat"))));
+    public static final DeferredItem<Item> RUBBER_SIGN = ITEMS.registerItem("rubber_sign",
+            properties -> new SignItem(TBlocks.RUBBER_SIGN.get(),TBlocks.RUBBER_WALL_SIGN.get(),new Item.Properties()
+                    .setId(Thingamajigs.rKeyItem("rubber_sign"))));
+    public static final DeferredItem<Item> RUBBER_HANGING_SIGN = ITEMS.registerItem("rubber_hanging_sign",
+            properties -> new HangingSignItem(TBlocks.RUBBER_HANGING_SIGN.get(),TBlocks.RUBBER_WALL_HANGING_SIGN.get(),new Item.Properties()
+                    .setId(Thingamajigs.rKeyItem("rubber_hanging_sign"))));
 
     public static final DeferredItem<Item> THINGAMAJIG = ITEMS.registerItem("thingamajig",(properties -> new Item(
             new Item.Properties()

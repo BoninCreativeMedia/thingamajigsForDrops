@@ -106,7 +106,7 @@ public class TBlocks {
                     BlockBehaviour.Properties.ofFullCopy(Blocks.BAMBOO_TRAPDOOR)
                             .noOcclusion()
                             .setId(Thingamajigs.rKeyBlock("rubber_trapdoor"))));
-    public static final DeferredBlock<Block> RUBBER_SIGN = register("rubber_sign",
+    public static final DeferredBlock<Block> RUBBER_SIGN = registerWithoutItem("rubber_sign",
             properties -> new StandingSignBlock(TBlockSetAndWoodTypes.RUBBER_WOOD,
                     BlockBehaviour.Properties.ofFullCopy(Blocks.BAMBOO_SIGN)
                             .setId(Thingamajigs.rKeyBlock("rubber_sign"))));
@@ -119,7 +119,7 @@ public class TBlocks {
                     return TBlocks.RUBBER_SIGN.get().asItem().getDefaultInstance();
                 }
             });
-    public static final DeferredBlock<Block> RUBBER_HANGING_SIGN = register("rubber_hanging_sign",
+    public static final DeferredBlock<Block> RUBBER_HANGING_SIGN = registerWithoutItem("rubber_hanging_sign",
             properties -> new CeilingHangingSignBlock(TBlockSetAndWoodTypes.RUBBER_WOOD,
                     BlockBehaviour.Properties.ofFullCopy(Blocks.BAMBOO_HANGING_SIGN)
                             .noOcclusion()

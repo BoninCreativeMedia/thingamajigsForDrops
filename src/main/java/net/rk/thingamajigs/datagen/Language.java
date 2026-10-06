@@ -7,6 +7,7 @@ import net.minecraft.world.level.block.ColorCollection;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 import net.rk.thingamajigs.Thingamajigs;
 import net.rk.thingamajigs.block.TBlocks;
+import net.rk.thingamajigs.entity.TEntity;
 import net.rk.thingamajigs.item.TItems;
 
 public class Language extends LanguageProvider {
@@ -52,6 +53,10 @@ public class Language extends LanguageProvider {
         add(TBlocks.RUBBER_TRAPDOOR.get(),"Rubber Trapdoor");
         add(TItems.RUBBER_BOAT.get(),"Rubber Boat");
         add(TItems.RUBBER_CHEST_BOAT.get(),"Rubber Chest Boat");
+        add(TItems.RUBBER_SIGN.asItem(),"Rubber Sign");
+        add(TItems.RUBBER_HANGING_SIGN.asItem(),"Rubber Hanging Sign");
+        add(TEntity.RUBBER_BOAT.get(),"Rubber Boat");
+        add(TEntity.RUBBER_CHEST_BOAT.get(),"Rubber Chest Boat");
         // blocks
         addBlockWithDescription(TBlocks.NOT_QUITE.get(),"The Not Quite Block","It wanted to be self similar, but is not");
         addBlockWithDescription(TBlocks.CUSTOMIZABLE_COPYING_DECO.get(),"Customizable Copying Deco","Can be customized with the Customization, Randomize, and Rendering tools");

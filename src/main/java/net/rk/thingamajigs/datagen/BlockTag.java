@@ -52,6 +52,11 @@ public class BlockTag extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_HOE)
                 .add(TBlocks.HOLIDAY_WREATH.getKey())
                 .add(TBlocks.FALL_WREATH.getKey())
+                .add(TBlocks.RUBBER_SAPLING.getKey())
+                .add(TBlocks.RUBBER_LEAVES.getKey())
+        ;
+        tag(BlockTags.LEAVES)
+                .add(TBlocks.RUBBER_LEAVES.getKey())
         ;
         tag(BlockTags.NEEDS_STONE_TOOL)
                 .add(TBlocks.GOLD_CHAIR.getKey())
@@ -97,9 +102,55 @@ public class BlockTag extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_SHOVEL)
                 .add(TBlocks.POOP_CHAIR.getKey())
         ;
+        tag(BlockTags.MINEABLE_WITH_AXE)
+                .add(TBlocks.RUBBER_BUTTON.getKey())
+                .add(TBlocks.RUBBER_TRAPDOOR.getKey())
+                .add(TBlocks.RUBBER_SHELF.getKey())
+                .add(TBlocks.RUBBER_DOOR.getKey())
+                .add(TBlocks.RUBBER_PRESSURE_PLATE.getKey())
+                .add(TBlocks.RUBBER_SIGN.getKey())
+                .add(TBlocks.RUBBER_WALL_SIGN.getKey())
+                .add(TBlocks.RUBBER_HANGING_SIGN.getKey())
+                .add(TBlocks.RUBBER_WALL_HANGING_SIGN.getKey())
+                .add(TBlocks.RUBBER_FENCE.getKey())
+                .add(TBlocks.RUBBER_FENCE_GATE.getKey())
+                .add(TBlocks.RUBBER_STAIRS.getKey())
+                .add(TBlocks.RUBBER_SLAB.getKey())
+                .add(TBlocks.RUBBER_LOG.getKey())
+                .add(TBlocks.RUBBER_WOOD.getKey())
+                .add(TBlocks.STRIPPED_RUBBER_LOG.getKey())
+                .add(TBlocks.STRIPPED_RUBBER_WOOD.getKey())
+        ;
+        tag(BlockTags.FEATURES_CANNOT_REPLACE)
+                .add(TBlocks.NOT_QUITE.getKey())
+                .add(TBlocks.CUSTOMIZABLE_COPYING_DECO.getKey())
+                .add(TBlocks.TUBE_MAN_DECO.getKey())
+                .add(TBlocks.CEILING_FAN.getKey())
+        ;
+        tag(BlockTags.FENCE_GATES)
+                .add(TBlocks.RUBBER_FENCE_GATE.getKey())
+        ;
+        tag(BlockTags.WOODEN_FENCES)
+                .add(TBlocks.RUBBER_FENCE.getKey())
+        ;
+        tag(BlockTags.STANDING_SIGNS)
+                .add(TBlocks.RUBBER_SIGN.getKey())
+        ;
+        tag(BlockTags.WALL_SIGNS)
+                .add(TBlocks.RUBBER_WALL_SIGN.getKey())
+        ;
+        tag(BlockTags.CEILING_HANGING_SIGNS)
+                .add(TBlocks.RUBBER_HANGING_SIGN.getKey())
+        ;
+        tag(BlockTags.WALL_HANGING_SIGNS)
+                .add(TBlocks.RUBBER_WALL_HANGING_SIGN.getKey())
+        ;
         tag(BlockTags.BEDS)
                 .add(TBlocks.HOSPITAL_BED.getKey())
                 .add(TBlocks.ELECTRIC_HOSPITAL_BED.getKey())
+        ;
+        tag(BlockTags.WOODEN_SHELVES)
+                .add(TBlocks.RUBBER_SHELF.getKey())
         ;
     }
 }
