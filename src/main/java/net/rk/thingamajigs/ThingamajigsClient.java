@@ -24,10 +24,7 @@ import net.rk.thingamajigs.block.TBlocks;
 import net.rk.thingamajigs.blockentity.TBlockEntity;
 import net.rk.thingamajigs.entity.TEntity;
 import net.rk.thingamajigs.item.TItems;
-import net.rk.thingamajigs.render.CeilingFanBeRenderer;
-import net.rk.thingamajigs.render.ChairRenderer;
-import net.rk.thingamajigs.render.CustomizableCopyingDecoBERenderer;
-import net.rk.thingamajigs.render.TubeManDecoBERenderer;
+import net.rk.thingamajigs.render.*;
 
 import java.util.List;
 
@@ -68,6 +65,7 @@ public class ThingamajigsClient {
         registerRenderers.registerBlockEntityRenderer(TBlockEntity.TUBE_MAN_DECO_BE.get(), TubeManDecoBERenderer::new);
         registerRenderers.registerEntityRenderer(TEntity.RUBBER_BOAT.get(),(ctx) -> new BoatRenderer(ctx,RUBBER_BOAT));
         registerRenderers.registerEntityRenderer(TEntity.RUBBER_CHEST_BOAT.get(),(ctx) -> new BoatRenderer(ctx,RUBBER_CHEST_BOAT));
+        registerRenderers.registerBlockEntityRenderer(TBlockEntity.LASER_LIGHT_BE.get(), LaserLightBERenderer::new);
     }
 
     public static void registerColors(RegisterColorHandlersEvent.BlockTintSources blockTintSources){

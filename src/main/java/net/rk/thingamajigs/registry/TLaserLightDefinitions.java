@@ -17,7 +17,7 @@ public class TLaserLightDefinitions {
                 "laser_light_pattern_definition.thingamajigs.default",
                 "normal-normal-flashing-fading-flashing-normal",
                 "16717848-16768024-1638224-1596159-8722687-16717973",
-                "10,51,73,26,19,17")
+                "10-51-73-26-19-17")
         );
     }
 }

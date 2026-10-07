@@ -97,6 +97,7 @@ public class Loot extends BlockLootSubProvider {
         this.add(TBlocks.ELECTRIC_HOSPITAL_BED.get(),(block) -> createSinglePropConditionTable(block,BedBlock.PART,BedPart.HEAD));
         this.dropSelf(TBlocks.CEILING_FAN.get());
         this.dropSelf(TBlocks.TUBE_MAN_DECO.get());
+        this.dropSelf(TBlocks.LASER_LIGHT.get());
     }
 
     public LootItemCondition.Builder hasShearsOrSilkTouch() {

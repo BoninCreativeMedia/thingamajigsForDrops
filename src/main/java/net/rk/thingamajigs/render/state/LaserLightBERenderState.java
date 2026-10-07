@@ -15,10 +15,16 @@ public class LaserLightBERenderState extends BlockEntityRenderState {
     public LaserLightBE.LaserMode currentLaserMode;
     public int currentColor;
     public int currentWaitInterval;
+    public int height;
+    public float xRot;
+    public float yRot;
+    public float zRot;
+    public long levelTime;
+    public float partialTicks;
 
     public LaserLightBERenderState(){}
 
-    public static void extractDataForRendering(LaserLightBE laserLight, LaserLightBERenderState renderState){
+    public static void extractDataForRendering(LaserLightBE laserLight, LaserLightBERenderState renderState, float partialTicks){
         renderState.laserColorByDye = laserLight.laserColorByDye;
         renderState.customColor = laserLight.customColor;
         renderState.horizontalOscillation = laserLight.horizontalOscillation;
@@ -28,6 +34,17 @@ public class LaserLightBERenderState extends BlockEntityRenderState {
         renderState.currentLaserMode = laserLight.currentLaserMode;
         renderState.currentColor = laserLight.currentColor;
         renderState.currentWaitInterval = laserLight.currentWaitInterval;
+        renderState.height = laserLight.height;
+        renderState.xRot = laserLight.xRot;
+        renderState.yRot = laserLight.yRot;
+        renderState.zRot = laserLight.zRot;
+        if(laserLight.getLevel() != null){
+            renderState.levelTime = laserLight.getLevel().getGameTime();
+        }
+        else{
+            renderState.levelTime = 1;
+        }
+        renderState.partialTicks = partialTicks;
     }
 
     @Override

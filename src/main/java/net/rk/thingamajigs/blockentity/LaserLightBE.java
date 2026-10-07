@@ -21,6 +21,10 @@ import java.util.List;
 public class LaserLightBE extends BlockEntity {
     public DyeColor laserColorByDye = DyeColor.WHITE;
     public int customColor = DyeColor.WHITE.getFireworkColor();
+    public float xRot = 0.0f;
+    public float yRot = 0.0f;
+    public float zRot = 0.0f;
+    public int height = 3;
     public float horizontalOscillation = 0.0f;
     public float verticalOscillation = 0.0f;
     public float horizontalOscillationMultiplier = 0.0f;
@@ -48,7 +52,7 @@ public class LaserLightBE extends BlockEntity {
         }
     }
 
-    public LaserMode currentLaserMode;
+    public LaserMode currentLaserMode = LaserMode.NORMAL;
     public int currentColor = 0;
     public int currentWaitInterval = 1;
     public String currentLaserPatternTranslation = "";
@@ -128,6 +132,10 @@ public class LaserLightBE extends BlockEntity {
         output.putInt("dye_laser_color",laserColorByDye.getId());
         output.putInt("custom_laser_color",customColor);
 
+        output.putInt("height",height);
+        output.putFloat("x_rot",xRot);
+        output.putFloat("y_rot",yRot);
+        output.putFloat("z_rot",zRot);
         output.putFloat("horz_osc",horizontalOscillation);
         output.putFloat("vert_osc",verticalOscillation);
         output.putFloat("horz_osc_multi",horizontalOscillationMultiplier);
@@ -138,7 +146,7 @@ public class LaserLightBE extends BlockEntity {
 
         output.putInt("index_of_values",index);
 
-        output.putString("current_laser_mode",currentLaserMode.getSerializedName());
+        output.putString("current_laser_mode","normal");
         output.putInt("current_color",currentColor);
         output.putInt("current_interval",currentWaitInterval);
 
@@ -153,6 +161,10 @@ public class LaserLightBE extends BlockEntity {
         laserColorByDye = DyeColor.byId(input.getIntOr("dye_laser_color", DyeColor.WHITE.getId()));
         customColor = input.getIntOr("custom_laser_color", DyeColor.WHITE.getTextureDiffuseColor());
 
+        height = input.getIntOr("height",3);
+        xRot = input.getFloatOr("x_rot",0.0f);
+        yRot = input.getFloatOr("y_rot",0.0f);
+        zRot = input.getFloatOr("z_rot",0.0f);
         horizontalOscillation = input.getFloatOr("horz_osc", 0.0f);
         verticalOscillation = input.getFloatOr("vert_osc", 0.0f);
         horizontalOscillationMultiplier = input.getFloatOr("horz_osc_multi", 0.0f);
@@ -163,7 +175,6 @@ public class LaserLightBE extends BlockEntity {
 
         index = input.getIntOr("index_of_values", index);
 
-        currentLaserMode = LaserMode.valueOf(input.getStringOr("current_laser_mode", LaserMode.NORMAL.getSerializedName()));
         currentColor = input.getIntOr("current_color", DyeColor.WHITE.getTextureDiffuseColor());
         currentWaitInterval = input.getIntOr("current_interval", 20);
 

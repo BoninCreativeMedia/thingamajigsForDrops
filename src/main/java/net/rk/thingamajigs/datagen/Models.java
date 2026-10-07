@@ -674,6 +674,7 @@ public class Models extends ModelProvider {
         for(DyeColor color : DyeColor.values()){
             createTubeMan(color);
         }
+        blockModels.createDispenserBlock(TBlocks.LASER_LIGHT.get());
     }
 
     @Override
