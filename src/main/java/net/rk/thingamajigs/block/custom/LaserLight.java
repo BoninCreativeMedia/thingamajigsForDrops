@@ -4,10 +4,13 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
@@ -31,6 +34,14 @@ public class LaserLight extends BaseEntityBlock {
 
     @Override
     protected InteractionResult useItemOn(ItemStack itemStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+        if(!itemStack.has(DataComponents.DYE)){
+            if(!level.isClientSide()){
+                if(level.getBlockEntity(pos) instanceof LaserLightBE laserLight){
+                    player.openMenu(new SimpleMenuProvider(laserLight,Component.translatable("screen.thingamajigs.laser_light.title")),pos);
+                    return InteractionResult.SUCCESS_SERVER;
+                }
+            }
+        }
         LaserLightBE laserLight = (LaserLightBE)level.getBlockEntity(pos);
         if(level.isClientSide()){
             if(laserLight instanceof LaserLightBE){
@@ -42,10 +53,13 @@ public class LaserLight extends BaseEntityBlock {
         }
         else{
             if(laserLight instanceof LaserLightBE){
-                if(player.getItemInHand(hand).has(DataComponents.DYE)){
-                    laserLight.laserColorByDye = player.get(DataComponents.DYE);
-                    laserLight.updateBlock();
-                    return InteractionResult.SUCCESS_SERVER;
+                if(player.getItemInHand(hand).has(DataComponents.DYE)) {
+                    DyeColor color = player.getItemInHand(hand).get(DataComponents.DYE);
+                    if (color != null) {
+                        laserLight.customColor = color.getTextureDiffuseColor();
+                        laserLight.updateBlock();
+                        return InteractionResult.SUCCESS_SERVER;
+                    }
                 }
             }
         }

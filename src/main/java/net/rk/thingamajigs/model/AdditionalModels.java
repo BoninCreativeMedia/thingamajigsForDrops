@@ -201,9 +201,6 @@ public class AdditionalModels {
     public static final StandaloneModelKey<BlockStateModelPart> PINK_TUBE_MAN_HEAD = new StandaloneModelKey<>(
             () -> TUBE_MAN_BASE_LOCATION + "pink_tube_man_head_section");
 
-    public static final StandaloneModelKey<BlockStateModelPart> LASER_LIGHT_BEAM_PIECE = new StandaloneModelKey<>(
-            () -> STANDALONE_LOCATION + "laser_light_beam_piece");
-
     /* templates for making the three required dyed tube man model keys
     public static final StandaloneModelKey<BlockStateModelPart> _TUBE_MAN_COMPRESSED = new StandaloneModelKey<>(
             () -> TUBE_MAN_BASE_LOCATION + "_tube_man_base_compressed");
@@ -216,9 +213,6 @@ public class AdditionalModels {
     @SubscribeEvent
     public static void registerAdditional(ModelEvent.RegisterStandalone event){
         // miscellaneous models
-        event.register(LASER_LIGHT_BEAM_PIECE,SimpleUnbakedStandaloneModel.simpleModelWrapper(
-                Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/laser_light_beam_piece")
-        ));
         // tube man parts
         event.register(TUBE_MAN_BASE,SimpleUnbakedStandaloneModel.simpleModelWrapper(
                 Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"standalone/tube_man_components/tube_man_base")

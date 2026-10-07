@@ -30,6 +30,28 @@ public class Language extends LanguageProvider {
         // menus and containers
         add("itemGroup.thingamajigs.decorations","Thingamajigs");
         add("screen.thingamajigs.laser_light.title","Laser Light");
+        add("button.thingamajigs.general.update","Update");
+
+        add("label.screen.thingamajigs.laser_light.color","Color %s");
+        add("label.screen.thingamajigs.laser_light.translucent","Translucent %s");
+        add("checkbox.thingamajigs.laser_light.translucent_mode_toggle","Translucent");
+
+        add("button.thingamajigs.laser_light.dec_hosc","< H-Osc");
+        add("button.thingamajigs.laser_light.inc_hosc","H-Osc >");
+        add("button.thingamajigs.laser_light.dec_hosc_multi","< H-Osc Multi");
+        add("button.thingamajigs.laser_light.inc_hosc_multi","H-Osc Multi >");
+
+        add("button.thingamajigs.laser_light.dec_vosc","< V-Osc");
+        add("button.thingamajigs.laser_light.inc_vosc","V-Osc >");
+        add("button.thingamajigs.laser_light.dec_vosc_multi","< V-Osc Multi");
+        add("button.thingamajigs.laser_light.inc_vosc_multi","V-Osc Multi >");
+
+        add("button.thingamajigs.laser_light.dec_interval","< Interval");
+        add("button.thingamajigs.laser_light.inc_interval","Interval >");
+        add("button.thingamajigs.laser_light.dec_scale","< Scale");
+        add("button.thingamajigs.laser_light.inc_scale","Scale >");
+        add("button.thingamajigs.laser_light.dec_height","< Height");
+        add("button.thingamajigs.laser_light.inc_height","Height >");
         // rubber wood block set
         add(TBlocks.RUBBER_PLANKS.get(),"Rubber Planks");
         add(TBlocks.RUBBER_LOG.get(),"Rubber Log");

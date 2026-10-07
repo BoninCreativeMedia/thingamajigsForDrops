@@ -23,10 +23,12 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.rk.thingamajigs.block.TBlocks;
 import net.rk.thingamajigs.blockentity.TBlockEntity;
+import net.rk.thingamajigs.container.TMenu;
 import net.rk.thingamajigs.datagen.*;
 import net.rk.thingamajigs.datagen.world.TWorldGen;
 import net.rk.thingamajigs.entity.TEntity;
 import net.rk.thingamajigs.item.TItems;
+import net.rk.thingamajigs.network.NetworkHandler;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -117,11 +119,11 @@ public class Thingamajigs {
                     .networkSynchronized(ByteBufCodecs.BOOL).build());
 
     public Thingamajigs(IEventBus modEventBus, ModContainer modContainer) {
-        LOGGER.debug("Thingamajigs test mode");
-
+        modEventBus.addListener(NetworkHandler::register);
         DATA_COMPONENTS.register(modEventBus);
         TBlockEntity.BLOCK_ENTITIES.register(modEventBus);
         TEntity.ENTITY_TYPES.register(modEventBus);
+        TMenu.MENU_TYPES.register(modEventBus);
         TBlocks.BLOCKS.register(modEventBus);
         // old versions need to be able to update without changing much in worlds
         TItems.ITEMS.addAlias(Identifier.parse("thingamajigs:christmas_component"),
@@ -131,7 +133,6 @@ public class Thingamajigs {
         TItems.ITEMS.addAlias(Identifier.parse("thingamajigs:christmas_wreath"),
                 Identifier.parse("thingamajigs:holiday_wreath"));
         TItems.ITEMS.register(modEventBus);
-
     }
 
     @SubscribeEvent

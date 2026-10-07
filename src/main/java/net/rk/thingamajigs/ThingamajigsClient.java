@@ -17,11 +17,16 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.event.RegisterPictureInPictureRenderersEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.rk.thingamajigs.block.TBlocks;
 import net.rk.thingamajigs.blockentity.TBlockEntity;
+import net.rk.thingamajigs.container.TMenu;
+import net.rk.thingamajigs.container.screen.LaserLightScreen;
+import net.rk.thingamajigs.container.special.LaserLightPictureInPictureState;
 import net.rk.thingamajigs.entity.TEntity;
 import net.rk.thingamajigs.item.TItems;
 import net.rk.thingamajigs.render.*;
@@ -51,6 +56,16 @@ public class ThingamajigsClient {
         modEventBus.addListener(ThingamajigsClient::registerModelLayers);
         modEventBus.addListener(ThingamajigsClient::registerRenderers);
         modEventBus.addListener(ThingamajigsClient::registerColors);
+        modEventBus.addListener(ThingamajigsClient::registerScreens);
+        modEventBus.addListener(ThingamajigsClient::registerPiPs);
+    }
+
+    public static void registerScreens(RegisterMenuScreensEvent event){
+        event.register(TMenu.LASER_LIGHT_MENU.get(),LaserLightScreen::new);
+    }
+
+    public static void registerPiPs(RegisterPictureInPictureRenderersEvent event){
+
     }
 
     public static void registerModelLayers(EntityRenderersEvent.RegisterLayerDefinitions registerLayerDefinitions){
