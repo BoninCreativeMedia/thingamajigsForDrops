@@ -2,7 +2,6 @@ package net.rk.thingamajigs.datagen;
 
 import net.minecraft.data.PackOutput;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ColorCollection;
 import net.neoforged.neoforge.common.data.LanguageProvider;
@@ -10,8 +9,6 @@ import net.rk.thingamajigs.Thingamajigs;
 import net.rk.thingamajigs.block.TBlocks;
 import net.rk.thingamajigs.entity.TEntity;
 import net.rk.thingamajigs.item.TItems;
-import net.rk.thingamajigs.registry.LaserLightPatternDefinition;
-import net.rk.thingamajigs.registry.TLaserLightDefinitions;
 
 public class Language extends LanguageProvider {
     public Language(PackOutput output) {
@@ -33,9 +30,6 @@ public class Language extends LanguageProvider {
         // menus and containers
         add("itemGroup.thingamajigs.decorations","Thingamajigs");
         add("screen.thingamajigs.laser_light.title","Laser Light");
-        add("screen.thingamajigs.laser_light.laser_light_pattern_definition.title","Pattern: %s");
-        add("laser_light_pattern_definition.thingamajigs.none","None");
-        add("laser_light_pattern_definition.thingamajigs.default","Default");
         // rubber wood block set
         add(TBlocks.RUBBER_PLANKS.get(),"Rubber Planks");
         add(TBlocks.RUBBER_LOG.get(),"Rubber Log");
