@@ -12,9 +12,6 @@ public class LaserLightBERenderState extends BlockEntityRenderState {
     public float verticalOscillation;
     public float horizontalOscillationMultiplier;
     public float verticalOscillationMultiplier;
-    public LaserLightBE.LaserMode currentLaserMode;
-    public int currentColor;
-    public int currentWaitInterval;
     public int height;
     public float xRot;
     public float yRot;
@@ -31,9 +28,7 @@ public class LaserLightBERenderState extends BlockEntityRenderState {
         renderState.horizontalOscillationMultiplier = laserLight.horizontalOscillationMultiplier;
         renderState.verticalOscillation = laserLight.verticalOscillation;
         renderState.verticalOscillationMultiplier = laserLight.verticalOscillationMultiplier;
-        renderState.currentLaserMode = laserLight.currentLaserMode;
-        renderState.currentColor = laserLight.currentColor;
-        renderState.currentWaitInterval = laserLight.currentWaitInterval;
+
         renderState.height = laserLight.height;
         renderState.xRot = laserLight.xRot;
         renderState.yRot = laserLight.yRot;
@@ -56,8 +51,5 @@ public class LaserLightBERenderState extends BlockEntityRenderState {
         category.setDetail("LaserLightBERenderStateHorzOscMulti",horizontalOscillationMultiplier);
         category.setDetail("LaserLightBERenderStateVertOsc",verticalOscillation);
         category.setDetail("LaserLightBERenderStateVertOscMulti",verticalOscillationMultiplier);
-        category.setDetail("LaserLightBERenderStateLaserMode",currentLaserMode);
-        category.setDetail("LaserLightBERenderStateColor",currentColor);
-        category.setDetail("LaserLightBERenderStateWaitInterval",currentWaitInterval);
     }
 }

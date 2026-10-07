@@ -14,15 +14,12 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityTicker;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.rk.thingamajigs.blockentity.LaserLightBE;
-import net.rk.thingamajigs.blockentity.TBlockEntity;
 import org.jspecify.annotations.Nullable;
 
 public class LaserLight extends BaseEntityBlock {
@@ -73,11 +70,5 @@ public class LaserLight extends BaseEntityBlock {
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos blockPos, BlockState blockState) {
         return new LaserLightBE(blockPos,blockState);
-    }
-
-    @Override
-    public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState blockState, BlockEntityType<T> type) {
-        return createTickerHelper(type,TBlockEntity.LASER_LIGHT_BE.get(),
-                level.isClientSide() ? null : LaserLightBE::serverTick);
     }
 }

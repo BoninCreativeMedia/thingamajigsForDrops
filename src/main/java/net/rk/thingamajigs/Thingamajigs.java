@@ -1,10 +1,6 @@
 package net.rk.thingamajigs;
 
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.DataResult;
-import com.mojang.serialization.DynamicOps;
-import com.mojang.serialization.codecs.PrimitiveCodec;
-import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.LootTableProvider;
@@ -21,10 +17,8 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
-import net.neoforged.neoforge.registries.DataPackRegistryEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.rk.thingamajigs.block.TBlocks;
@@ -33,9 +27,6 @@ import net.rk.thingamajigs.datagen.*;
 import net.rk.thingamajigs.datagen.world.TWorldGen;
 import net.rk.thingamajigs.entity.TEntity;
 import net.rk.thingamajigs.item.TItems;
-import net.rk.thingamajigs.registry.LaserLightPatternDefinition;
-import net.rk.thingamajigs.registry.TLaserLightDefinitions;
-import net.rk.thingamajigs.registry.TRegistries;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -144,16 +135,6 @@ public class Thingamajigs {
     }
 
     @SubscribeEvent
-    public static void registerDatapackRegistries(DataPackRegistryEvent.NewRegistry event){
-        event.dataPackRegistry(TRegistries.LASER_LIGHT_PATTERN_KEY,
-                LaserLightPatternDefinition.DIRECT_CODEC,
-                LaserLightPatternDefinition.DIRECT_CODEC,
-                builder -> builder
-                        .sync(true)
-                        .defaultKey(Identifier.fromNamespaceAndPath(Thingamajigs.MODID,"empty")));
-    }
-
-    @SubscribeEvent
     public static void registerAdditionalBlocksForBlockEntities(BlockEntityTypeAddBlocksEvent event){
         event.modify(BlockEntityTypes.SIGN,TBlocks.RUBBER_SIGN.get(),TBlocks.RUBBER_WALL_SIGN.get());
         event.modify(BlockEntityTypes.HANGING_SIGN,TBlocks.RUBBER_HANGING_SIGN.get(),TBlocks.RUBBER_WALL_HANGING_SIGN.get());
@@ -177,17 +158,6 @@ public class Thingamajigs {
             event.createProvider(BiomeTag::new);
             event.createProvider(Recipe.RecipeRunner::new);
             event.createDatapackRegistryObjects(TWorldGen.BUILDER);
-            event.createProvider((packOutput) -> new DatapackBuiltinEntriesProvider(
-                    packOutput,
-                    event.getLookupProvider(),
-                    new RegistrySetBuilder()
-                            .add(TRegistries.LASER_LIGHT_PATTERN_KEY, TLaserLightDefinitions::bootstrap
-                            ), Set.of(Thingamajigs.MODID)){
-                @Override
-                public String getName() {
-                    return "Thingamajigs Laser Light Pattern Provider";
-                }
-            });
         }
     }
 }
