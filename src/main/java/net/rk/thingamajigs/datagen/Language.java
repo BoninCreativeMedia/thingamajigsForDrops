@@ -25,8 +25,47 @@ public class Language extends LanguageProvider {
         add(block.getDescriptionId() + ".desc",desc);
     }
 
+    public void soundSubtitles(){
+        add("thingamajigs.subtitle.horn","Alarm blares");
+        add("thingamajigs.subtitle.code","Alarm rhythmically beeps");
+        add("thingamajigs.subtitle.beep","Alarm beeps");
+        add("thingamajigs.subtitle.doorbell","Doorbell chimes");
+        add("thingamajigs.subtitle.poop","Something farts");
+        add("thingamajigs.subtitle.poop_break","Something gases");
+        add("thingamajigs.subtitle.poop_hit","Something squishes");
+        add("thingamajigs.subtitle.poop_step","Something softly squishes");
+        add("thingamajigs.subtitle.large_poop","Something loudly farts");
+        add("thingamajigs.subtitle.air","Something hisses");
+        add("thingamajigs.subtitle.water_noise","Something quietly drips");
+        add("thingamajigs.subtitle.pop","Something loudly bursts");
+        add("thingamajigs.subtitle.error","Something errors out");
+        add("thingamajigs.subtitle.squeak","Something squeaks");
+        add("thingamajigs.subtitle.plastic_shuffling","Something shuffles");
+        add("thingamajigs.subtitle.static","Something makes noise");
+        add("thingamajigs.subtitle.mobile_beep","Something beeps");
+        add("thingamajigs.subtitle.birds_perhaps","Distorted bird noises");
+        add("thingamajigs.subtitle.not_a_number","Distorted phone noises");
+        add("thingamajigs.subtitle.no_service","Special information tones play");
+        add("thingamajigs.subtitle.song_maybe","Distorted song plays");
+
+        add("thingamajigs.subtitle.instrument.kick","Kick Drum bangs");
+        add("thingamajigs.subtitle.instrument.snare","Snare Drum rattles");
+        add("thingamajigs.subtitle.instrument.tom","Tom Drum rumbles");
+        add("thingamajigs.subtitle.instrument.floor_tom","Floor Tom Drum rumbles muffled");
+        add("thingamajigs.subtitle.instrument.hihat","Hi-Hat hisses");
+        add("thingamajigs.subtitle.instrument.crash","Crash Cymbal smashes");
+        add("thingamajigs.subtitle.instrument.conga","Conga clunks quickly");
+        add("thingamajigs.subtitle.instrument.bongo","Bongo clunks quickly");
+
+        add("thingamajigs.subtitle.metallic_hit","Instrument clangs");
+        add("thingamajigs.subtitle.natural_hit","Instrument crinkles");
+        add("thingamajigs.subtitle.paper_hit","Instrument crinkles");
+        add("thingamajigs.subtitle.rattle_hit","Instrument rattles");
+    }
+
     @Override
     protected void addTranslations() {
+        soundSubtitles();
         // menus and containers
         add("itemGroup.thingamajigs.decorations","Thingamajigs");
         add("screen.thingamajigs.laser_light.title","Laser Light");
@@ -83,13 +122,44 @@ public class Language extends LanguageProvider {
         add(TItems.RUBBER_HANGING_SIGN.asItem(),"Rubber Hanging Sign");
         add(TEntity.RUBBER_BOAT.get(),"Rubber Boat");
         add(TEntity.RUBBER_CHEST_BOAT.get(),"Rubber Chest Boat");
+        add(TBlocks.RUBBER_LANE.get(),"Rubber Lane");
+        // lanes
+        add(TBlocks.OAK_LANE.get(),"Oak Lane");
+        add(TBlocks.SPRUCE_LANE.get(),"Spruce Lane");
+        add(TBlocks.BIRCH_LANE.get(),"Birch Lane");
+        add(TBlocks.JUNGLE_LANE.get(),"Jungle Lane");
+        add(TBlocks.ACACIA_LANE.get(),"Acacia Lane");
+        add(TBlocks.DARK_OAK_LANE.get(),"Dark Oak Lane");
+        add(TBlocks.MANGROVE_LANE.get(),"Mangrove Lane");
+        add(TBlocks.CHERRY_LANE.get(),"Cherry Lane");
+        add(TBlocks.PALE_OAK_LANE.get(),"Pale Oak Lane");
+        add(TBlocks.BAMBOO_LANE.get(),"Bamboo Lane");
+        add(TBlocks.CRIMSON_LANE.get(),"Crimson Lane");
+        add(TBlocks.WARPED_LANE.get(),"Warped Lane");
         // blocks
         addBlockWithDescription(TBlocks.NOT_QUITE.get(),"The Not Quite Block","It wanted to be self similar, but is not");
         addBlockWithDescription(TBlocks.CUSTOMIZABLE_COPYING_DECO.get(),"Customizable Copying Deco","Can be customized with the Customization, Randomize, and Rendering tools");
+        add(TBlocks.BASIC_BATHROOM_TILE.get(),"Basic Bathroom Tile");
+        add(TBlocks.MINIGOLF_GRASS_BLOCK.get(),"Minigolf Grass Block");
+        add(TBlocks.MINIGOLF_HOLE.get(),"Minigolf Grass Hole Block");
+        add(TBlocks.FAN_BLOCK_OFF.get(),"Stopped Fan Block");
+        add(TBlocks.FAN_BLOCK.get(),"Slow Fan Block");
+        add(TBlocks.FAN_BLOCK_FAST.get(),"Fast Fan Block");
+        add(TBlocks.FAN_BLOCK_ULTRASONIC.get(),"Ultrasonic Fan Block");
+        add(TBlocks.TECHNO_PILLAR.get(),"Techno Pillar");
+        add(TBlocks.TECHNO_CORE.get(),"Techno Core");
+        add(TBlocks.NEON_BLOCK.get(),"Neon Block");
+        add(TBlocks.ALT_NEON_BLOCK.get(),"Alternative Neon Block");
+        add(TBlocks.GRATE.get(),"Grate");
+        add(TBlocks.BRICK_SIDEWALK.get(),"Brick Sidewalk");
+        add(TBlocks.BRICK_SIDEWALK_HB.get(),"Herringbone Brick Sidewalk");
+        add(TBlocks.STORE_FLOORING.get(),"Store Flooring Block");
         // wool
         add(TBlocks.OLD_TEAL_WOOL.get(),"Old Teal Wool");
         addBlockWithDescription(TBlocks.MYSTERIOUS_WOOL.get(),"Mysterious Wool","It's design comes from another dimension");
+        add(TBlocks.LOVE_SEAT_WOOL.get(),"Love Seat Wool");
         // decorations
+        addBlockWithDescription(TBlocks.LASER_LIGHT.get(),"Laser Light","Displays a highly customizable laser");
         add(TBlocks.HOSPITAL_BED.get(),"Hospital Bed");
         add(TBlocks.ELECTRIC_HOSPITAL_BED.get(),"Electric Hospital Bed");
         addBlockWithDescription(TBlocks.CEILING_FAN.get(),"Ceiling Fan","Right click with an empty hand to toggle on/off, and use wrenches/axes to toggle reversed spinning");

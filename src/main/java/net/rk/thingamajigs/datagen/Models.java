@@ -675,25 +675,21 @@ public class Models extends ModelProvider {
                 .accept(BlockModelGenerators.createRotatedPillarWithHorizontalVariant(blockToMakeModelFor, verticalModel, horizontalModel));
     }
 
-    public static void createGlowCubeFromAnimatedTextures(Block blockToMakeModelFor){
+    public static void createGlowCubeFromAnimatedTextures(Block blockToMakeModelFor, String all){
         GLOW_BLOCK.create(blockToMakeModelFor,
                 new TextureMapping()
-                        .put(PARTICLE,new Material(Identifier.fromNamespaceAndPath(
-                                Thingamajigs.MODID,"block/animated/" + BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor).getPath())))
-                        .put(ALL,new Material(Identifier.fromNamespaceAndPath(
-                                Thingamajigs.MODID,"block/animated/" + BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor).getPath()))),
+                        .put(PARTICLE,new Material(Identifier.parse(all)))
+                        .put(ALL,new Material(Identifier.parse(all))),
                 blocks.modelOutput);
         blocks.blockStateOutput.accept(MultiVariantGenerator.dispatch(blockToMakeModelFor,
                 variant(plainModel(ModelLocationUtils.getModelLocation(blockToMakeModelFor)))));
     }
 
-    public static void createCubeFromAnimatedTextures(Block blockToMakeModelFor){
+    public static void createCubeFromAnimatedTextures(Block blockToMakeModelFor, String all){
         ModelTemplates.CUBE_ALL.create(blockToMakeModelFor,
                 new TextureMapping()
-                        .put(PARTICLE,new Material(Identifier.fromNamespaceAndPath(
-                                Thingamajigs.MODID,"block/animated/" + BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor).getPath())))
-                        .put(ALL,new Material(Identifier.fromNamespaceAndPath(
-                Thingamajigs.MODID,"block/animated/" + BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor).getPath()))),
+                        .put(PARTICLE,new Material(Identifier.parse(all)))
+                        .put(ALL,new Material(Identifier.parse(all))),
                 blocks.modelOutput);
         blocks.blockStateOutput.accept(MultiVariantGenerator.dispatch(blockToMakeModelFor,
                 variant(plainModel(ModelLocationUtils.getModelLocation(blockToMakeModelFor)))));
@@ -721,7 +717,7 @@ public class Models extends ModelProvider {
                 .with(createBooleanModelDispatch(BlockStateProperties.LIT, on, off)));
     }
 
-    public static void createNeonBlock(Block neonBlock){
+    public static void createNeonBlock(Block neonBlock, String neonOnTexture){
         MultiVariant off = plainVariant(
                 ModelTemplates.CUBE_ALL.create(neonBlock,
                         new TextureMapping()
@@ -732,8 +728,7 @@ public class Models extends ModelProvider {
         MultiVariant on = plainVariant(
                 blocks.createSuffixedVariant(neonBlock,"_on",ModelTemplates.CUBE_ALL,
                         id -> new TextureMapping()
-                                .put(TextureSlot.ALL,new Material(TextureMapping.getBlockTexture(neonBlock)
-                                        .sprite().withPrefix("block/animated/")))));
+                                .put(TextureSlot.ALL,new Material(Identifier.parse(neonOnTexture)))));
         blocks.blockStateOutput.accept(MultiVariantGenerator.dispatch(neonBlock)
                 .with(createBooleanModelDispatch(BlockStateProperties.LIT, on, off)));
     }
@@ -870,9 +865,9 @@ public class Models extends ModelProvider {
         createAnimatedPillar(TBlocks.TECHNO_PILLAR.get(),
                 "thingamajigs:block/animated/techno_pillar_top",
                 "thingamajigs:block/animated/techno_pillar_side");
-        createGlowCubeFromAnimatedTextures(TBlocks.TECHNO_CORE.get());
-        createNeonBlock(TBlocks.NEON_BLOCK.get());
-        createNeonBlock(TBlocks.ALT_NEON_BLOCK.get());
+        createGlowCubeFromAnimatedTextures(TBlocks.TECHNO_CORE.get(),"thingamajigs:block/animated/techno_core");
+        createNeonBlock(TBlocks.NEON_BLOCK.get(),"thingamajigs:block/animated/neon_block");
+        createNeonBlock(TBlocks.ALT_NEON_BLOCK.get(),"thingamajigs:block/animated/alternative_neon_block");
         blockModels.createTrivialCube(TBlocks.GRATE.get());
         blockModels.createTrivialCube(TBlocks.BRICK_SIDEWALK.get());
         blockModels.createTrivialCube(TBlocks.BRICK_SIDEWALK_HB.get());
@@ -886,7 +881,7 @@ public class Models extends ModelProvider {
         createLaneBlock(TBlocks.MANGROVE_LANE.get(),Blocks.MANGROVE_PLANKS);
         createLaneBlock(TBlocks.CHERRY_LANE.get(),Blocks.CHERRY_PLANKS);
         createLaneBlock(TBlocks.PALE_OAK_LANE.get(),Blocks.PALE_OAK_PLANKS);
-        createLaneBlock(TBlocks.BAMBOO_LANE.get(),Blocks.BAMBOO_BLOCK);
+        createLaneBlock(TBlocks.BAMBOO_LANE.get(),Blocks.BAMBOO_PLANKS);
         createLaneBlock(TBlocks.CRIMSON_LANE.get(),Blocks.CRIMSON_PLANKS);
         createLaneBlock(TBlocks.WARPED_LANE.get(),Blocks.WARPED_PLANKS);
         createLaneBlock(TBlocks.RUBBER_LANE.get(),TBlocks.RUBBER_PLANKS.get());

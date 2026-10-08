@@ -27,6 +27,7 @@ import net.rk.thingamajigs.container.TMenu;
 import net.rk.thingamajigs.datagen.*;
 import net.rk.thingamajigs.datagen.world.TWorldGen;
 import net.rk.thingamajigs.entity.TEntity;
+import net.rk.thingamajigs.general.TSoundEvent;
 import net.rk.thingamajigs.item.TItems;
 import net.rk.thingamajigs.network.NetworkHandler;
 import org.slf4j.Logger;
@@ -121,6 +122,7 @@ public class Thingamajigs {
     public Thingamajigs(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.addListener(NetworkHandler::register);
         DATA_COMPONENTS.register(modEventBus);
+        TSoundEvent.SOUND_EVENTS.register(modEventBus);
         TBlockEntity.BLOCK_ENTITIES.register(modEventBus);
         TEntity.ENTITY_TYPES.register(modEventBus);
         TMenu.MENU_TYPES.register(modEventBus);
@@ -147,6 +149,7 @@ public class Thingamajigs {
     @SubscribeEvent
     public static void gatherClientData(GatherDataEvent.Client event){
         if(!FMLEnvironment.isProduction()){
+            event.createProvider(TSound::new);
             event.createProvider(TDataMaps::new);
             event.createProvider(Models::new);
             event.createProvider(Language::new);

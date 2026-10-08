@@ -223,7 +223,7 @@ public class TBlocks {
                     .setId(Thingamajigs.rKeyBlock("alternative_neon_block"))));
     public static final DeferredBlock<Block> GRATE = register("grate",
             properties -> new Grate(BlockBehaviour.Properties.of().isRedstoneConductor(TBlocks::never)
-                    .isSuffocating(TBlocks::never).isViewBlocking(TBlocks::never)
+                    .isSuffocating(TBlocks::never).isViewBlocking(TBlocks::never).noOcclusion()
                     .setId(Thingamajigs.rKeyBlock("grate"))));
     public static final DeferredBlock<Block> BRICK_SIDEWALK = register("brick_sidewalk",
             properties -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).strength(1f)
@@ -269,7 +269,7 @@ public class TBlocks {
                     .setId(Thingamajigs.rKeyBlock("mangrove_lane"))));
     public static final DeferredBlock<Block> CHERRY_LANE = register("cherry_lane",
             properties -> new LaneBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.TERRACOTTA_PINK).sound(SoundType.WOOD).ignitedByLava()
+                    .mapColor(MapColor.TERRACOTTA_PINK).sound(SoundType.CHERRY_WOOD).ignitedByLava()
                     .setId(Thingamajigs.rKeyBlock("cherry_lane"))));
     public static final DeferredBlock<Block> PALE_OAK_LANE = register("pale_oak_lane",
             properties -> new LaneBlock(BlockBehaviour.Properties.of()
@@ -277,19 +277,19 @@ public class TBlocks {
                     .setId(Thingamajigs.rKeyBlock("pale_oak_lane"))));
     public static final DeferredBlock<Block> BAMBOO_LANE = register("bamboo_lane",
             properties -> new LaneBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.TERRACOTTA_YELLOW).sound(SoundType.WOOD).ignitedByLava()
+                    .mapColor(MapColor.TERRACOTTA_YELLOW).sound(SoundType.BAMBOO_WOOD).ignitedByLava()
                     .setId(Thingamajigs.rKeyBlock("bamboo_lane"))));
     public static final DeferredBlock<Block> CRIMSON_LANE = register("crimson_lane",
             properties -> new LaneBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.CRIMSON_NYLIUM).sound(SoundType.NYLIUM)
+                    .mapColor(MapColor.CRIMSON_NYLIUM).sound(SoundType.NETHER_WOOD)
                     .setId(Thingamajigs.rKeyBlock("crimson_lane"))));
     public static final DeferredBlock<Block> WARPED_LANE = register("warped_lane",
             properties -> new LaneBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.WARPED_NYLIUM).sound(SoundType.NYLIUM)
+                    .mapColor(MapColor.WARPED_NYLIUM).sound(SoundType.NETHER_WOOD)
                     .setId(Thingamajigs.rKeyBlock("warped_lane"))));
     public static final DeferredBlock<Block> RUBBER_LANE = register("rubber_lane",
             properties -> new LaneBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.TERRACOTTA_WHITE).sound(SoundType.WOOD).ignitedByLava()
+                    .mapColor(MapColor.TERRACOTTA_WHITE).sound(SoundType.BAMBOO_WOOD).ignitedByLava()
                     .setId(Thingamajigs.rKeyBlock("rubber_lane"))));
 
 
@@ -501,7 +501,7 @@ public class TBlocks {
      */
     // decorations
 
-    public static final DeferredBlock<Block> LASER_LIGHT = register("laser_light",
+    public static final DeferredBlock<Block> LASER_LIGHT = registerWithDesc("laser_light",
             properties -> new LaserLight(BlockBehaviour.Properties.of()
                     .setId(Thingamajigs.rKeyBlock("laser_light"))));
 
