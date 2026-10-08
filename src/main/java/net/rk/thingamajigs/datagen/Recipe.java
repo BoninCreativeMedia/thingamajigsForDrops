@@ -270,6 +270,7 @@ public class Recipe extends RecipeProvider {
     }
 
     public void generateComponents(){
+        // thingamajig glob
         SimpleCookingRecipeBuilder.smelting(Ingredient.of(TItems.THINGAMAJIG),
                 RecipeCategory.MISC, CookingBookCategory.BLOCKS,
                 TItems.THINGAMAJIG_GLOB,0.1F,200)
@@ -277,7 +278,7 @@ public class Recipe extends RecipeProvider {
                 .save(this.output,"thingamajig_glob_from_smelting");
 
         SimpleCookingRecipeBuilder.blasting(Ingredient.of(TItems.THINGAMAJIG),
-                        RecipeCategory.MISC, CookingBookCategory.BLOCKS,
+                        RecipeCategory.MISC, CookingBookCategory.MISC,
                         TItems.THINGAMAJIG_GLOB,0.1F,170)
                 .unlockedBy(getHasName(TItems.THINGAMAJIG),this.has(TItems.THINGAMAJIG))
                 .save(this.output,"thingamajig_glob_from_blasting");
@@ -287,6 +288,31 @@ public class Recipe extends RecipeProvider {
                         TItems.THINGAMAJIG_GLOB,0.1f,320)
                 .unlockedBy(getHasName(TItems.THINGAMAJIG),this.has(TItems.THINGAMAJIG))
                 .save(this.output,"thingamajig_glob_from_campfire_cooking");
+        // rubber
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(TItems.TREE_RESIN),
+                        RecipeCategory.MISC, CookingBookCategory.MISC,
+                        TItems.RUBBER,0.1F,400)
+                .unlockedBy(getHasName(TItems.TREE_RESIN),this.has(TItems.TREE_RESIN))
+                .save(this.output,"rubber_from_smelting");
+
+        SimpleCookingRecipeBuilder.blasting(Ingredient.of(TItems.TREE_RESIN),
+                        RecipeCategory.MISC, CookingBookCategory.MISC,
+                        TItems.RUBBER,0.1F,300)
+                .unlockedBy(getHasName(TItems.TREE_RESIN),this.has(TItems.TREE_RESIN))
+                .save(this.output,"rubber_from_blasting");
+
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(TItems.TREE_RESIN),
+                        RecipeCategory.MISC,
+                        TItems.RUBBER,0.1f,500)
+                .unlockedBy(getHasName(TItems.TREE_RESIN),this.has(TItems.TREE_RESIN))
+                .save(this.output,"rubber_from_campfire_cooking");
+        this.shapeless(RecipeCategory.MISC, TItems.RUBBER, 1)
+                .requires(Tag.Item.RESIN_INGREDIENTS)
+                .requires(Items.BLAZE_POWDER)
+                .unlockedBy("has_thingy", this.has(Items.BLAZE_POWDER))
+                .group("crafting_ingredients")
+                .save(this.output,"rubber_from_blazing_resins");
+
 
         this.shapeless(RecipeCategory.MISC, TItems.BASE_COMPONENT, 3)
                 .requires(TItems.THINGAMAJIG)

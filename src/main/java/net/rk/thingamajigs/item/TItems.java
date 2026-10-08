@@ -122,6 +122,10 @@ public class TItems {
             new Item.Properties().setId(Thingamajigs.rKeyItem("tree_resin"))
     )));
 
+    public static final DeferredItem<Item> RUBBER = ITEMS.registerItem("rubber",(properties -> new Item(
+            new Item.Properties().setId(Thingamajigs.rKeyItem("rubber"))
+    )));
+
     // customization tools
     public static final DeferredItem<Item> CUSTOMIZATION_TOOL = ITEMS.register("customization_tool",
             () -> new CustomizationTool(new Item.Properties()

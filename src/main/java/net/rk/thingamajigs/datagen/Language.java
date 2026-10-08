@@ -25,6 +25,93 @@ public class Language extends LanguageProvider {
         add(block.getDescriptionId() + ".desc",desc);
     }
 
+    public void paintings(){
+        // anole
+        add("painting.thingamajigs.anole.author","CMB");
+        add("painting.thingamajigs.anole.title","Anolis sagrei");
+        // blue people
+        add("painting.thingamajigs.blue_people.author","CMB");
+        add("painting.thingamajigs.blue_people.title","A Group Of Blue");
+        // brick figure
+        add("painting.thingamajigs.brick_figure.author","BM & CMB");
+        add("painting.thingamajigs.brick_figure.title","The Brick Figure");
+        // colors
+        add("painting.thingamajigs.colors.author","CMB");
+        add("painting.thingamajigs.colors.title","Colour Colors");
+        // crossing
+        add("painting.thingamajigs.crossing.author","CMB");
+        add("painting.thingamajigs.crossing.title","Railroadways Crossing");
+        // a farm painting
+        add("painting.thingamajigs.farm.author","Unknown");
+        add("painting.thingamajigs.farm.title","Ye Olde Farm");
+        // finale world
+        add("painting.thingamajigs.finale_world.author","CMB");
+        add("painting.thingamajigs.finale_world.title","The Final Frontier");
+        // a pile on fire
+        add("painting.thingamajigs.fire_pile.author","CMB");
+        add("painting.thingamajigs.fire_pile.title","A Pile On Fire");
+        // flame bomber
+        add("painting.thingamajigs.flame_bomber.author","CMB");
+        add("painting.thingamajigs.flame_bomber.title","Island Destroyer");
+        // historical place
+        add("painting.thingamajigs.history_center.author","CMB");
+        add("painting.thingamajigs.history_center.title","Historical Collection Place");
+        // ice out of bounds
+        add("painting.thingamajigs.icy_physics.author","CMB");
+        add("painting.thingamajigs.icy_physics.title","Camera Out Of Ice");
+        // isles
+        add("painting.thingamajigs.island.author","CMB");
+        add("painting.thingamajigs.island.title","Isles Map");
+        // legacy mod version
+        add("painting.thingamajigs.legacy.author","CMB");
+        add("painting.thingamajigs.legacy.title","Classic Thingamajigs");
+        // lilies
+        add("painting.thingamajigs.lilies.author","CMB");
+        add("painting.thingamajigs.lilies.title","Water Lilies");
+        // a quite lovely world
+        add("painting.thingamajigs.lovely.author","CMB");
+        add("painting.thingamajigs.lovely.title","Quite A Lovely World");
+        // the mansion
+        add("painting.thingamajigs.mansion.author","CMB");
+        add("painting.thingamajigs.mansion.title","The Mansion");
+        // mysterious realm of strange and bizarre things
+        add("painting.thingamajigs.mysterious.author","CMB");
+        add("painting.thingamajigs.mysterious.title","A Rather Mysterious Zone");
+        // oppose the twin of darkness
+        add("painting.thingamajigs.oppose.author","CMB");
+        add("painting.thingamajigs.oppose.title","Oppose The Threat And Accept The Aid");
+        // portable light on door
+        add("painting.thingamajigs.portable_light_switch.author","CMB");
+        add("painting.thingamajigs.portable_light_switch.title","The Quirky Yet Handy Light");
+        // railroad cabinet
+        add("painting.thingamajigs.railroad_cabinet.author","CMB");
+        add("painting.thingamajigs.railroad_cabinet.title","Cabinet Of Many Uses");
+        // seasonings greetings
+        add("painting.thingamajigs.seasonings_greetings.author","CMB");
+        add("painting.thingamajigs.seasonings_greetings.title","Seasonings Greetings");
+        // a field with a sign in it
+        add("painting.thingamajigs.sign_field.author","CMB");
+        add("painting.thingamajigs.sign_field.title","The Sign In The Field");
+        // legendary speedy the cat
+        add("painting.thingamajigs.speedy_cat.author","CMB");
+        add("painting.thingamajigs.speedy_cat.title","The Shy But Fast One");
+        // test card
+        add("painting.thingamajigs.test_card_parody.author","CMB");
+        add("painting.thingamajigs.test_card_parody.title","Famous Test Pattern Parody");
+        // characters
+        add("painting.thingamajigs.the_chars.author","CMB");
+        add("painting.thingamajigs.the_chars.title","Abstract Characters");
+        // players of the game
+        add("painting.thingamajigs.the_players.author","BM & CMB");
+        add("painting.thingamajigs.the_players.title","Players Ready To Play");
+        // turtle
+        add("painting.thingamajigs.turtle.author","CMB");
+        add("painting.thingamajigs.turtle.title","Turtle In The Tallgrass");
+        // vulture
+        add("painting.thingamajigs.vulture.author","BM & CMB");
+        add("painting.thingamajigs.vulture.title","Menacing Stare");
+    }
+
     public void soundSubtitles(){
         add("thingamajigs.subtitle.horn","Alarm blares");
         add("thingamajigs.subtitle.code","Alarm rhythmically beeps");
@@ -66,6 +153,7 @@ public class Language extends LanguageProvider {
     @Override
     protected void addTranslations() {
         soundSubtitles();
+        paintings();
         // menus and containers
         add("itemGroup.thingamajigs.decorations","Thingamajigs");
         add("screen.thingamajigs.laser_light.title","Laser Light");
@@ -219,6 +307,7 @@ public class Language extends LanguageProvider {
         add(TItems.RENDERING_TOOL.get(),"Rendering Tool");
         add(TItems.RANDOMIZE_AND_RESET_TOOL.get(),"Randomize Tool");
         add(TItems.TREE_RESIN.get(),"Tree Resin");
+        add(TItems.RUBBER.get(),"Rubber");
         add(TItems.APPLIANCE_COMPONENT.get(),"Appliance Component");
         add(TItems.ARCADE_COMPONENT.get(),"Arcade Component");
         add(TItems.BASE_COMPONENT.get(),"Base Component");

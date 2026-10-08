@@ -26,7 +26,7 @@ import net.rk.thingamajigs.block.TBlocks;
 import net.rk.thingamajigs.blockentity.TBlockEntity;
 import net.rk.thingamajigs.container.TMenu;
 import net.rk.thingamajigs.datagen.*;
-import net.rk.thingamajigs.datagen.world.TWorldGen;
+import net.rk.thingamajigs.datagen.TDatapackGen;
 import net.rk.thingamajigs.entity.TEntity;
 import net.rk.thingamajigs.general.TSoundEvent;
 import net.rk.thingamajigs.item.TItems;
@@ -169,8 +169,8 @@ public class Thingamajigs {
             event.createProvider(EntityTag::new);
             event.createProvider(BiomeTag::new);
             event.createProvider(Recipe.RecipeRunner::new);
-            event.createDatapackRegistryObjects(TWorldGen.BUILDER);
-            event.createDatapackRegistryObjects(TPaintings.BUILDER);
+            event.createDatapackRegistryObjects(TDatapackGen.BUILDER,Set.of(Thingamajigs.MODID));
+            event.createProvider(PaintingTag::new);
         }
     }
 }

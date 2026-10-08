@@ -68,6 +68,8 @@ public class BlockTag extends BlockTagsProvider {
         tag(BlockTags.LOGS)
                 .add(TBlocks.RUBBER_LOG.getKey())
                 .add(TBlocks.STRIPPED_RUBBER_LOG.getKey())
+                .add(TBlocks.RUBBER_WOOD.getKey())
+                .add(TBlocks.STRIPPED_RUBBER_WOOD.getKey())
         ;
         tag(BlockTags.OVERWORLD_NATURAL_LOGS)
                 .add(TBlocks.RUBBER_LOG.getKey())

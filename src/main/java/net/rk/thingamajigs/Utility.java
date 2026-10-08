@@ -17,7 +17,7 @@ public class Utility{
      * @return The hex-to-integer converted decimal color
      */
     public static int getCMBAuthorColor(){
-        return hexToInt(cmbAuthorColor);
+        return (int)hexToInt(cmbAuthorColor);
     }
 
     /**
@@ -25,7 +25,7 @@ public class Utility{
      * @return The hex-to-integer converted decimal color
      */
     public static int getBMAuthorColor(){
-        return hexToInt(bmAuthorColor);
+        return (int)hexToInt(bmAuthorColor);
     }
 
     public static int hexToInt(String hex){

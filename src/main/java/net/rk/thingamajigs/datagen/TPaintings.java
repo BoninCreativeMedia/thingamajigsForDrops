@@ -47,7 +47,35 @@ public class TPaintings {
 
 
     public static void bootstrap(BootstrapContext<PaintingVariant> context){
+
+        register(context,FARM,16,16, Utility.getCMBAuthorColor());
+        register(context,FIRE_PILE,16,16, Utility.getCMBAuthorColor());
+        register(context,LILIES,16,16, Utility.getCMBAuthorColor());
+        register(context,PORTABLE_LIGHT_SWITCH,16,16, Utility.getCMBAuthorColor());
+        register(context,RAILROAD_CABINET,16,16, Utility.getCMBAuthorColor());
         register(context,ANOLE,64,64, Utility.getCMBAuthorColor());
+        register(context,TURTLE,64,64, Utility.getCMBAuthorColor());
+        register(context,TEST_CARD_PARODY,32,32, Utility.getCMBAuthorColor());
+        register(context,LEGACY,32,32, Utility.getCMBAuthorColor());
+        register(context,COLORS,16,32, Utility.getCMBAuthorColor());
+        register(context,MYSTERIOUS,64,48, Utility.getCMBAuthorColor());
+        register(context,FLAME_BOMBER,32,32, Utility.getCMBAuthorColor());
+        register(context,HISTORY_CENTER,64,64, Utility.getCMBAuthorColor());
+        register(context,THE_PLAYERS,64,32, Utility.getBMAuthorColor());
+        register(context,BRICK_FIGURE,64,64, Utility.getBMAuthorColor());
+        register(context,FINALE_WORLD,64,48, Utility.getCMBAuthorColor());
+        register(context,SIGN_FIELD,64,64, Utility.getCMBAuthorColor());
+        register(context,ISLAND,64,64, Utility.getCMBAuthorColor());
+        register(context,BLUE_PEOPLE,64,32, Utility.getCMBAuthorColor());
+        register(context,SEASONINGS_GREETINGS,64,64, Utility.getCMBAuthorColor());
+        register(context,OPPOSE,64,64, Utility.getCMBAuthorColor());
+        register(context,ICY_PHYSICS,32,16, Utility.getCMBAuthorColor());
+        register(context,SPEEDY_CAT,64,32, Utility.getCMBAuthorColor());
+        register(context,VULTURE,32,16, Utility.getBMAuthorColor());
+        register(context,THE_CHARS,32,16, Utility.getCMBAuthorColor());
+        register(context,CROSSING,16,32, Utility.getCMBAuthorColor());
+        register(context,LOVELY,32,16, Utility.getCMBAuthorColor());
+        register(context,MANSION,80,64, Utility.getCMBAuthorColor());
     }
 
     public static void register(BootstrapContext<PaintingVariant> context, ResourceKey<PaintingVariant> id, int width, int height, int authorColor) {
