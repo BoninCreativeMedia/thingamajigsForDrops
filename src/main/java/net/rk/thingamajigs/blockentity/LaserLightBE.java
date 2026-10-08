@@ -68,7 +68,7 @@ public class LaserLightBE extends BlockEntity implements MenuProvider {
         output.putFloat("vert_osc",verticalOscillation);
         output.putFloat("horz_osc_multi",horizontalOscillationMultiplier);
         output.putFloat("vert_osc_multi",verticalOscillationMultiplier);
-        output.putFloat("scale",scale);
+        output.putFloat("scale",Mth.clamp(scale,0.01f,32.0f));
     }
 
     @Override
@@ -83,7 +83,7 @@ public class LaserLightBE extends BlockEntity implements MenuProvider {
         verticalOscillation = input.getFloatOr("vert_osc", 0.0f);
         horizontalOscillationMultiplier = input.getFloatOr("horz_osc_multi", 0.0f);
         verticalOscillationMultiplier = input.getFloatOr("vert_osc_multi", 0.0f);
-        scale = input.getFloatOr("scale",0.25f);
+        scale = Mth.clamp(input.getFloatOr("scale",0.25f),0.01f,32.0f);
     }
 
     @Override

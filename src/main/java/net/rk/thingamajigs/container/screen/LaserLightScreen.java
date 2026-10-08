@@ -113,7 +113,7 @@ public class LaserLightScreen extends AbstractContainerScreen<LaserLightMenu> {
                     menu.laserLight.verticalOscillation,
                     menu.laserLight.verticalOscillationMultiplier,
                     menu.laserLight.movementUpdateInterval,
-                    menu.laserLight.scale - (isShiftPressed ? 1.0f : 0.5f),
+                    menu.laserLight.scale - (isShiftPressed ? 0.5f : 0.01f),
                     menu.customColorSetting,
                     menu.laserLight.height,
                     menu.translucentSetting
@@ -128,7 +128,7 @@ public class LaserLightScreen extends AbstractContainerScreen<LaserLightMenu> {
                     menu.laserLight.verticalOscillation,
                     menu.laserLight.verticalOscillationMultiplier,
                     menu.laserLight.movementUpdateInterval,
-                    menu.laserLight.scale + (isShiftPressed ? 1.0f : 0.5f),
+                    menu.laserLight.scale + (isShiftPressed ? 0.5f : 0.01f),
                     menu.customColorSetting,
                     menu.laserLight.height,
                     menu.translucentSetting
@@ -441,7 +441,7 @@ public class LaserLightScreen extends AbstractContainerScreen<LaserLightMenu> {
                     DyeColor.WHITE.getTextureDiffuseColor(), false);
             // text scaling
             graphics.pose().pushMatrix();
-            graphics.pose().scale(0.75f);
+            graphics.pose().scale(0.7f);
             // oscillations label
             graphics.text(this.font,
                     Component.translatable("label.screen.thingamajigs.laser_light.oscillations",
@@ -449,14 +449,14 @@ public class LaserLightScreen extends AbstractContainerScreen<LaserLightMenu> {
                             String.valueOf(this.menu.laserLight.horizontalOscillationMultiplier),
                             String.valueOf(this.menu.laserLight.verticalOscillation),
                             String.valueOf(this.menu.laserLight.verticalOscillationMultiplier)),
-                    this.titleLabelX + 195, this.titleLabelY + 210,
+                    this.titleLabelX + 200, this.titleLabelY + 220,
                     DyeColor.WHITE.getTextureDiffuseColor(), false);
             // height and scale label
             graphics.text(this.font,
                     Component.translatable("label.screen.thingamajigs.laser_light.height_scale",
                             String.valueOf(this.menu.laserLight.height),
                             String.valueOf(this.menu.laserLight.scale)),
-                    this.titleLabelX + 195, this.titleLabelY + 210,
+                    this.titleLabelX + 200, this.titleLabelY + 230,
                     DyeColor.WHITE.getTextureDiffuseColor(), false);
             graphics.pose().popMatrix();
         }

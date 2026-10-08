@@ -26,6 +26,7 @@ public class UpdateLaserLightBEPacket {
                     laserLight.verticalOscillation = payload.vOsc();
                     laserLight.verticalOscillationMultiplier = payload.vOscM();
                     laserLight.height = payload.height();
+                    laserLight.scale = payload.scale();
                     laserLight.movementUpdateInterval = payload.movementInterval();
                     laserLight.translucent = payload.translucent();
                     laserLight.customColor = payload.customColor();

@@ -114,6 +114,14 @@ public class Recipe extends RecipeProvider {
         chair(Items.STICK,Items.IRON_INGOT,TBlocks.IRON_CHAIR.asItem());
         table(Items.STONE_SLAB,Items.STONE,TBlocks.STONE_TABLE.asItem());
         // decorations
+        shapeless(RecipeCategory.MISC,TBlocks.LASER_LIGHT.asItem(),1)
+                .requires(Items.DROPPER)
+                .requires(Tags.Items.GLASS_BLOCKS)
+                .requires(ItemTags.DYES)
+                .requires(TItems.MISC_COMPONENT)
+                .group("dynamic_decoration")
+                .unlockedBy(Utility.HAS_ITEM,has(TItems.MISC_COMPONENT))
+                .save(output);
         shapeless(RecipeCategory.MISC,TBlocks.HOSPITAL_BED.asItem(),1)
                 .requires(Items.BED.cyan())
                 .requires(Items.DYE.lightBlue())
