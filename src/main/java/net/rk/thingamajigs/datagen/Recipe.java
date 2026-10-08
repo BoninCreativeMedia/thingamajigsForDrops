@@ -2,6 +2,8 @@ package net.rk.thingamajigs.datagen;
 
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
 import net.minecraft.tags.ItemTags;
@@ -25,11 +27,10 @@ import net.rk.thingamajigs.item.TItems;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
 
 public class Recipe extends RecipeProvider {
-    public Recipe(HolderLookup.Provider registries, RecipeOutput output) {
-        super(registries, output);
-    }
+    public Recipe(HolderLookup.Provider registries, RecipeOutput output){super(registries, output);}
 
     @Override
     public void buildRecipes() {
@@ -189,6 +190,8 @@ public class Recipe extends RecipeProvider {
                 .unlockedBy(Utility.HAS_ITEM,has(TItems.COMPUTER_COMPONENT))
                 .group("computers")
                 .save(output);
+
+
     }
 
     public void glowBlock(Item outputItem, Item glowingItem, Item dyeColor){
@@ -490,7 +493,6 @@ public class Recipe extends RecipeProvider {
     }
 
     public static class RecipeRunner extends RecipeProvider.Runner {
-        // Get the parameters from the `GatherDataEvent`s.
         public RecipeRunner(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
             super(output, lookupProvider);
         }

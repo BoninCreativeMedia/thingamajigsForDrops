@@ -10,6 +10,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.decoration.painting.PaintingVariant;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityTypes;
@@ -90,9 +91,14 @@ public class Thingamajigs {
     public static ResourceKey<Item> rKeyItem(String name){
         return ResourceKey.create(Registries.ITEM, id(name));
     }
-    public static ResourceKey<EntityType<?>> rKeyEntityType(String name){
-        return ResourceKey.create(Registries.ENTITY_TYPE, id(name));
-    }
+    public static ResourceKey<EntityType<?>> rKeyEntityType(String name){return ResourceKey.create(Registries.ENTITY_TYPE, id(name));}
+
+    /**
+     * Create a ResourceKey for a PaintingVariant for use in Thingamajigs and return it
+     * @param name The name of the painting variant (which should match the texture name)
+     * @return The created ResourceKey
+     */
+    public static ResourceKey<PaintingVariant> rKeyPaintingVariant(String name){return ResourceKey.create(Registries.PAINTING_VARIANT,id(name));}
     public static Identifier id(String idName){
         return Identifier.fromNamespaceAndPath(MODID,idName);
     }
@@ -164,6 +170,7 @@ public class Thingamajigs {
             event.createProvider(BiomeTag::new);
             event.createProvider(Recipe.RecipeRunner::new);
             event.createDatapackRegistryObjects(TWorldGen.BUILDER);
+            event.createDatapackRegistryObjects(TPaintings.BUILDER);
         }
     }
 }
