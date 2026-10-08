@@ -4,6 +4,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Checkbox;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -43,6 +44,7 @@ public class LaserLightScreen extends AbstractContainerScreen<LaserLightMenu> {
     public GeneralFancyButton incHeight;
 
     boolean translucentModeCopy = false;
+    boolean isShiftPressed = false;
 
     public Checkbox translucentMode = Checkbox.builder(
             Component.translatable("checkbox.thingamajigs.laser_light.translucent_mode_toggle"),this.font)
@@ -77,6 +79,12 @@ public class LaserLightScreen extends AbstractContainerScreen<LaserLightMenu> {
     public static final int verticalOscY = 93;
     public static final int verticalOscMultiY = 116;
 
+    @Override
+    public boolean keyPressed(KeyEvent event) {
+        isShiftPressed = event.hasShiftDown();
+        return super.keyPressed(event);
+    }
+
     public LaserLightScreen(LaserLightMenu menu, Inventory inventory, Component title) {
         super(menu, inventory,Component.translatable("screen.thingamajigs.laser_light.title").withStyle(ChatFormatting.WHITE),320,240);
     }
@@ -105,7 +113,7 @@ public class LaserLightScreen extends AbstractContainerScreen<LaserLightMenu> {
                     menu.laserLight.verticalOscillation,
                     menu.laserLight.verticalOscillationMultiplier,
                     menu.laserLight.movementUpdateInterval,
-                    menu.laserLight.scale - 0.5f,
+                    menu.laserLight.scale - (isShiftPressed ? 1.0f : 0.5f),
                     menu.customColorSetting,
                     menu.laserLight.height,
                     menu.translucentSetting
@@ -120,7 +128,7 @@ public class LaserLightScreen extends AbstractContainerScreen<LaserLightMenu> {
                     menu.laserLight.verticalOscillation,
                     menu.laserLight.verticalOscillationMultiplier,
                     menu.laserLight.movementUpdateInterval,
-                    menu.laserLight.scale + 0.5f,
+                    menu.laserLight.scale + (isShiftPressed ? 1.0f : 0.5f),
                     menu.customColorSetting,
                     menu.laserLight.height,
                     menu.translucentSetting
@@ -166,7 +174,7 @@ public class LaserLightScreen extends AbstractContainerScreen<LaserLightMenu> {
                     menu.laserLight.horizontalOscillationMultiplier,
                     menu.laserLight.verticalOscillation,
                     menu.laserLight.verticalOscillationMultiplier,
-                    menu.laserLight.movementUpdateInterval - 1.0f,
+                    menu.laserLight.movementUpdateInterval - (isShiftPressed ? 5.0f : 1.0f),
                     menu.laserLight.scale,
                     menu.customColorSetting,
                     menu.laserLight.height,
@@ -181,7 +189,7 @@ public class LaserLightScreen extends AbstractContainerScreen<LaserLightMenu> {
                     menu.laserLight.horizontalOscillationMultiplier,
                     menu.laserLight.verticalOscillation,
                     menu.laserLight.verticalOscillationMultiplier,
-                    menu.laserLight.movementUpdateInterval + 1.0f,
+                    menu.laserLight.movementUpdateInterval + (isShiftPressed ? 5.0f : 1.0f),
                     menu.laserLight.scale,
                     menu.customColorSetting,
                     menu.laserLight.height,
@@ -412,16 +420,46 @@ public class LaserLightScreen extends AbstractContainerScreen<LaserLightMenu> {
     @Override
     public void extractLabels(GuiGraphicsExtractor graphics, int xm, int ym) {
         graphics.text(this.font, this.title, this.titleLabelX, this.titleLabelY, -12566464, false);
+        // color label
         graphics.text(this.font,
                 Component.translatable("label.screen.thingamajigs.laser_light.color",
                         String.valueOf(this.menu.customColorSetting)),
                 this.titleLabelX + 170, this.titleLabelY + 120,
                 DyeColor.WHITE.getTextureDiffuseColor(), false);
+        // translucent label
         graphics.text(this.font,
                 Component.translatable("label.screen.thingamajigs.laser_light.translucent",
                         String.valueOf(this.menu.translucentSetting)),
-                this.titleLabelX + 170, this.titleLabelY + 142,
+                this.titleLabelX + 170, this.titleLabelY + 130,
                 DyeColor.WHITE.getTextureDiffuseColor(), false);
+        if(this.menu.laserLight != null){
+            // interval label
+            graphics.text(this.font,
+                    Component.translatable("label.screen.thingamajigs.laser_light.interval",
+                            String.valueOf(this.menu.laserLight.movementUpdateInterval)),
+                    this.titleLabelX + 170, this.titleLabelY + 140,
+                    DyeColor.WHITE.getTextureDiffuseColor(), false);
+            // text scaling
+            graphics.pose().pushMatrix();
+            graphics.pose().scale(0.75f);
+            // oscillations label
+            graphics.text(this.font,
+                    Component.translatable("label.screen.thingamajigs.laser_light.oscillations",
+                            String.valueOf(this.menu.laserLight.horizontalOscillation),
+                            String.valueOf(this.menu.laserLight.horizontalOscillationMultiplier),
+                            String.valueOf(this.menu.laserLight.verticalOscillation),
+                            String.valueOf(this.menu.laserLight.verticalOscillationMultiplier)),
+                    this.titleLabelX + 195, this.titleLabelY + 210,
+                    DyeColor.WHITE.getTextureDiffuseColor(), false);
+            // height and scale label
+            graphics.text(this.font,
+                    Component.translatable("label.screen.thingamajigs.laser_light.height_scale",
+                            String.valueOf(this.menu.laserLight.height),
+                            String.valueOf(this.menu.laserLight.scale)),
+                    this.titleLabelX + 195, this.titleLabelY + 210,
+                    DyeColor.WHITE.getTextureDiffuseColor(), false);
+            graphics.pose().popMatrix();
+        }
     }
 
     @Override

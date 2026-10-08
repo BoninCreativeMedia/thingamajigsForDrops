@@ -32,8 +32,11 @@ public class Language extends LanguageProvider {
         add("screen.thingamajigs.laser_light.title","Laser Light");
         add("button.thingamajigs.general.update","Update");
 
-        add("label.screen.thingamajigs.laser_light.color","Color %s");
-        add("label.screen.thingamajigs.laser_light.translucent","Translucent %s");
+        add("label.screen.thingamajigs.laser_light.color","Color: %s");
+        add("label.screen.thingamajigs.laser_light.translucent","Translucent: %s");
+        add("label.screen.thingamajigs.laser_light.interval","Interval: %s");
+        add("label.screen.thingamajigs.laser_light.oscillations","hOsc: %s hOscM: %s vOsc: %s vOscM: %s");
+        add("label.screen.thingamajigs.laser_light.height_scale","Height: %s Scale: %s");
         add("checkbox.thingamajigs.laser_light.translucent_mode_toggle","Translucent");
 
         add("button.thingamajigs.laser_light.dec_hosc","< H-Osc");
