@@ -132,6 +132,8 @@ public class Thingamajigs {
                 Identifier.parse("thingamajigs:holiday_wreath"));
         TItems.ITEMS.addAlias(Identifier.parse("thingamajigs:christmas_wreath"),
                 Identifier.parse("thingamajigs:holiday_wreath"));
+        TBlocks.BLOCKS.addAlias(Identifier.parse("thingamajigs:minigolf_grass_block"),
+                Identifier.parse("thingamajigs:minigolf_grass"));
         TItems.ITEMS.register(modEventBus);
     }
 

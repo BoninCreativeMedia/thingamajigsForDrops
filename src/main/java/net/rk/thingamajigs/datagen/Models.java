@@ -14,14 +14,12 @@ import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.data.BlockFamily;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.CeilingHangingSignBlock;
 import net.minecraft.world.level.block.WallTorchBlock;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -29,6 +27,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.rk.thingamajigs.Thingamajigs;
 import net.rk.thingamajigs.block.TBlocks;
 import net.rk.thingamajigs.block.custom.GlowBlock;
+import net.rk.thingamajigs.block.custom.LaneBlock;
 import net.rk.thingamajigs.block.custom.TableBlock;
 import net.rk.thingamajigs.block.custom.ThingamajigsDecorativeBlock;
 import net.rk.thingamajigs.item.TItems;
@@ -59,6 +58,14 @@ public class Models extends ModelProvider {
     public static TextureSlot BASE = TextureSlot.create("base");
     public static TextureSlot SIDE = TextureSlot.create("side");
     public static TextureSlot METAL = TextureSlot.create("metal");
+    public static TextureSlot LANE = TextureSlot.create("lane");
+
+    public static ModelTemplate LANE_BLOCK = new ModelTemplate(
+            Optional.of(Identifier.parse("thingamajigs:bases/base_lane")),
+            Optional.empty(),
+            LANE,
+            SIDE
+    );
 
     public static ModelTemplate STANDING_TORCH = new ModelTemplate(
             Optional.of(Identifier.parse("thingamajigs:bases/base_standing_torch")),
@@ -142,6 +149,21 @@ public class Models extends ModelProvider {
             Optional.of(Identifier.parse("thingamajigs:standalone/tube_man_components/tube_man_deco")),
             Optional.empty(),
             PARTICLE
+    );
+
+    public static ModelTemplate VERTICAL_ALL_SIDES = new ModelTemplate(
+            Optional.of(Identifier.withDefaultNamespace("block/orientable_vertical")),
+            Optional.empty(),
+            TextureSlot.FRONT,
+            SIDE
+    );
+
+    public static ModelTemplate HORIZONTAL_FRONT_TOP_ALL_SIDES = new ModelTemplate(
+            Optional.of(Identifier.withDefaultNamespace("block/orientable")),
+            Optional.empty(),
+            TextureSlot.FRONT,
+            SIDE,
+            TextureSlot.TOP
     );
 
     public static Material getBlockTextureWithCustomPrefixBelowBlock(Block block, String customPrefixBelowBlock) {
@@ -571,6 +593,166 @@ public class Models extends ModelProvider {
         blocks.registerSimpleFlatItemModel(hangingSign.asItem());
     }
 
+    public static void createMetalEncasedBlockAnimated(Block metalEncasedBlock){
+        HORIZONTAL_FRONT_TOP_ALL_SIDES.create(metalEncasedBlock,
+                new TextureMapping()
+                        .put(SIDE,new Material(TextureMapping.getBlockTexture(Blocks.BLAST_FURNACE).sprite().withSuffix("_side")))
+                        .put(TextureSlot.FRONT,new Material(BuiltInRegistries.BLOCK.getKey(metalEncasedBlock).withPrefix("block/animated/")))
+                        .put(TextureSlot.TOP,new Material(TextureMapping.getBlockTexture(Blocks.BLAST_FURNACE).sprite().withSuffix("_top"))),
+                blocks.modelOutput);
+
+        MultiVariant casedVariant = BlockModelGenerators.plainVariant(ModelLocationUtils.getModelLocation(metalEncasedBlock));
+        blocks.blockStateOutput.accept(MultiVariantGenerator.dispatch(metalEncasedBlock,casedVariant).with(
+                        PropertyDispatch.modify(BlockStateProperties.HORIZONTAL_FACING)
+                                .select(Direction.EAST, Y_ROT_90)
+                                .select(Direction.SOUTH, Y_ROT_180)
+                                .select(Direction.WEST, Y_ROT_270)
+                                .select(Direction.NORTH, NOP)));
+    }
+
+    public static void createMetalEncasedBlock(Block metalEncasedBlock){
+        HORIZONTAL_FRONT_TOP_ALL_SIDES.create(metalEncasedBlock,
+                new TextureMapping()
+                        .put(SIDE,new Material(TextureMapping.getBlockTexture(Blocks.BLAST_FURNACE).sprite().withSuffix("_side")))
+                        .put(TextureSlot.FRONT,new Material(BuiltInRegistries.BLOCK.getKey(metalEncasedBlock).withPrefix("block/")))
+                        .put(TextureSlot.TOP,new Material(TextureMapping.getBlockTexture(Blocks.BLAST_FURNACE).sprite().withSuffix("_top"))),
+                blocks.modelOutput);
+
+        MultiVariant casedVariant = BlockModelGenerators.plainVariant(ModelLocationUtils.getModelLocation(metalEncasedBlock));
+        blocks.blockStateOutput.accept(MultiVariantGenerator.dispatch(metalEncasedBlock,casedVariant).with(
+                PropertyDispatch.modify(BlockStateProperties.HORIZONTAL_FACING)
+                        .select(Direction.EAST, Y_ROT_90)
+                        .select(Direction.SOUTH, Y_ROT_180)
+                        .select(Direction.WEST, Y_ROT_270)
+                        .select(Direction.NORTH, NOP)));
+    }
+
+    public static void createUpFacingBlock(Block blockToMakeModelFor, Material top, Material all){
+        VERTICAL_ALL_SIDES.create(blockToMakeModelFor,
+                new TextureMapping()
+                        .put(SIDE,all)
+                        .put(TextureSlot.FRONT,top),
+                blocks.modelOutput);
+        MultiVariant variant = BlockModelGenerators.plainVariant(ModelLocationUtils.getModelLocation(blockToMakeModelFor));
+        blocks.blockStateOutput.accept(MultiVariantGenerator.dispatch(blockToMakeModelFor,variant));
+    }
+
+    public static void createPillar(Block blockToMakeModelFor){
+        MultiVariant verticalModel = BlockModelGenerators.plainVariant(
+                TexturedModel.COLUMN.create(blockToMakeModelFor, blocks.modelOutput));
+        MultiVariant horizontalModel = BlockModelGenerators.plainVariant(
+                TexturedModel.COLUMN_HORIZONTAL.create(blockToMakeModelFor,blocks.modelOutput)
+        );
+        blocks.blockStateOutput
+                .accept(BlockModelGenerators.createRotatedPillarWithHorizontalVariant(blockToMakeModelFor, verticalModel, horizontalModel));
+    }
+
+    public static void createAnimatedPillar(Block blockToMakeModelFor, String top, String side){
+        TextureMapping column = new TextureMapping()
+                .put(TextureSlot.END,
+                        new Material(Identifier.parse(top)))
+                .put(TextureSlot.SIDE,
+                        new Material(Identifier.parse(side)));
+
+        ModelTemplate COLUMN_ANIMATED = new ModelTemplate(
+                Optional.of(Identifier.withDefaultNamespace("block/cube_column")),
+                Optional.empty(),
+                TextureSlot.END,
+                TextureSlot.SIDE
+        );
+        ModelTemplate COLUMN_HORIZONTAL_ANIMATED = new ModelTemplate(
+                Optional.of(Identifier.withDefaultNamespace("block/cube_column_horizontal")),
+                Optional.empty(),
+                TextureSlot.END,
+                TextureSlot.SIDE
+        );
+
+        MultiVariant verticalModel = BlockModelGenerators.plainVariant(
+                COLUMN_ANIMATED.create(blockToMakeModelFor,column,blocks.modelOutput));
+        MultiVariant horizontalModel = BlockModelGenerators.plainVariant(blocks.createSuffixedVariant(blockToMakeModelFor,"_horizontal",
+                COLUMN_HORIZONTAL_ANIMATED,id -> column));
+        blocks.blockStateOutput
+                .accept(BlockModelGenerators.createRotatedPillarWithHorizontalVariant(blockToMakeModelFor, verticalModel, horizontalModel));
+    }
+
+    public static void createGlowCubeFromAnimatedTextures(Block blockToMakeModelFor){
+        GLOW_BLOCK.create(blockToMakeModelFor,
+                new TextureMapping()
+                        .put(PARTICLE,new Material(Identifier.fromNamespaceAndPath(
+                                Thingamajigs.MODID,"block/animated/" + BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor).getPath())))
+                        .put(ALL,new Material(Identifier.fromNamespaceAndPath(
+                                Thingamajigs.MODID,"block/animated/" + BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor).getPath()))),
+                blocks.modelOutput);
+        blocks.blockStateOutput.accept(MultiVariantGenerator.dispatch(blockToMakeModelFor,
+                variant(plainModel(ModelLocationUtils.getModelLocation(blockToMakeModelFor)))));
+    }
+
+    public static void createCubeFromAnimatedTextures(Block blockToMakeModelFor){
+        ModelTemplates.CUBE_ALL.create(blockToMakeModelFor,
+                new TextureMapping()
+                        .put(PARTICLE,new Material(Identifier.fromNamespaceAndPath(
+                                Thingamajigs.MODID,"block/animated/" + BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor).getPath())))
+                        .put(ALL,new Material(Identifier.fromNamespaceAndPath(
+                Thingamajigs.MODID,"block/animated/" + BuiltInRegistries.BLOCK.getKey(blockToMakeModelFor).getPath()))),
+                blocks.modelOutput);
+        blocks.blockStateOutput.accept(MultiVariantGenerator.dispatch(blockToMakeModelFor,
+                variant(plainModel(ModelLocationUtils.getModelLocation(blockToMakeModelFor)))));
+    }
+
+    public static void createLitBlock(Block blockToMakeModelFor){
+        MultiVariant off = plainVariant(TexturedModel.CUBE.create(blockToMakeModelFor, blocks.modelOutput));
+        MultiVariant on = plainVariant(blocks.createSuffixedVariant(blockToMakeModelFor, "_on",
+                ModelTemplates.CUBE_ALL, TextureMapping::cube));
+        blocks.blockStateOutput.accept(MultiVariantGenerator.dispatch(blockToMakeModelFor)
+                .with(createBooleanModelDispatch(BlockStateProperties.LIT, on, off)));
+    }
+
+    public static void createLitBlockFromAnimatedTextures(Block blockToMakeModelFor){
+        MultiVariant off = plainVariant(TexturedModel.CUBE.create(blockToMakeModelFor, blocks.modelOutput));
+
+        MultiVariant on = plainVariant(
+                ModelTemplates.CUBE_ALL.create(blockToMakeModelFor,
+                        new TextureMapping()
+                                .put(TextureSlot.ALL,new Material(TextureMapping.getBlockTexture(blockToMakeModelFor)
+                                        .sprite().withPrefix("block/animated/"))),
+                        blocks.modelOutput)
+        );
+        blocks.blockStateOutput.accept(MultiVariantGenerator.dispatch(blockToMakeModelFor)
+                .with(createBooleanModelDispatch(BlockStateProperties.LIT, on, off)));
+    }
+
+    public static void createNeonBlock(Block neonBlock){
+        MultiVariant off = plainVariant(
+                ModelTemplates.CUBE_ALL.create(neonBlock,
+                        new TextureMapping()
+                                .put(TextureSlot.ALL,new Material(Identifier.parse("thingamajigs:block/neon_off"))),
+                        blocks.modelOutput)
+        );
+
+        MultiVariant on = plainVariant(
+                blocks.createSuffixedVariant(neonBlock,"_on",ModelTemplates.CUBE_ALL,
+                        id -> new TextureMapping()
+                                .put(TextureSlot.ALL,new Material(TextureMapping.getBlockTexture(neonBlock)
+                                        .sprite().withPrefix("block/animated/")))));
+        blocks.blockStateOutput.accept(MultiVariantGenerator.dispatch(neonBlock)
+                .with(createBooleanModelDispatch(BlockStateProperties.LIT, on, off)));
+    }
+
+    public static void createLaneBlock(Block laneBlock, Block sideBlock){
+        LANE_BLOCK.create(laneBlock,
+                new TextureMapping()
+                        .put(LANE,new Material(BuiltInRegistries.BLOCK.getKey(laneBlock).withPrefix("block/lane/")))
+                        .put(SIDE,TextureMapping.getBlockTexture(sideBlock)),
+                blocks.modelOutput);
+        MultiVariant lane = BlockModelGenerators.plainVariant(ModelLocationUtils.getModelLocation(laneBlock));
+        blocks.blockStateOutput.accept(MultiVariantGenerator.dispatch(laneBlock,lane).with(
+                PropertyDispatch.modify(LaneBlock.FACING)
+                        .select(Direction.EAST, Y_ROT_90)
+                        .select(Direction.SOUTH, Y_ROT_180)
+                        .select(Direction.WEST, Y_ROT_270)
+                        .select(Direction.NORTH, NOP)));
+    }
+
     @Override
     public void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
         this.blocks = blockModels;
@@ -604,6 +786,7 @@ public class Models extends ModelProvider {
         blockModels.createTrivialCube(TBlocks.NOT_QUITE.get());
         blockModels.createTrivialCube(TBlocks.MYSTERIOUS_WOOL.get());
         blockModels.createTrivialCube(TBlocks.OLD_TEAL_WOOL.get());
+        blockModels.createTrivialCube(TBlocks.LOVE_SEAT_WOOL.get());
         for(DeferredHolder<Block,? extends Block> block : TBlocks.BLOCKS.getEntries().stream().filter(b -> b.value() instanceof GlowBlock).toList()){
             createGlowBlock(block.get());
         }
@@ -675,6 +858,38 @@ public class Models extends ModelProvider {
             createTubeMan(color);
         }
         blockModels.createDispenserBlock(TBlocks.LASER_LIGHT.get());
+        blockModels.createTrivialCube(TBlocks.BASIC_BATHROOM_TILE.get());
+        blockModels.createTrivialCube(TBlocks.MINIGOLF_GRASS_BLOCK.get());
+        createUpFacingBlock(TBlocks.MINIGOLF_HOLE.get(),
+                new Material(Identifier.parse("thingamajigs:block/minigolf_grass_hole")),
+                new Material(Identifier.parse("thingamajigs:block/minigolf_grass")));
+        createMetalEncasedBlockAnimated(TBlocks.FAN_BLOCK.get());
+        createMetalEncasedBlockAnimated(TBlocks.FAN_BLOCK_FAST.get());
+        createMetalEncasedBlock(TBlocks.FAN_BLOCK_OFF.get());
+        createMetalEncasedBlockAnimated(TBlocks.FAN_BLOCK_ULTRASONIC.get());
+        createAnimatedPillar(TBlocks.TECHNO_PILLAR.get(),
+                "thingamajigs:block/animated/techno_pillar_top",
+                "thingamajigs:block/animated/techno_pillar_side");
+        createGlowCubeFromAnimatedTextures(TBlocks.TECHNO_CORE.get());
+        createNeonBlock(TBlocks.NEON_BLOCK.get());
+        createNeonBlock(TBlocks.ALT_NEON_BLOCK.get());
+        blockModels.createTrivialCube(TBlocks.GRATE.get());
+        blockModels.createTrivialCube(TBlocks.BRICK_SIDEWALK.get());
+        blockModels.createTrivialCube(TBlocks.BRICK_SIDEWALK_HB.get());
+        blockModels.createTrivialCube(TBlocks.STORE_FLOORING.get());
+        createLaneBlock(TBlocks.OAK_LANE.get(),Blocks.OAK_PLANKS);
+        createLaneBlock(TBlocks.SPRUCE_LANE.get(),Blocks.SPRUCE_PLANKS);
+        createLaneBlock(TBlocks.BIRCH_LANE.get(),Blocks.BIRCH_PLANKS);
+        createLaneBlock(TBlocks.JUNGLE_LANE.get(),Blocks.JUNGLE_PLANKS);
+        createLaneBlock(TBlocks.ACACIA_LANE.get(),Blocks.ACACIA_PLANKS);
+        createLaneBlock(TBlocks.DARK_OAK_LANE.get(),Blocks.DARK_OAK_PLANKS);
+        createLaneBlock(TBlocks.MANGROVE_LANE.get(),Blocks.MANGROVE_PLANKS);
+        createLaneBlock(TBlocks.CHERRY_LANE.get(),Blocks.CHERRY_PLANKS);
+        createLaneBlock(TBlocks.PALE_OAK_LANE.get(),Blocks.PALE_OAK_PLANKS);
+        createLaneBlock(TBlocks.BAMBOO_LANE.get(),Blocks.BAMBOO_BLOCK);
+        createLaneBlock(TBlocks.CRIMSON_LANE.get(),Blocks.CRIMSON_PLANKS);
+        createLaneBlock(TBlocks.WARPED_LANE.get(),Blocks.WARPED_PLANKS);
+        createLaneBlock(TBlocks.RUBBER_LANE.get(),TBlocks.RUBBER_PLANKS.get());
     }
 
     @Override

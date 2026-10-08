@@ -26,10 +26,7 @@ import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.rk.thingamajigs.block.TBlocks;
-import net.rk.thingamajigs.block.custom.ChairBlock;
-import net.rk.thingamajigs.block.custom.GlowBlock;
-import net.rk.thingamajigs.block.custom.TableBlock;
-import net.rk.thingamajigs.block.custom.ThingamajigsDecorativeBlock;
+import net.rk.thingamajigs.block.custom.*;
 import net.rk.thingamajigs.item.TItems;
 
 import java.util.List;
@@ -75,8 +72,20 @@ public class Loot extends BlockLootSubProvider {
         this.dropSelf(TBlocks.CUSTOMIZABLE_COPYING_DECO.get());
         this.dropSelf(TBlocks.MYSTERIOUS_WOOL.get());
         this.dropSelf(TBlocks.OLD_TEAL_WOOL.get());
+        this.dropSelf(TBlocks.LOVE_SEAT_WOOL.get());
+        this.dropSelf(TBlocks.GRATE.get());
+        this.dropSelf(TBlocks.BASIC_BATHROOM_TILE.get());
+        this.dropSelf(TBlocks.BRICK_SIDEWALK.get());
+        this.dropSelf(TBlocks.BRICK_SIDEWALK_HB.get());
+        this.dropSelf(TBlocks.NEON_BLOCK.get());
+        this.dropSelf(TBlocks.ALT_NEON_BLOCK.get());
+        this.dropSelf(TBlocks.STORE_FLOORING.get());
+        this.dropSelf(TBlocks.MINIGOLF_GRASS_BLOCK.get());
+        this.dropSelf(TBlocks.MINIGOLF_HOLE.get());
+        this.dropSelf(TBlocks.TECHNO_CORE.get());
+        this.dropSelf(TBlocks.TECHNO_PILLAR.get());
         // ain't typing that many blocks
-        List<DeferredHolder<Block,? extends Block>> registeredBlocks = TBlocks.BLOCKS.getEntries().stream().filter(block -> block.value() instanceof ChairBlock || block.value() instanceof TableBlock || block.value() instanceof GlowBlock || block.value() instanceof ThingamajigsDecorativeBlock).toList();
+        List<DeferredHolder<Block,? extends Block>> registeredBlocks = TBlocks.BLOCKS.getEntries().stream().filter(block -> block.value() instanceof FanBlock || block.value() instanceof ChairBlock || block.value() instanceof TableBlock || block.value() instanceof GlowBlock || block.value() instanceof ThingamajigsDecorativeBlock || block.value() instanceof LaneBlock).toList();
         for(DeferredHolder<Block, ?> block : registeredBlocks){
             this.dropSelf(block.get());
         }

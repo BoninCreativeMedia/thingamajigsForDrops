@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -29,6 +30,7 @@ import net.rk.thingamajigs.item.TItems;
 
 import java.util.function.Consumer;
 import java.util.function.Function;
+import java.util.function.ToIntFunction;
 
 public class TBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Thingamajigs.MODID);
@@ -166,6 +168,132 @@ public class TBlocks {
                     .sound(SoundType.NETHERITE_BLOCK)
                     .lightLevel(state -> 7)));
 
+    public static final DeferredBlock<Block> BASIC_BATHROOM_TILE = register("basic_bathroom_tile",
+            properties -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE)
+                    .strength(1f).requiresCorrectToolForDrops().sound(SoundType.CALCITE)
+                    .setId(Thingamajigs.rKeyBlock("basic_bathroom_tile"))));
+    public static final DeferredBlock<Block> MINIGOLF_GRASS_BLOCK = register("minigolf_grass",
+            properties -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.GRASS_BLOCK)
+                    .strength(1.1f).sound(SoundType.GRASS)
+                    .setId(Thingamajigs.rKeyBlock("minigolf_grass"))));
+    public static final DeferredBlock<Block> MINIGOLF_HOLE = register("minigolf_hole",
+            properties -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.GRASS_BLOCK)
+                    .strength(1.1f).sound(SoundType.GRASS)
+                    .setId(Thingamajigs.rKeyBlock("minigolf_hole"))));
+
+    public static final DeferredBlock<Block> FAN_BLOCK_ULTRASONIC = register("fan_block_ultrasonic",
+            properties -> new FanBlock(BlockBehaviour.Properties.of().strength(1f).
+                    requiresCorrectToolForDrops().sound(SoundType.METAL)
+                    .setId(Thingamajigs.rKeyBlock("fan_block_ultrasonic"))));
+    public static final DeferredBlock<Block> FAN_BLOCK_FAST = register("fan_block_fast",
+            properties -> new FanBlock(BlockBehaviour.Properties.of().strength(1f)
+                    .requiresCorrectToolForDrops().sound(SoundType.METAL)
+                    .setId(Thingamajigs.rKeyBlock("fan_block_fast"))));
+    public static final DeferredBlock<Block> FAN_BLOCK = register("fan_block",
+            properties -> new FanBlock(BlockBehaviour.Properties.of().strength(1f)
+                    .requiresCorrectToolForDrops().sound(SoundType.METAL)
+                    .setId(Thingamajigs.rKeyBlock("fan_block"))));
+    public static final DeferredBlock<Block> FAN_BLOCK_OFF = register("fan_block_off",
+            properties -> new FanBlock(BlockBehaviour.Properties.of().strength(1f)
+                    .requiresCorrectToolForDrops().sound(SoundType.METAL)
+                    .setId(Thingamajigs.rKeyBlock("fan_block_off"))));
+
+    public static final DeferredBlock<Block> TECHNO_PILLAR = register("techno_pillar",
+            properties -> new RotatedPillarBlock(BlockBehaviour.Properties.of()
+                    .strength(1.2f,24F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.NETHERITE_BLOCK)
+                    .emissiveRendering(TBlocks::always)
+                    .setId(Thingamajigs.rKeyBlock("techno_pillar"))));
+    public static final DeferredBlock<Block> TECHNO_CORE = register("techno_core",
+            properties -> new Block(BlockBehaviour.Properties.of()
+                    .strength(1.5f,32F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.NETHERITE_BLOCK)
+                    .emissiveRendering(TBlocks::always)
+                    .setId(Thingamajigs.rKeyBlock("techno_core"))));
+
+    public static final DeferredBlock<Block> NEON_BLOCK = register("neon_block",
+            properties -> new RedstoneLampBlock(BlockBehaviour.Properties.of().strength(2f)
+                    .requiresCorrectToolForDrops().sound(SoundType.METAL).lightLevel(litEmission(15))
+                    .setId(Thingamajigs.rKeyBlock("neon_block"))));
+    public static final DeferredBlock<Block> ALT_NEON_BLOCK = register("alternative_neon_block",
+            properties -> new RedstoneLampBlock(BlockBehaviour.Properties.of().strength(2f)
+                    .requiresCorrectToolForDrops().sound(SoundType.METAL).lightLevel(litEmission(15))
+                    .setId(Thingamajigs.rKeyBlock("alternative_neon_block"))));
+    public static final DeferredBlock<Block> GRATE = register("grate",
+            properties -> new Grate(BlockBehaviour.Properties.of().isRedstoneConductor(TBlocks::never)
+                    .isSuffocating(TBlocks::never).isViewBlocking(TBlocks::never)
+                    .setId(Thingamajigs.rKeyBlock("grate"))));
+    public static final DeferredBlock<Block> BRICK_SIDEWALK = register("brick_sidewalk",
+            properties -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).strength(1f)
+                    .requiresCorrectToolForDrops().sound(SoundType.STONE)
+                    .setId(Thingamajigs.rKeyBlock("brick_sidewalk"))));
+    public static final DeferredBlock<Block> BRICK_SIDEWALK_HB = register("brick_sidewalk_hb",
+            properties -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).strength(1f)
+                    .requiresCorrectToolForDrops().sound(SoundType.STONE)
+                    .setId(Thingamajigs.rKeyBlock("brick_sidewalk_hb"))));
+    public static final DeferredBlock<Block> STORE_FLOORING = register("store_flooring",
+            properties -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).strength(1f)
+                    .requiresCorrectToolForDrops().sound(SoundType.STONE)
+                    .setId(Thingamajigs.rKeyBlock("store_flooring"))));
+
+    // lanes
+    public static final DeferredBlock<Block> OAK_LANE = register("oak_lane",
+            properties -> new LaneBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD).sound(SoundType.WOOD).ignitedByLava()
+                    .setId(Thingamajigs.rKeyBlock("oak_lane"))));
+    public static final DeferredBlock<Block> SPRUCE_LANE = register("spruce_lane",
+            properties -> new LaneBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BROWN).sound(SoundType.WOOD).ignitedByLava()
+                    .setId(Thingamajigs.rKeyBlock("spruce_lane"))));
+    public static final DeferredBlock<Block> BIRCH_LANE = register("birch_lane",
+            properties -> new LaneBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.SAND).sound(SoundType.WOOD).ignitedByLava()
+                    .setId(Thingamajigs.rKeyBlock("birch_lane"))));
+    public static final DeferredBlock<Block> JUNGLE_LANE = register("jungle_lane",
+            properties -> new LaneBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_ORANGE).sound(SoundType.WOOD).ignitedByLava()
+                    .setId(Thingamajigs.rKeyBlock("jungle_lane"))));
+    public static final DeferredBlock<Block> ACACIA_LANE = register("acacia_lane",
+            properties -> new LaneBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_ORANGE).sound(SoundType.WOOD).ignitedByLava()
+                    .setId(Thingamajigs.rKeyBlock("acacia_lane"))));
+    public static final DeferredBlock<Block> DARK_OAK_LANE = register("dark_oak_lane",
+            properties -> new LaneBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_BROWN).sound(SoundType.WOOD).ignitedByLava()
+                    .setId(Thingamajigs.rKeyBlock("dark_oak_lane"))));
+    public static final DeferredBlock<Block> MANGROVE_LANE = register("mangrove_lane",
+            properties -> new LaneBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_RED).sound(SoundType.WOOD).ignitedByLava()
+                    .setId(Thingamajigs.rKeyBlock("mangrove_lane"))));
+    public static final DeferredBlock<Block> CHERRY_LANE = register("cherry_lane",
+            properties -> new LaneBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_PINK).sound(SoundType.WOOD).ignitedByLava()
+                    .setId(Thingamajigs.rKeyBlock("cherry_lane"))));
+    public static final DeferredBlock<Block> PALE_OAK_LANE = register("pale_oak_lane",
+            properties -> new LaneBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_WHITE).sound(SoundType.WOOD).ignitedByLava()
+                    .setId(Thingamajigs.rKeyBlock("pale_oak_lane"))));
+    public static final DeferredBlock<Block> BAMBOO_LANE = register("bamboo_lane",
+            properties -> new LaneBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_YELLOW).sound(SoundType.WOOD).ignitedByLava()
+                    .setId(Thingamajigs.rKeyBlock("bamboo_lane"))));
+    public static final DeferredBlock<Block> CRIMSON_LANE = register("crimson_lane",
+            properties -> new LaneBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.CRIMSON_NYLIUM).sound(SoundType.NYLIUM)
+                    .setId(Thingamajigs.rKeyBlock("crimson_lane"))));
+    public static final DeferredBlock<Block> WARPED_LANE = register("warped_lane",
+            properties -> new LaneBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WARPED_NYLIUM).sound(SoundType.NYLIUM)
+                    .setId(Thingamajigs.rKeyBlock("warped_lane"))));
+    public static final DeferredBlock<Block> RUBBER_LANE = register("rubber_lane",
+            properties -> new LaneBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_WHITE).sound(SoundType.WOOD).ignitedByLava()
+                    .setId(Thingamajigs.rKeyBlock("rubber_lane"))));
+
+
+    // bulbs, lanterns and torches
     public static final DeferredBlock<Block> CLEAR_BULB = registerWithoutItem("clear_bulb",
             properties -> new NoParticleTorchBlock(COMMON_TORCH_PROPERTIES.sound(SoundType.METAL)
                     .setId(Thingamajigs.rKeyBlock("clear_bulb"))));
@@ -217,6 +345,9 @@ public class TBlocks {
             "old_teal_wool",
             properties -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.cyan())
                     .setId(Thingamajigs.rKeyBlock("old_teal_wool"))));
+    public static final DeferredBlock<Block> LOVE_SEAT_WOOL = register("love_seat_wool",
+            properties -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.brown())
+                    .setId(Thingamajigs.rKeyBlock("love_seat_wool"))));
     // glow blocks
     public static final DeferredBlock<Block> WHITE_GLOW_BLOCK = register(
             "white_glow_block",
@@ -446,6 +577,20 @@ public class TBlocks {
     private static <T extends Block> DeferredBlock<T> registerWithoutItem(String blockName, Function<BlockBehaviour.Properties, T> propertiesFunc){
         DeferredBlock<T> deferredBlock = BLOCKS.registerBlock(blockName,propertiesFunc);
         return deferredBlock;
+    }
+
+    private static ToIntFunction<BlockState> litEmission(int i) {
+        return (properties) -> {
+            return properties.getValue(BlockStateProperties.LIT) ? i : 0;
+        };
+    }
+
+    private static boolean always(BlockState blockState) {
+        return true;
+    }
+
+    private static boolean never(BlockState blockState) {
+        return false;
     }
 
 
